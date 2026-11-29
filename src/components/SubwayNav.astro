@@ -1,0 +1,332 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+export interface SubwayStation {
+  spacing: number;
+  angle: number;
+  stationRadius: number;
+  innerRadiusRatio: number;
+  colorClass: string;
+  outerClass: string;
+  innerClass: string;
+  lineClass: string;
+  labelSide: "left" | "right";
+  labelOffset: number;
+  labelClass: string;
+  id?: string;
+  label?: string;
+  href?: string;
+  icon?: string;
+  from?: string | null;
+  position: Point;
+  turn?: {
+    radius: number;
+    startAngle?: number;
+    endAngle?: number;
+  };
+  lineColorClass?: string;
+}
+
+interface Props {
+  // At least one station, any unassigned values will get defaults
+  stations: [Partial<SubwayStation>, ...Partial<SubwayStation>[]];
+  class?: string;
+}
+
+// Helper functions to calculate paths and arcs
+const direction = (angle: number): Point => {
+  const radians = (angle * Math.PI) / 180;
+  return { x: Math.cos(radians), y: Math.sin(radians) };
+};
+
+const cross = (a: Point, b: Point) => a.x * b.y - a.y * b.x;
+const distance = (a: Point, b: Point) => Math.hypot(b.x - a.x, b.y - a.y);
+
+const connect = (
+  start: Point,
+  end: Point,
+  startAngle: number,
+  endAngle: number,
+  requestedRadius?: number,
+) => {
+  if (requestedRadius === undefined || (endAngle - startAngle) % 360 === 0) {
+    return {
+      pathData: `M ${start.x} ${start.y} L ${end.x} ${end.y}`,
+      length: distance(start, end),
+    };
+  }
+
+  const from = direction(startAngle);
+  const to = direction(endAngle);
+  const delta = { x: end.x - start.x, y: end.y - start.y };
+  const turn = cross(from, to);
+  const dot = Math.max(-1, Math.min(1, from.x * to.x + from.y * to.y));
+  const before = cross(delta, to) / turn;
+  const after = cross(from, delta) / turn;
+
+  const tangentFactor =
+    dot < 0 ? (1 - dot) / Math.abs(turn) : Math.abs(turn) / (1 + dot);
+  const radius = Math.min(
+    requestedRadius,
+    Math.min(before, after) / tangentFactor,
+  );
+  const tangentLength = radius * tangentFactor;
+  const arcStart = {
+    x: start.x + from.x * (before - tangentLength),
+    y: start.y + from.y * (before - tangentLength),
+  };
+  const arcEnd = {
+    x: end.x - to.x * (after - tangentLength),
+    y: end.y - to.y * (after - tangentLength),
+  };
+  const sweep = turn > 0 ? 1 : 0;
+  const arcAngle = Math.atan2(Math.abs(turn), dot);
+  return {
+    pathData: `M ${start.x} ${start.y} L ${arcStart.x} ${arcStart.y} A ${radius} ${radius} 0 0 ${sweep} ${arcEnd.x} ${arcEnd.y} L ${end.x} ${end.y}`,
+    length:
+      distance(start, arcStart) + radius * arcAngle + distance(arcEnd, end),
+  };
+};
+
+const { stations, class: className } = Astro.props;
+
+// Recursively pair stations to their children and flatten their config between inherited and default.
+const resolveBranch = (
+  station: Partial<SubwayStation>,
+  previous?: SubwayStation,
+): { previous?: SubwayStation; current: SubwayStation }[] => {
+  const index = stations.indexOf(station);
+  const inherited = previous ?? stations[0];
+  const angle = station.angle ?? inherited.angle ?? 90;
+  const spacing = station.spacing ?? inherited.spacing ?? 64;
+  const step = direction(angle);
+  const offset = station.position ?? {
+    x: previous ? step.x * spacing : 0,
+    y: previous ? step.y * spacing : 0,
+  };
+  const current: SubwayStation = {
+    ...station,
+    angle,
+    spacing,
+    stationRadius: station.stationRadius ?? inherited.stationRadius ?? 8,
+    innerRadiusRatio:
+      station.innerRadiusRatio ?? inherited.innerRadiusRatio ?? 0.5,
+    colorClass: station.colorClass ?? inherited.colorClass ?? "",
+    outerClass: station.outerClass ?? inherited.outerClass ?? "",
+    innerClass: station.innerClass ?? inherited.innerClass ?? "bg-white",
+    lineClass: station.lineClass ?? inherited.lineClass ?? "",
+    labelSide: station.labelSide ?? inherited.labelSide ?? "right",
+    labelOffset: station.labelOffset ?? inherited.labelOffset ?? 12,
+    labelClass: station.labelClass ?? inherited.labelClass ?? "",
+    position: {
+      x: (previous?.position.x ?? 0) + offset.x,
+      y: (previous?.position.y ?? 0) + offset.y,
+    },
+  };
+
+  return [
+    { previous, current },
+    ...stations
+      .filter(
+        (child, childIndex) =>
+          // B is A's child if B succeeds A without defining a from, or if B's from is A's id
+          (child.from === undefined && childIndex === index + 1) ||
+          (child.from != null && child.from === station.id),
+      )
+      .flatMap((child) => resolveBranch(child, current)),
+  ];
+};
+
+const pairs = stations
+  .filter(
+    (station, index) =>
+      // Start from the tree's roots
+      station.from === null || (index === 0 && station.from === undefined),
+  )
+  .flatMap((station) => resolveBranch(station));
+
+// This is to maintain dash/dot continuity between stations when mapping out paths
+const dashDistances = new Map<SubwayStation, number>();
+
+const paths = pairs.flatMap(({ previous, current }) => {
+  if (!previous) return [];
+  const { pathData, length } = connect(
+    previous.position,
+    current.position,
+    current.turn?.startAngle ?? previous.angle,
+    current.turn?.endAngle ?? current.angle,
+    current.turn?.radius,
+  );
+  const dashOffset = dashDistances.get(previous) ?? 0;
+  dashDistances.set(current, dashOffset + length);
+  return [
+    {
+      pathData,
+      dashOffset,
+      lineColorClass: current.lineColorClass ?? current.colorClass,
+      lineClass: current.lineClass,
+    },
+  ];
+});
+---
+
+<!-- Full width provides a scaling reference or else the observer would need to rely on the parent. mx-auto centers the frame -->
+<nav class:list={["w-full max-w-full overflow-visible", className]}>
+  <!-- The frame sizes the map, the SVG stays fixed for measurement, and the group shifts paths without expanding the viewport -->
+  <div class="relative mx-auto" data-subway-frame>
+    <svg class="absolute size-full overflow-visible" data-subway-paths>
+      <g style="transform: translate(var(--subway-offset-x, 0px), var(--subway-offset-y, 0px));">
+        {paths.map((path) => (
+          <path
+            d={path.pathData}
+            fill="none"
+            class:list={["stroke-current", path.lineColorClass, path.lineClass]}
+            stroke-dashoffset={path.dashOffset}
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        ))}
+      </g>
+    </svg>
+    {pairs
+      .map((x) => x.current)
+      .filter(
+        // Exclude waypoints
+        (station) => station.label !== undefined || station.href !== undefined,
+      )
+      .map((station) => {
+        const outer = station.stationRadius * 2;
+        const inner = outer * station.innerRadiusRatio;
+        const labelOffset =
+          station.labelSide === "left"
+            ? -station.labelOffset
+            : station.labelOffset;
+        return (
+          <a
+            href={station.href}
+            data-subway-station
+            class:list={[
+              "absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full",
+              station.colorClass,
+              { group: station.href != null },
+            ]}
+            style={`left: calc(${station.position.x}px + var(--subway-offset-x, 0px)); top: calc(${station.position.y}px + var(--subway-offset-y, 0px)); width: ${outer}px; height: ${outer}px;`}
+          >
+            <span
+              class:list={[
+                "absolute inset-0 rounded-full bg-current",
+                station.outerClass,
+              ]}
+            ></span>
+            <span
+              class:list={[
+                "relative flex items-center justify-center rounded-full",
+                station.innerClass,
+              ]}
+              style={`width: ${inner}px; height: ${inner}px;`}
+            >
+              {station.icon && <Icon name={station.icon} class="size-3/5" />}
+            </span>
+            <div
+              data-subway-label
+              class:list={["absolute w-max", station.labelClass]}
+              style={`left: calc(50% + ${labelOffset}px); top: 50%; transform: ${station.labelSide === "left" ? "translate(-100%, -50%)" : "translateY(-50%)"};`}
+            >
+              {station.id ? (
+                <slot name={station.id}>
+                  <span>{station.label}</span>
+                </slot>
+              ) : (
+                <span>{station.label}</span>
+              )}
+            </div>
+          </a>
+        );
+      })}
+  </div>
+</nav>
+
+<script>
+  // This is used to calculate the bounding box of the map when fonts/images load or svg paths or label sizes change
+  // And also to shrink the overall map if somehow users are viewing my site on a toaster oven screen or something
+  document
+    .querySelectorAll<HTMLElement>("[data-subway-frame]")
+    .forEach((frame) => {
+      const nav = frame.parentElement!;
+      const svg = frame.querySelector<SVGSVGElement>("[data-subway-paths]")!;
+      const labels = frame.querySelectorAll(
+        "[data-subway-label], [data-subway-label] *",
+      );
+      const stations = frame.querySelectorAll<HTMLElement>(
+        "[data-subway-station]",
+      );
+      const paths = svg.querySelectorAll<SVGPathElement>("path");
+      let offsetX = 0;
+      let offsetY = 0;
+      let scale = 1;
+
+      const measure = () => {
+        if (!frame.getClientRects().length) return;
+        const navStyle = getComputedStyle(nav);
+        const availableWidth =
+          nav.clientWidth -
+          parseFloat(navStyle.paddingLeft) -
+          parseFloat(navStyle.paddingRight);
+        if (availableWidth <= 0) return;
+        const origin = svg.getBoundingClientRect();
+        let left = Infinity;
+        let top = Infinity;
+        let right = -Infinity;
+        let bottom = -Infinity;
+
+        paths.forEach((path) => {
+          const bounds = path.getBBox();
+          left = Math.min(left, bounds.x);
+          top = Math.min(top, bounds.y);
+          right = Math.max(right, bounds.x + bounds.width);
+          bottom = Math.max(bottom, bounds.y + bounds.height);
+        });
+
+        const includeElement = (element: Element) => {
+          const rect = element.getBoundingClientRect();
+          if (!rect.width && !rect.height) return;
+          left = Math.min(left, (rect.left - origin.left) / scale - offsetX);
+          top = Math.min(top, (rect.top - origin.top) / scale - offsetY);
+          right = Math.max(right, (rect.right - origin.left) / scale - offsetX);
+          bottom = Math.max(
+            bottom,
+            (rect.bottom - origin.top) / scale - offsetY,
+          );
+        };
+
+        stations.forEach(includeElement);
+        labels.forEach(includeElement);
+
+        if (left === Infinity) {
+          left = top = right = bottom = 0;
+        }
+        const width = right - left || 1;
+        const height = bottom - top || 1;
+        frame.style.width = `${width}px`;
+        frame.style.height = `${height}px`;
+        scale = Math.min(1, availableWidth / width);
+        frame.style.zoom = `${scale}`;
+        offsetX = -left;
+        offsetY = -top;
+        frame.style.setProperty("--subway-offset-x", `${offsetX}px`);
+        frame.style.setProperty("--subway-offset-y", `${offsetY}px`);
+      };
+
+      const observer = new ResizeObserver(measure);
+      observer.observe(nav);
+      observer.observe(svg);
+      labels.forEach((label) => observer.observe(label));
+      document.fonts.ready.then(measure);
+      measure();
+    });
+</script>

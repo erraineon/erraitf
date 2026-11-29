@@ -1,34 +1,164 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FormattedDate from "../components/FormattedDate.astro";
+import SubwayNav, { type SubwayStation } from "../components/SubwayNav.astro";
 import { Icon } from "astro-icon/components";
+import { getCollection } from "astro:content";
 
 const commitDate = new Date(import.meta.env.GIT_COMMIT_DATE);
 const commitHash = import.meta.env.GIT_COMMIT_HASH;
-const links = [
-  { tag: "txt", label: "posts", href: "/posts", color: "text-cyan-400" },
-  { tag: "jpeg", label: "photos", href: "/photos", color: "text-accent-600" },
-  { tag: "meta", label: "about", href: "/about", color: "text-yellow-400" },
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.isDraft)
+  .toSorted(
+    (a, b) =>
+      (b.data.updatedDate ?? b.data.pubDate).valueOf() -
+      (a.data.updatedDate ?? a.data.pubDate).valueOf(),
+  );
+
+const mainStations: [Partial<SubwayStation>, ...Partial<SubwayStation>[]] = [
+  {
+    id: "posts",
+    label: "Posts",
+    href: "/posts",
+    colorClass: "text-accent-600",
+    outerClass:
+      "transition-transform duration-100 ease-out group-hover:scale-110",
+    innerClass:
+      "bg-white transition-transform duration-100 ease-out group-hover:scale-155",
+    labelSide: "right",
+    spacing: 128,
+    stationRadius: 24,
+    innerRadiusRatio: 0.5,
+    lineClass: "stroke-8",
+    labelOffset: 32,
+    labelClass: "text-xl font-bold uppercase",
+    angle: -45,
+  },
+  {
+    id: "about",
+    label: "About",
+    href: "/about",
+    colorClass: "text-yellow-400",
+    lineColorClass: "text-gray-600",
+  },
+  {
+    id: "photos",
+    label: "Photos",
+    href: "/photos",
+    colorClass: "text-cyan-400",
+    lineColorClass: "text-gray-600",
+  },
+  {
+    id: "logo",
+    label: "",
+    angle: -90,
+    stationRadius: 38,
+    position: { x: 72, y: -128 },
+    turn: { radius: 32 },
+    labelSide: "left",
+    labelOffset: 56,
+    labelClass: "normal-case",
+    colorClass: "text-gray-600",
+  },
+  {
+    from: "about",
+    stationRadius: 16,
+    angle: 0,
+    position: { x: 48, y: 48 },
+    turn: { radius: 32, startAngle: 90 },
+    innerRadiusRatio: 3 / 4,
+    spacing: 32,
+    href: "https://discordapp.com/users/382774230267330567",
+    icon: "simple-icons:discord",
+    outerClass:
+      "transition-transform duration-100 ease-out group-hover:scale-130",
+    innerClass:
+      "bg-white transition-transform duration-100 ease-out group-hover:scale-110",
+  },
+  {
+    lineClass: "stroke-32",
+    href: "https://x.com/errai",
+    icon: "simple-icons:twitter",
+  },
+  {
+    href: "https://github.com/erraineon",
+    icon: "simple-icons:github",
+  },
+  {
+    lineClass: "stroke-8",
+    spacing: 48,
+    href: "/about#links",
+    icon: "lucide:ellipsis",
+  },
+  {
+    from: "posts",
+    href: "/recipes",
+    label: "recipes",
+    labelSide: "right",
+    angle: -90,
+    position: { x: -48, y: -128 },
+    turn: { radius: 32, startAngle: 180 },
+    spacing: 64,
+    stationRadius: 18,
+    colorClass: "text-gray-600",
+  },
+  {
+    label: "reviews (wip)",
+    colorClass: "text-gray-300",
+    lineClass: "stroke-8 [stroke-dasharray:4_12]",
+  },
+  ...posts.map((post, index): Partial<SubwayStation> => ({
+    label: post.data.title,
+    href: `/${post.id}`,
+    ...(index === 0
+      ? {
+          from: "posts",
+          angle: 45,
+          spacing: 56,
+          stationRadius: 12,
+          innerRadiusRatio: 2 / 3,
+          lineClass: "stroke-24",
+          labelSide: "right",
+          labelClass: "text-sm",
+          outerClass:
+            "transition-transform duration-100 ease-out group-hover:scale-150",
+          innerClass:
+            "bg-white transition-transform duration-100 ease-out group-hover:scale-120",
+        }
+      : index === 2
+        ? {
+            labelSide: "left",
+          }
+        : index === 3
+          ? {
+              angle: 90,
+              position: { x: 24, y: 48 },
+              turn: { radius: 32 },
+              spacing: 48,
+              labelOffset: 32,
+            }
+          : {}),
+  })),
+
+  {
+    // Dummy station to cap the path off
+    spacing: 24,
+    label: "",
+    innerRadiusRatio: 0,
+  },
 ];
 ---
 
 <BaseLayout title="Home" description="Errai's personal website">
-  <div class="flex flex-1 flex-col items-center justify-center gap-6">
-    <header class="text-center">
-      <p class="text-8xl">
-        <span class="font-bold tracking-tight text-gray-800">errai</span>
-        <span class="font-medium tracking-tighter text-gray-600">.tf</span>
-      </p>
-    </header>
-    <nav class="grid w-full max-w-2xs grid-cols-[auto_1fr_auto] items-center gap-y-1 text-3xl font-thin uppercase">
-      {links.map((link) => (
-        <a class:list={["contents", link.color]} href={link.href}>
-          <span class="text-left">{link.tag}</span>
-          <span class="text-center">/</span>
-          <span class="text-right">{link.label}</span>
-        </a>
-      ))}
-    </nav>
+  <div class="flex w-full flex-1 items-center justify-center p-4">
+    <SubwayNav stations={mainStations}>
+      <header slot="logo">
+        <p class="text-8xl">
+          <span class="font-bold tracking-tight text-gray-800">errai</span>
+          <span class="font-medium tracking-tighter text-gray-600">.tf</span>
+        </p>
+      </header>
+    </SubwayNav>
   </div>
 
   <footer class="flex items-center gap-4 p-4 text-center text-gray-300">
