@@ -5,7 +5,7 @@ dishType: stew
 course: main
 cuisine: chinese
 pubDate: 2026-11-14
-heroImage: mapo-tofu.jpeg
+image: mapo-tofu.jpeg
 ---
 
 ## Ingredients

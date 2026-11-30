@@ -4,7 +4,7 @@ dishType: pasta
 course: main
 cuisine: american
 pubDate: 2026-11-14
-heroImage: pasta-salad.jpeg
+image: pasta-salad.jpeg
 ---
 
 ## Ingredients

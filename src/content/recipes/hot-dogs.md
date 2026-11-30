@@ -5,7 +5,7 @@ dishType: sandwich
 course: main
 cuisine: american
 pubDate: 2026-11-14
-heroImage: hot-dogs.jpeg
+image: hot-dogs.jpeg
 ---
 
 ## Ingredients

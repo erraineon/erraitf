@@ -5,7 +5,7 @@ course: main
 dishType: sandwich
 cuisine: american
 pubDate: 2026-11-14
-heroImage: cheeseburgers.jpeg
+image: cheeseburgers.jpeg
 ---
 
 ## Ingredients

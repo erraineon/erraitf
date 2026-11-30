@@ -11,7 +11,7 @@ const blog = defineCollection({
       description: z.string(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      heroImage: z.optional(image()),
+      image: z.optional(image()),
       isDraft: z.boolean().optional(),
     }),
 });
@@ -27,7 +27,7 @@ const recipes = defineCollection({
       cuisine: z.string().nullish(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      heroImage: z.optional(image()),
+      image: z.optional(image()),
       isDraft: z.boolean().optional(),
       singleColumn: z.boolean().optional(),
       thinFirstColumn: z.boolean().optional(),
@@ -59,7 +59,7 @@ const reviews = defineCollection({
   },
   schema: ({ image }) =>
     z.object({
-      subject: z.string(),
+      title: z.string(),
       body: z.string(),
       bodyHtml: z.string(),
       recommended: z.boolean(),

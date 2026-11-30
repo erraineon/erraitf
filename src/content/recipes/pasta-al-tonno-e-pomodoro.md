@@ -4,7 +4,7 @@ dishType: pasta
 course: main
 cuisine: italian
 pubDate: 2026-11-14
-heroImage: pasta-al-tonno-e-pomodoro.jpeg
+image: pasta-al-tonno-e-pomodoro.jpeg
 ---
 
 ## Ingredients

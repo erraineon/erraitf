@@ -4,7 +4,7 @@ dishType: dumpling
 course: main
 cuisine: italian
 pubDate: 2026-11-14
-heroImage: tortellini-panna-and-prosciutto.jpeg
+image: tortellini-panna-and-prosciutto.jpeg
 ---
 
 ## Ingredients

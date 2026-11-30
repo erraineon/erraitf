@@ -5,7 +5,7 @@ dishType: pasta
 cuisine: italian
 course: main
 pubDate: 2026-11-14
-heroImage: walnut-pesto-pasta.jpeg
+image: walnut-pesto-pasta.jpeg
 ---
 
 ## Ingredients

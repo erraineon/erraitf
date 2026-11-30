@@ -4,7 +4,7 @@ course: main
 dishType: pasta
 cuisine: italian
 pubDate: 2026-11-14
-heroImage: aglio-olio.jpeg
+image: aglio-olio.jpeg
 ---
 
 ## Ingredients

@@ -28,9 +28,9 @@ const structuredData =
         dateModified: recipe.data.updatedDate?.toISOString(),
         recipeCategory: recipe.data.course ?? recipe.data.dishType ?? undefined,
         recipeCuisine: recipe.data.cuisine ?? undefined,
-        image: recipe.data.heroImage
+        image: recipe.data.image
           ? new URL(
-              (await getImage({ src: recipe.data.heroImage, width: 1440 })).src,
+              (await getImage({ src: recipe.data.image, width: 1440 })).src,
               Astro.site,
             ).href
           : undefined,

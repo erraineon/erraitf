@@ -4,7 +4,7 @@ dishType: sandwich
 course: main
 cuisine: italian
 pubDate: 2026-11-14
-heroImage: tramezzini.jpeg
+image: tramezzini.jpeg
 singleColumn: true
 structuredData: false
 ---

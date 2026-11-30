@@ -4,7 +4,7 @@ dishType: vegetables
 course: side
 cuisine: american
 pubDate: 2026-11-14
-heroImage: creamed-spinach.jpeg
+image: creamed-spinach.jpeg
 ---
 
 ## Ingredients

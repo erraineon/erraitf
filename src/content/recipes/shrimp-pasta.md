@@ -4,7 +4,7 @@ dishType: pasta
 course: main
 cuisine: italian
 pubDate: 2026-11-14
-heroImage: shrimp-pasta.jpeg
+image: shrimp-pasta.jpeg
 ---
 
 ## Ingredients

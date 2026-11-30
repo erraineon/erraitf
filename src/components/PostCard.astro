@@ -16,9 +16,9 @@ const { data } = entry;
   class="not-prose grid aspect-video grid-rows-1 bg-gray-100"
   href={`/${entry.collection === "blog" ? entry.id : `${entry.collection}/${entry.id}`}`}
 >
-  {data.heroImage && (
+  {data.image && (
     <Image
-      src={data.heroImage}
+      src={data.image}
       alt={data.title}
       class="col-start-1 row-start-1 size-full object-cover"
     />

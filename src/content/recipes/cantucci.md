@@ -5,7 +5,7 @@ course: dessert
 cuisine: italian
 pubDate: 2026-11-26
 thinFirstColumn: true
-heroImage: cantucci.jpeg
+image: cantucci.jpeg
 ---
 
 ## Ingredients

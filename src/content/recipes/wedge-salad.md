@@ -4,7 +4,7 @@ dishType: salad
 course: main
 cuisine: american
 pubDate: 2026-11-14
-heroImage: wedge-salad.jpeg
+image: wedge-salad.jpeg
 ---
 
 ## Ingredients

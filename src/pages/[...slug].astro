@@ -10,9 +10,6 @@ export async function getStaticPaths() {
   const paths = await Promise.all(
     sections.map(async (section) => {
       if (section.data.inline) return [];
-      if (section.data.sourceCollection === "reviews") {
-        throw new Error(`The reviews section "${section.id}" must be inline.`);
-      }
       const posts = await getCollection(section.data.sourceCollection);
       return posts.map((post) => {
         // Blog posts don't get a route prefix, everything else does
@@ -34,7 +31,7 @@ const { post } = Astro.props;
 const { Content, remarkPluginFrontmatter } = await render(post);
 ---
 
-<PageLayout headerSeparator image={post.data.heroImage} {...post.data}>
+<PageLayout headerSeparator {...post.data}>
   {post.collection === "recipes" && (
     <RecipeStructuredData
       recipe={post}

@@ -4,7 +4,7 @@ dishType: vegetables
 course: side
 cuisine: italian
 pubDate: 2026-11-14
-heroImage: peas-and-prosciutto.jpeg
+image: peas-and-prosciutto.jpeg
 ---
 
 ## Ingredients

@@ -4,7 +4,7 @@ dishType: salad
 course: side
 cuisine: german
 pubDate: 2026-11-14
-heroImage: gurkensalat.jpeg
+image: gurkensalat.jpeg
 ---
 
 ## Ingredients

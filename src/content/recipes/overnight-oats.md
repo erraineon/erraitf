@@ -3,7 +3,7 @@ title: "Overnight oats"
 dishType: grain
 course: breakfast
 pubDate: 2026-11-14
-heroImage: overnight-oats.jpeg
+image: overnight-oats.jpeg
 ---
 
 350 calories

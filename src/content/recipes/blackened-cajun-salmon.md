@@ -4,7 +4,7 @@ dishType: seafood
 course: main
 cuisine: american
 pubDate: 2026-11-14
-heroImage: blackened-cajun-salmon.jpeg
+image: blackened-cajun-salmon.jpeg
 ---
 
 ## Ingredients

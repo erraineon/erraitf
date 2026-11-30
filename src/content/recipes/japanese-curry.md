@@ -5,7 +5,7 @@ dishType: stew
 course: main
 cuisine: japanese
 pubDate: 2026-11-14
-heroImage: japanese-curry.jpeg
+image: japanese-curry.jpeg
 singleColumn: true
 ---
 
