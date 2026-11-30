@@ -14,7 +14,7 @@ export default defineConfig({
   site: "https://errai.tf",
   integrations: [mdx(), sitemap(), icon()],
   adapter: cloudflare({
-    imageService: "passthrough",
+    imageService: "compile",
   }),
   fonts: [
     {

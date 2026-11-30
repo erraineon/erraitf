@@ -1,9 +1,8 @@
 ---
 title: "Tramezzini"
-categories:
-  dishType: sandwich
-  course: main
-  cuisine: italian
+dishType: sandwich
+course: main
+cuisine: italian
 pubDate: 2026-11-14
 heroImage: tramezzini.jpeg
 singleColumn: true

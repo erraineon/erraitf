@@ -1,9 +1,8 @@
 ---
 title: "Xinjiang cumin lamb"
-categories:
-  dishType: meat
-  course: main
-  cuisine: chinese
+dishType: meat
+course: main
+cuisine: chinese
 pubDate: 2026-11-14
 ---
 

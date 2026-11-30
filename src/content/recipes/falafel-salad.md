@@ -1,10 +1,9 @@
 ---
 title: "Falafel salad"
 description: 700 calories, about 2 large servings
-categories:
-  dishType: salad
-  course: main
-  cuisine: middle-eastern
+dishType: salad
+course: main
+cuisine: middle-eastern
 pubDate: 2026-11-14
 ---
 

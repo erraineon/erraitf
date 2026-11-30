@@ -1,9 +1,8 @@
 ---
 title: "Chili"
-categories:
-  dishType: stew
-  course: main
-  cuisine: american
+dishType: stew
+course: main
+cuisine: american
 pubDate: 2026-11-14
 ---
 

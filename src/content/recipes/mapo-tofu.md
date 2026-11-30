@@ -1,10 +1,9 @@
 ---
 title: Mapo Tofu
 description: "Serving suggestion: 3 cups cooked rice"
-categories:
-  dishType: stew
-  course: main
-  cuisine: chinese
+dishType: stew
+course: main
+cuisine: chinese
 pubDate: 2026-11-14
 heroImage: mapo-tofu.jpeg
 ---

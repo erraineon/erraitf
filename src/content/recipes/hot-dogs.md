@@ -1,10 +1,9 @@
 ---
 title: Hot dogs
 description: "Serving suggestions: pinto beans, potato salad"
-categories:
-  dishType: sandwich
-  course: main
-  cuisine: american
+dishType: sandwich
+course: main
+cuisine: american
 pubDate: 2026-11-14
 heroImage: hot-dogs.jpeg
 ---

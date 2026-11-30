@@ -1,10 +1,9 @@
 ---
 title: Cheeseburgers
 description: Yields 4 sandwiches, 530 calories each.
-categories:
-  course: main
-  dishType: sandwich
-  cuisine: american
+course: main
+dishType: sandwich
+cuisine: american
 pubDate: 2026-11-14
 heroImage: cheeseburgers.jpeg
 ---

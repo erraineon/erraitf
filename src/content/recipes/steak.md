@@ -1,10 +1,9 @@
 ---
 title: "Steak"
 description: Pair with polenta, spinach, or broccoli.
-categories:
-  dishType: meat
-  course: main
-  cuisine: american
+dishType: meat
+course: main
+cuisine: american
 pubDate: 2026-11-14
 heroImage: steak.jpeg
 ---

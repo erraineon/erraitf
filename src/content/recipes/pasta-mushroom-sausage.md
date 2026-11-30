@@ -1,9 +1,8 @@
 ---
 title: "Sausage & mushrooms pasta"
-categories:
-  dishType: pasta
-  course: main
-  cuisine: italian
+dishType: pasta
+course: main
+cuisine: italian
 pubDate: 2026-11-15
 ---
 

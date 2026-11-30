@@ -1,9 +1,8 @@
 ---
 title: Creamed spinach
-categories:
-  dishType: vegetables
-  course: side
-  cuisine: american
+dishType: vegetables
+course: side
+cuisine: american
 pubDate: 2026-11-14
 heroImage: creamed-spinach.jpeg
 ---

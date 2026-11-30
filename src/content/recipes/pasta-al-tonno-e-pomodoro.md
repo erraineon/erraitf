@@ -1,9 +1,8 @@
 ---
 title: Pasta al tonno e pomodoro
-categories:
-  dishType: pasta
-  course: main
-  cuisine: italian
+dishType: pasta
+course: main
+cuisine: italian
 pubDate: 2026-11-14
 heroImage: pasta-al-tonno-e-pomodoro.jpeg
 ---

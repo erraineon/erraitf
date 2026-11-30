@@ -1,9 +1,8 @@
 ---
 title: "Sheet pan gnocchi"
-categories:
-  dishType: dumpling
-  course: main
-  cuisine: american
+dishType: dumpling
+course: main
+cuisine: american
 pubDate: 2026-11-14
 ---
 

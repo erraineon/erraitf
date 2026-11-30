@@ -1,9 +1,8 @@
 ---
 title: "Pinto beans"
-categories:
-  dishType: stew
-  course: side
-  cuisine: american
+dishType: stew
+course: side
+cuisine: american
 pubDate: 2026-11-14
 ---
 

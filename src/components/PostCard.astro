@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+
+interface Props {
+  entry: CollectionEntry<"blog" | "recipes">;
+  showPostDate: boolean;
+}
+
+const { entry, showPostDate } = Astro.props;
+const { data } = entry;
+---
+
+<a
+  class="not-prose grid aspect-video grid-rows-1 bg-gray-100"
+  href={`/${entry.collection === "blog" ? entry.id : `${entry.collection}/${entry.id}`}`}
+>
+  {data.heroImage && (
+    <Image
+      src={data.heroImage}
+      alt={data.title}
+      class="col-start-1 row-start-1 size-full object-cover"
+    />
+  )}
+  {/* min-w-0 is to let the h3 truncate as it shrinks. */}
+  <div class="z-10 col-start-1 row-start-1 flex min-w-0 items-baseline justify-between gap-2 self-end bg-black/70 px-2 py-1 font-sans">
+    <h3 class="truncate text-gray-100">{data.title}</h3>
+    {showPostDate && (
+      <FormattedDate
+        class="text-sm text-nowrap text-gray-300"
+        date={data.updatedDate ?? data.pubDate}
+      />
+    )}
+  </div>
+</a>

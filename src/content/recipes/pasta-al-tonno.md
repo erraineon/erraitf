@@ -1,9 +1,8 @@
 ---
 title: "Pasta al tonno"
-categories:
-  dishType: pasta
-  course: main
-  cuisine: italian
+dishType: pasta
+course: main
+cuisine: italian
 pubDate: 2026-11-14
 ---
 

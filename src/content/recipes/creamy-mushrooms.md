@@ -1,8 +1,7 @@
 ---
 title: "Creamy mushrooms"
-categories:
-  dishType: vegetables
-  course: side
+dishType: vegetables
+course: side
 pubDate: 2026-11-14
 ---
 

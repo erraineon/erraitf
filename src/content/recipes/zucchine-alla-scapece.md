@@ -1,9 +1,8 @@
 ---
 title: "Zucchini alla scapece"
-categories:
-  dishType: vegetables
-  cuisine: italian
-  course: side
+dishType: vegetables
+cuisine: italian
+course: side
 pubDate: 2026-11-14
 ---
 

@@ -1,8 +1,7 @@
 ---
 title: "Overnight oats"
-categories:
-  dishType: grain
-  course: breakfast
+dishType: grain
+course: breakfast
 pubDate: 2026-11-14
 heroImage: overnight-oats.jpeg
 ---

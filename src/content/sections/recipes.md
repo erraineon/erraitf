@@ -3,76 +3,77 @@ title: My recipes
 description: What I'm cooking (Work in progress!)
 sourceCollection: recipes
 showPostDate: false
-mainCategory: dishType
-categories:
+defaultGroupBy: dishType
+groupBy: [dishType, course, cuisine]
+fieldDisplay:
   dishType:
     label: Dish type
-    options:
-      - key: pasta
-        label: Pastas
+    values:
+      - value: pasta
+        label: Pasta
         description: All recipes assume al dente cooking, briny water, and for some starchy water to be saved upon transfering the pasta to the pan.
-      - key: dumpling
+      - value: dumpling
         label: Dumplings
-      - key: grain
+      - value: grain
         label: Rice & grains
-      - key: sandwich
+      - value: sandwich
         label: Sandwiches
-      - key: stew
+      - value: stew
         label: Stews
-      - key: soup
+      - value: soup
         label: Soups
-      - key: meat
+      - value: meat
         label: Meat
-      - key: seafood
+      - value: seafood
         label: Seafood
-      - key: salad
+      - value: salad
         label: Salads
-      - key: vegetables
+      - value: vegetables
         label: Vegetables
-      - key: pastry
+      - value: pastry
         label: Pastry
-      - key: bread
+      - value: bread
         label: Bread
   course:
     label: Course
-    options:
-      - key: breakfast
+    values:
+      - value: breakfast
         label: Breakfast
-      - key: appetizer
+      - value: appetizer
         label: Appetizers
-      - key: main
+      - value: main
         label: Main dishes
-      - key: side
+      - value: side
         label: Side dishes
-      - key: dessert
+      - value: dessert
         label: Desserts
-      - key: drink
+      - value: drink
         label: Drinks
-      - key: snack
+      - value: snack
         label: Snacks
   cuisine:
     label: Cuisine
-    options:
-      - key: american
+    values:
+      - value: american
         label: American
-      - key: chinese
+      - value: chinese
         label: Chinese
-      - key: french
+      - value: french
         label: French
-      - key: german
+      - value: german
         label: German
-      - key: italian
+      - value: italian
         label: Italian
-      - key: japanese
+      - value: japanese
         label: Japanese
-      - key: middle-eastern
+      - value: middle-eastern
         label: Middle Eastern
-      - key: eastern-european
+      - value: eastern-european
         label: Eastern European
-      - key: vietnamese
+      - value: vietnamese
         label: Vietnamese
-      - key: indian
+      - value: indian
         label: Indian
-      - key: filipino
+      - value: filipino
         label: Filipino
 ---

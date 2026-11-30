@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { render, type CollectionEntry } from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+
+interface Props {
+  entry: CollectionEntry<"reviews">;
+  showPostDate: boolean;
+}
+
+const { entry } = Astro.props;
+const { data: review } = entry;
+const { Content } = await render({
+  ...entry,
+  rendered: { html: review.bodyHtml },
+});
+---
+
+<article
+  id={entry.id}
+  class="flow-root gap-4 outline outline-black/5 print:outline-none prose-h3:mt-2 prose-h3:mb-2 prose-h3:text-xl prose-p:mt-2 prose-p:mb-0"
+>
+  {review.image && (
+    <a
+      class="sm:float-right sm:m-4"
+      href={review.link}
+      class="ml-2 inline-block text-gray-400 no-underline hover:text-gray-600"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Image
+        src={review.image}
+        height={192}
+        width={256}
+        alt=""
+        class="not-prose h-32 w-auto justify-self-center object-cover outline outline-black/5"
+      />
+    </a>
+  )}
+  <div class="px-3 pb-3">
+    <h3>
+      {review.subject}
+      <a
+        href={`#${entry.id}`}
+        class="ml-2 inline-block text-gray-400 no-underline hover:text-gray-600"
+      >
+        <Icon name="lucide:link" class="size-4 align-baseline" />
+      </a>
+      {review.link && (
+        <a
+          href={review.link}
+          class="ml-2 inline-block text-gray-400 no-underline hover:text-gray-600"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon
+            name="lucide:external-link"
+            class="inline size-4 align-baseline"
+          />
+        </a>
+      )}
+    </h3>
+    <div class="flex items-center gap-4">
+      <div class="flex gap-2">
+        {review.favorite && <Icon class="text-accent-600" name="lucide:star" />}
+
+        <Icon
+          name={review.recommended ? "lucide:thumbs-up" : "lucide:thumbs-down"}
+        />
+      </div>
+      <span class="font-sans text-sm text-gray-500">
+        <FormattedDate date={review.updatedDate ?? review.pubDate} />
+      </span>
+    </div>
+    <Content />
+  </div>
+</article>

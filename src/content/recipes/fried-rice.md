@@ -1,9 +1,8 @@
 ---
 title: "Fried rice"
-categories:
-  dishType: grain
-  course: main
-  cuisine: chinese
+dishType: grain
+course: main
+cuisine: chinese
 pubDate: 2026-11-14
 ---
 

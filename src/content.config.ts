@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { pathToFileURL } from "node:url";
 
 const blog = defineCollection({
   loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
@@ -11,7 +12,6 @@ const blog = defineCollection({
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       heroImage: z.optional(image()),
-      categories: z.record(z.string(), z.string()).optional(),
       isDraft: z.boolean().optional(),
     }),
 });
@@ -22,7 +22,9 @@ const recipes = defineCollection({
     z.object({
       title: z.string(),
       description: z.string().optional(),
-      categories: z.record(z.string(), z.string()).optional(),
+      dishType: z.string().nullish(),
+      course: z.string().nullish(),
+      cuisine: z.string().nullish(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       heroImage: z.optional(image()),
@@ -32,15 +34,52 @@ const recipes = defineCollection({
     }),
 });
 
-const categoryOption = z.object({
-  key: z.string(),
-  label: z.string(),
+// All of this because I can't get the satteri markdown processor to render arbitrary markdown in .astro files on Cloudflare workers
+const reviews = defineCollection({
+  loader: {
+    ...file("./src/content/reviews.yaml"),
+    load(context) {
+      return file("./src/content/reviews.yaml").load({
+        ...context,
+        parseData: async ({ id, data, filePath }) => {
+          const rendered = await context.renderMarkdown(
+            data.body as string,
+            filePath ? { fileURL: pathToFileURL(filePath) } : undefined,
+          );
+          return context.parseData({
+            id,
+            data: { ...data, bodyHtml: rendered.html },
+            filePath,
+          });
+        },
+      });
+    },
+  },
+  schema: ({ image }) =>
+    z.object({
+      subject: z.string(),
+      body: z.string(),
+      bodyHtml: z.string(),
+      recommended: z.boolean(),
+      favorite: z.boolean().optional(),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      image: z.optional(image()),
+      link: z.string().optional(),
+      type: z.string().nullish(),
+      isDraft: z.boolean().optional(),
+    }),
+});
+
+const fieldValueDisplay = z.object({
+  value: z.union([z.string(), z.number(), z.boolean()]),
+  label: z.string().optional(),
   description: z.string().optional(),
 });
 
-const category = z.object({
-  label: z.string(),
-  options: z.array(categoryOption),
+const fieldDisplay = z.object({
+  label: z.string().optional(),
+  values: z.array(fieldValueDisplay).default([]),
 });
 
 const sections = defineCollection({
@@ -48,12 +87,14 @@ const sections = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    // TODO: figure out to make this evaluated dynamically
-    sourceCollection: z.enum(["blog", "recipes"]),
+    sourceCollection: z.enum(["blog", "recipes", "reviews"]),
+    inline: z.boolean().default(false),
     showPostDate: z.boolean().default(true),
-    mainCategory: z.string().optional(),
-    categories: z.record(z.string(), category).default({}),
+    defaultGroupBy: z.string().default("all"),
+    groupBy: z.array(z.string()).default([]),
+    fieldDisplay: z.record(z.string(), fieldDisplay).default({}),
+    singleColumn: z.boolean().default(false),
   }),
 });
 
-export const collections = { blog, recipes, sections };
+export const collections = { blog, recipes, reviews, sections };

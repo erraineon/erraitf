@@ -1,9 +1,8 @@
 ---
 title: "Tortellini panna & prosciutto"
-categories:
-  dishType: dumpling
-  course: main
-  cuisine: italian
+dishType: dumpling
+course: main
+cuisine: italian
 pubDate: 2026-11-14
 heroImage: tortellini-panna-and-prosciutto.jpeg
 ---

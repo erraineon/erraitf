@@ -1,9 +1,8 @@
 ---
 title: "Cobb salad"
-categories:
-  dishType: salad
-  course: main
-  cuisine: american
+dishType: salad
+course: main
+cuisine: american
 pubDate: 2026-11-14
 ---
 

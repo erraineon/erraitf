@@ -1,9 +1,8 @@
 ---
 title: Polenta
-categories:
-  dishType: grain
-  course: main
-  cuisine: italian
+dishType: grain
+course: main
+cuisine: italian
 pubDate: 2026-11-14
 heroImage: polenta.jpeg
 ---

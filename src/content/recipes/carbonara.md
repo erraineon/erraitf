@@ -1,10 +1,9 @@
 ---
 title: Carbonara
 description: Yields 2 large servings
-categories:
-  dishType: pasta
-  course: main
-  cuisine: italian
+dishType: pasta
+course: main
+cuisine: italian
 pubDate: 2026-11-14
 heroImage: carbonara.jpg
 ---

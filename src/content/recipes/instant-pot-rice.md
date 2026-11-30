@@ -1,8 +1,7 @@
 ---
 title: "Instant Pot rice"
-categories:
-  dishType: grain
-  course: side
+dishType: grain
+course: side
 pubDate: 2026-11-14
 ---
 

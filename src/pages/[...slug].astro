@@ -8,6 +8,7 @@ export async function getStaticPaths() {
   const sections = await getCollection("sections");
   const paths = await Promise.all(
     sections.map(async (section) => {
+      if (section.data.inline) return [];
       const posts = await getCollection(section.data.sourceCollection);
       return posts.map((post) => {
         // Blog posts don't get a route prefix, everything else does

@@ -1,10 +1,9 @@
 ---
 title: "Walnut pesto pasta"
 description: "Serving suggestion: green beans boiled in pasta water"
-categories:
-  dishType: pasta
-  cuisine: italian
-  course: main
+dishType: pasta
+cuisine: italian
+course: main
 pubDate: 2026-11-14
 heroImage: walnut-pesto-pasta.jpeg
 ---

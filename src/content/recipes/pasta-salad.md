@@ -1,9 +1,8 @@
 ---
 title: "Pasta salad"
-categories:
-  dishType: pasta
-  course: main
-  cuisine: american
+dishType: pasta
+course: main
+cuisine: american
 pubDate: 2026-11-14
 heroImage: pasta-salad.jpeg
 ---

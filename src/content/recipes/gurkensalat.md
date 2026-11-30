@@ -1,9 +1,8 @@
 ---
 title: "Gurkensalat"
-categories:
-  dishType: salad
-  course: side
-  cuisine: german
+dishType: salad
+course: side
+cuisine: german
 pubDate: 2026-11-14
 heroImage: gurkensalat.jpeg
 ---

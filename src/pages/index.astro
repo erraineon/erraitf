@@ -103,9 +103,9 @@ const mainStations: [Partial<SubwayStation>, ...Partial<SubwayStation>[]] = [
     colorClass: "text-gray-600",
   },
   {
-    label: "reviews (wip)",
-    colorClass: "text-gray-300",
-    lineClass: "stroke-8 [stroke-dasharray:4_12]",
+    label: "reviews",
+    href: "/reviews",
+    colorClass: "text-gray-600",
   },
   ...posts.map((post, index): Partial<SubwayStation> => ({
     label: post.data.title,

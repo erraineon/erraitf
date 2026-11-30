@@ -1,9 +1,8 @@
 ---
 title: Aglio & olio
-categories:
-  course: main
-  dishType: pasta
-  cuisine: italian
+course: main
+dishType: pasta
+cuisine: italian
 pubDate: 2026-11-14
 heroImage: aglio-olio.jpeg
 ---

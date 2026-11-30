@@ -1,10 +1,9 @@
 ---
 title: Japanese curry
 description: "Yields 1 large pot • 8 servings • Pair with 4 cups of cooked rice"
-categories:
-  dishType: stew
-  course: main
-  cuisine: japanese
+dishType: stew
+course: main
+cuisine: japanese
 pubDate: 2026-11-14
 heroImage: japanese-curry.jpeg
 singleColumn: true

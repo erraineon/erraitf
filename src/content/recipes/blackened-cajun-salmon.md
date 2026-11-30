@@ -1,9 +1,8 @@
 ---
 title: Blackened Cajun salmon
-categories:
-  dishType: seafood
-  course: main
-  cuisine: american
+dishType: seafood
+course: main
+cuisine: american
 pubDate: 2026-11-14
 heroImage: blackened-cajun-salmon.jpeg
 ---

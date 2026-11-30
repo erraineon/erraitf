@@ -1,9 +1,8 @@
 ---
 title: "Kielbasa pierogi"
-categories:
-  dishType: dumpling
-  course: main
-  cuisine: eastern-european
+dishType: dumpling
+course: main
+cuisine: eastern-european
 pubDate: 2026-11-14
 ---
 

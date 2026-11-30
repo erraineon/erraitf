@@ -1,9 +1,8 @@
 ---
 title: "Steak tips"
-categories:
-  dishType: meat
-  course: main
-  cuisine: american
+dishType: meat
+course: main
+cuisine: american
 pubDate: 2026-11-14
 ---
 
