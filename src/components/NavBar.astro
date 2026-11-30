@@ -1,29 +1,63 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import SubwayNav from "./SubwayNav.astro";
 
 type Props = HTMLAttributes<"nav">;
 
 const { class: className, ...rest } = Astro.props;
-
-const links = [
-  { href: "/", label: "Home", bg: "bg-gray-900" },
-  { href: "/posts", label: "Posts", bg: "bg-cyan-400" },
-  { href: "/photos", label: "Photos", bg: "bg-accent-600" },
-  { href: "/about", label: "About", bg: "bg-yellow-400" },
-];
 ---
 
-<nav
-  class:list={[
-    "flex justify-center gap-4 p-4 font-light print:hidden",
-    className,
-  ]}
+<SubwayNav
+  class:list={["px-4 py-4 font-light print:hidden", className]}
   {...rest}
->
-  {links.map(({ href, label, bg }) => (
-    <a href={href} class="flex flex-col">
-      {label}
-      <div class:list={["h-0.5 w-full", bg]} />
-    </a>
-  ))}
-</nav>
+  stations={[
+    {
+      href: "/",
+      label: "Home",
+      angle: 0,
+      spacing: 48,
+      colorClass: "text-gray-600",
+      outerClass:
+        "transition-transform duration-100 ease-out group-hover:scale-110",
+      innerClass:
+        "bg-white transition-transform duration-100 ease-out group-hover:scale-155",
+      labelSide: "above",
+      labelOffset: 14,
+      stationRadius: 12,
+      lineClass: "stroke-4",
+    },
+    {
+      href: "/posts",
+      label: "Posts",
+      colorClass: "text-accent-600",
+      lineColorClass: "text-gray-600",
+      labelSide: "below",
+    },
+    {
+      href: "/photos",
+      label: "Photos",
+      colorClass: "text-cyan-400",
+      lineColorClass: "text-gray-600",
+      labelSide: "above",
+    },
+    {
+      href: "/about",
+      label: "About",
+      colorClass: "text-yellow-400",
+      lineColorClass: "text-gray-600",
+      labelSide: "below",
+    },
+    {
+      href: "/recipes",
+      label: "Recipes",
+      colorClass: "text-gray-600",
+      labelSide: "above",
+    },
+    {
+      href: "/reviews",
+      label: "Reviews",
+      colorClass: "text-gray-600",
+      labelSide: "below",
+    },
+  ]}
+/>

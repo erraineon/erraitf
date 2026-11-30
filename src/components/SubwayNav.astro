@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import type { HTMLAttributes } from "astro/types";
 
 interface Point {
   x: number;
@@ -15,7 +16,7 @@ export interface SubwayStation {
   outerClass: string;
   innerClass: string;
   lineClass: string;
-  labelSide: "left" | "right";
+  labelSide: "left" | "right" | "above" | "below";
   labelOffset: number;
   labelClass: string;
   id?: string;
@@ -32,10 +33,9 @@ export interface SubwayStation {
   lineColorClass?: string;
 }
 
-interface Props {
+interface Props extends HTMLAttributes<"nav"> {
   // At least one station, any unassigned values will get defaults
   stations: [Partial<SubwayStation>, ...Partial<SubwayStation>[]];
-  class?: string;
 }
 
 // Helper functions to calculate paths and arcs
@@ -93,7 +93,7 @@ const connect = (
   };
 };
 
-const { stations, class: className } = Astro.props;
+const { stations, class: className, ...rest } = Astro.props;
 
 // Recursively pair stations to their children and flatten their config between inherited and default.
 const resolveBranch = (
@@ -176,7 +176,7 @@ const paths = pairs.flatMap(({ previous, current }) => {
 ---
 
 <!-- Full width provides a scaling reference or else the observer would need to rely on the parent. mx-auto centers the frame -->
-<nav class:list={["w-full max-w-full overflow-visible", className]}>
+<nav class:list={["w-full max-w-full overflow-visible", className]} {...rest}>
   <!-- The frame sizes the map, the SVG stays fixed for measurement, and the group shifts paths without expanding the viewport -->
   <div class="relative mx-auto" data-subway-frame>
     <svg class="absolute size-full overflow-visible" data-subway-paths>
@@ -202,10 +202,12 @@ const paths = pairs.flatMap(({ previous, current }) => {
       .map((station) => {
         const outer = station.stationRadius * 2;
         const inner = outer * station.innerRadiusRatio;
-        const labelOffset =
-          station.labelSide === "left"
-            ? -station.labelOffset
-            : station.labelOffset;
+        const labelStyles = {
+          left: `left: calc(50% - ${station.labelOffset}px); top: 50%; transform: translate(-100%, -50%);`,
+          right: `left: calc(50% + ${station.labelOffset}px); top: 50%; transform: translateY(-50%);`,
+          above: `left: 50%; top: calc(50% - ${station.labelOffset}px); transform: translate(-50%, -100%);`,
+          below: `left: 50%; top: calc(50% + ${station.labelOffset}px); transform: translateX(-50%);`,
+        };
         return (
           <a
             href={station.href}
@@ -235,7 +237,7 @@ const paths = pairs.flatMap(({ previous, current }) => {
             <div
               data-subway-label
               class:list={["absolute w-max", station.labelClass]}
-              style={`left: calc(50% + ${labelOffset}px); top: 50%; transform: ${station.labelSide === "left" ? "translate(-100%, -50%)" : "translateY(-50%)"};`}
+              style={labelStyles[station.labelSide]}
             >
               {station.id ? (
                 <slot name={station.id}>
@@ -310,6 +312,10 @@ const paths = pairs.flatMap(({ previous, current }) => {
         if (left === Infinity) {
           left = top = right = bottom = 0;
         }
+        left = Math.floor(left);
+        top = Math.floor(top);
+        right = Math.ceil(right);
+        bottom = Math.ceil(bottom);
         const width = right - left || 1;
         const height = bottom - top || 1;
         frame.style.width = `${width}px`;
