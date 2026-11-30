@@ -6,6 +6,7 @@ cuisine: italian
 pubDate: 2026-11-14
 heroImage: tramezzini.jpeg
 singleColumn: true
+structuredData: false
 ---
 
 ## Ingredients

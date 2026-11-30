@@ -20,7 +20,7 @@ heroImage: cantucci.jpeg
 - 1 teaspoon of vanilla or almond extract
 - 100 to 125 grams of almonds
 
-## Instructions
+## Directions
 
 1. Preheat the oven to 350°F. Line a sheet with parchment paper.
 2. Mix the flour, sugar, baking powder, fennel seeds, and salt in a large mixing bowl.

@@ -31,7 +31,7 @@ heroImage: japanese-milkbreads.jpeg
 
 - 1 large egg beaten with 1 tablespoon of water
 
-## Instructions
+## Directions
 
 1. For the tangzhong, whisk all tangzhong ingredients in a saucepan on medium low heat until no lumps remain, whisking constantly until the thickened mixture leaves lines on the bottom of the pan. (About 3 to 5 minutes)
 2. Transfer the tangzhong to the stand mixer bowl. Add cold milk, flour and remaining ingredients in the order listed.

@@ -28,9 +28,7 @@ pubDate: 2026-11-14
 
 ### Cook
 
-This assumes using the induction cooktop with controllable temperature.
-
-1. Heat up pan on medium low setting.
+1. Using an induction cooktop with controllable temperature, heat up pan on medium low setting.
 2. Grease the pan with some butter.
 3. Add 4 ounces of batter, and swirl to coat the bottom.
 4. Turn heat to 320°F, flip once it starts bubbling and the edges start curling.

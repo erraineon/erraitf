@@ -3,6 +3,7 @@ title: "Pullman loaf (pain de mie)"
 dishType: bread
 cuisine: french
 pubDate: 2026-11-14
+structuredData: false
 ---
 
 ## Ingredients

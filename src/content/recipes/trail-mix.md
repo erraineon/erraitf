@@ -4,6 +4,7 @@ description: Going for a 65% nuts and 35% fruit ratio
 course: snack
 cuisine: american
 pubDate: 2026-11-14
+structuredData: false
 ---
 
 ## Ingredients

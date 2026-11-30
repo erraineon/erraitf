@@ -4,6 +4,7 @@ dishType: pastry
 course: dessert
 cuisine: italian
 pubDate: 2026-11-14
+structuredData: false
 ---
 
 ## Ingredients

@@ -1,0 +1,44 @@
+---
+import { getImage } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import type { RecipeContent } from "../plugins/recipesPlugin";
+
+interface Props {
+  recipe: CollectionEntry<"recipes">;
+  markdownFrontmatter: Record<string, unknown>;
+}
+
+// This is to add a JSON-LD script for recipes that conform to the standard. The actual extraction happens through the satteri plugin
+// while this is just a mapping exercise
+const { recipe, markdownFrontmatter } = Astro.props;
+const recipeContent = markdownFrontmatter.recipeContent as
+  RecipeContent | undefined;
+const structuredData =
+  recipe.data.structuredData !== false &&
+  recipeContent?.recipeIngredient.length &&
+  recipeContent.recipeInstructions.length
+    ? {
+        // https://schema.org/Recipe
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        name: recipe.data.title,
+        description: recipe.data.description,
+        url: new URL(Astro.url.pathname, Astro.site).href,
+        datePublished: recipe.data.pubDate.toISOString(),
+        dateModified: recipe.data.updatedDate?.toISOString(),
+        recipeCategory: recipe.data.course ?? recipe.data.dishType ?? undefined,
+        recipeCuisine: recipe.data.cuisine ?? undefined,
+        image: recipe.data.heroImage
+          ? new URL(
+              (await getImage({ src: recipe.data.heroImage, width: 1440 })).src,
+              Astro.site,
+            ).href
+          : undefined,
+        ...recipeContent,
+      }
+    : undefined;
+const recipeJson =
+  structuredData && JSON.stringify(structuredData).replace(/</g, "\\u003C");
+---
+
+{recipeJson && <script type="application/ld+json" set:html={recipeJson} />}

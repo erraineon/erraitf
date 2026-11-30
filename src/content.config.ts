@@ -31,6 +31,8 @@ const recipes = defineCollection({
       isDraft: z.boolean().optional(),
       singleColumn: z.boolean().optional(),
       thinFirstColumn: z.boolean().optional(),
+      // Opt out of automatic Recipe JSON-LD for nonstandard or incomplete recipes
+      structuredData: z.boolean().optional(),
     }),
 });
 

@@ -5,6 +5,7 @@ course: main
 cuisine: italian
 pubDate: 2026-11-14
 heroImage: risotto-salsiccia-and-funghi.jpeg
+structuredData: false
 ---
 
 ## Ingredients

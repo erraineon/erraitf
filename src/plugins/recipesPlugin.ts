@@ -22,6 +22,63 @@ function isH2(node: MdastNode) {
   return node.type === "heading" && node.depth === 2;
 }
 
+function recipeSection(
+  children: RootContent[],
+  context: MdastVisitorContext,
+  heading: string,
+) {
+  const start = children.findIndex(
+    (node) => isH2(node) && context.textContent(node) === heading,
+  );
+  if (start < 0) return [];
+  const end = children.findIndex((node, i) => i > start && isH2(node));
+  return children.slice(start + 1, end < 0 ? undefined : end);
+}
+
+function extractRecipeContent(
+  children: RootContent[],
+  context: MdastVisitorContext,
+) {
+  const ingredients = recipeSection(children, context, "Ingredients").flatMap(
+    (node) =>
+      node.type === "list"
+        ? node.children.map((item) => context.textContent(item).trim())
+        : [],
+  );
+  const directions: {
+    name: string;
+    steps: { "@type": "HowToStep"; text: string }[];
+  }[] = [{ name: "", steps: [] }];
+
+  // H3 headings group direction list items into HowToSections
+  for (const node of recipeSection(children, context, "Directions")) {
+    if (node.type === "heading" && node.depth === 3) {
+      directions.push({ name: context.textContent(node), steps: [] });
+    } else if (node.type === "list") {
+      directions[directions.length - 1].steps.push(
+        ...node.children.map((item) => ({
+          "@type": "HowToStep" as const,
+          text: context.textContent(item).trim(),
+        })),
+      );
+    }
+  }
+
+  return {
+    recipeIngredient: ingredients,
+    recipeInstructions: directions
+      .filter(({ steps }) => steps.length > 0)
+      .map(({ name, steps }) =>
+        name
+          ? [{ "@type": "HowToSection" as const, name, itemListElement: steps }]
+          : steps,
+      )
+      .flat(),
+  };
+}
+
+export type RecipeContent = ReturnType<typeof extractRecipeContent>;
+
 export function recipesPlugin({ fileURL }: PluginFactoryContext) {
   if (!fileURL?.pathname.includes("/src/content/recipes/")) return false;
 
@@ -29,6 +86,13 @@ export function recipesPlugin({ fileURL }: PluginFactoryContext) {
     name: "recipes",
     after(root, context) {
       const children = root.children;
+      // Extract from the original Markdown before changing its layout
+      if (context.data.astro?.frontmatter) {
+        context.data.astro.frontmatter.recipeContent = extractRecipeContent(
+          children,
+          context,
+        );
+      }
       sectionIngredientsTwoColumns(children, context, root);
       hideLinksInPrinting(children, context);
     },
