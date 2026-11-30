@@ -2,7 +2,25 @@ import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 
 export async function GET(context) {
-  const blog = await getCollection("blog", (x) => !x.data.isDraft);
+  const [blog, reviews] = await Promise.all([
+    getCollection("blog", (post) => !post.data.isDraft),
+    getCollection("reviews", (review) => !review.data.isDraft),
+  ]);
+  const items = [
+    ...blog.map((post) => ({
+      title: post.data.title,
+      pubDate: post.data.updatedDate ?? post.data.pubDate,
+      description: post.data.description,
+      link: post.id,
+    })),
+    ...reviews.map((review) => ({
+      title: review.data.title,
+      pubDate: review.data.updatedDate ?? review.data.pubDate,
+      description: `My short review of ${review.data.title}`,
+      link: new URL(`reviews/#${review.id}`, context.site).href,
+    })),
+  ].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+
   return rss({
     // `<title>` field in output xml
     title: "Errai’s site",
@@ -13,14 +31,7 @@ export async function GET(context) {
     site: context.site,
     // Array of `<item>`s in output xml
     // See "Generating items" section for examples using content collections and glob imports
-    items: blog.map((post) => ({
-      title: post.data.title,
-      pubDate: post.data.updatedDate ?? post.data.pubDate,
-      description: post.data.description,
-      // Compute RSS link from post `id`
-      // This example assumes all posts are rendered as `/blog/[id]` routes
-      link: post.id,
-    })),
+    items,
     // (optional) inject custom xml
     customData: `<language>en-us</language>`,
   });
