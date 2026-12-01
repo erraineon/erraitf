@@ -30,8 +30,8 @@ const verticalPostsGap = 48;
           class: `
             text-accent-600 text-xl font-bold uppercase stroke-8
             **:transition-transform **:duration-100 **:ease-out
-            group-hover:label:translate-x-[calc(var(--nudge-x)*3px)] group-hover:label:translate-y-[calc(var(--nudge-y)*3px)]
-            group-hover:outer:scale-110 group-hover:inner:scale-155
+            group-hover:subway-text:translate-x-[calc(var(--nudge-x)*3px)] group-hover:subway-text:translate-y-[calc(var(--nudge-y)*3px)]
+            group-hover:subway-outer:scale-110 group-hover:subway-inner:scale-155
           `,
           labelSide: "right",
           spacing: 128,
@@ -43,7 +43,7 @@ const verticalPostsGap = 48;
           id: "about",
           label: "About",
           href: "/about",
-          class: "text-yellow-400 line:text-gray-600",
+          class: "text-yellow-400 subway-line:text-gray-600",
         },
         {
           id: "photos",
@@ -73,7 +73,7 @@ const verticalPostsGap = 48;
           href: "https://discordapp.com/users/382774230267330567",
           icon: "simple-icons:discord",
           class:
-            "line:text-yellow-400 group-hover:outer:scale-130 group-hover:inner:scale-110",
+            "subway-line:text-yellow-400 group-hover:subway-outer:scale-130 group-hover:subway-inner:scale-110",
         },
         {
           class: "stroke-32",
@@ -117,7 +117,7 @@ const verticalPostsGap = 48;
                 radius: 12,
                 innerRadius: 8,
                 class:
-                  "stroke-24 text-sm font-normal normal-case group-hover:outer:scale-150 group-hover:inner:scale-120",
+                  "stroke-24 text-sm font-normal normal-case group-hover:subway-outer:scale-150 group-hover:subway-inner:scale-120",
                 labelSide: "right",
               }
             : index === 2

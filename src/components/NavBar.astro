@@ -21,8 +21,8 @@ const { class: className, ...rest } = Astro.props;
       class: `
         text-gray-600 stroke-4
         **:transition-transform **:duration-100 **:ease-out
-        group-hover:label:translate-x-[calc(var(--nudge-x)*3px)] group-hover:label:translate-y-[calc(var(--nudge-y)*3px)]
-        group-hover:outer:scale-110 group-hover:inner:scale-125
+        group-hover:subway-text:translate-x-[calc(var(--nudge-x)*3px)] group-hover:subway-text:translate-y-[calc(var(--nudge-y)*3px)]
+        group-hover:subway-outer:scale-110 group-hover:subway-inner:scale-125
       `,
       labelSide: "above",
       labelOffset: 14,
@@ -31,7 +31,7 @@ const { class: className, ...rest } = Astro.props;
     {
       href: "/posts",
       label: "Posts",
-      class: "text-accent-600 line:text-gray-600",
+      class: "text-accent-600 subway-line:text-gray-600",
       labelSide: "below",
     },
     {

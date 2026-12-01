@@ -119,7 +119,7 @@ const resolveBranch = (
       station.innerRadius ??
       (station.radius === undefined ? inherited.innerRadius : undefined) ??
       radius / 2,
-    class: twMerge(previous?.class ?? "inner:bg-white", station.class),
+    class: twMerge(previous?.class ?? "subway-inner:bg-white", station.class),
     labelSide: station.labelSide ?? inherited.labelSide ?? "right",
     labelOffset: station.labelOffset ?? inherited.labelOffset ?? 12,
     position: { x: base.x + offset.x, y: base.y + offset.y },
@@ -238,21 +238,24 @@ const paths = pairs.flatMap(({ previous, current }) => {
               >
                 {station.icon && <Icon name={station.icon} class="size-3/5" />}
               </span>
+              {/* The ::after is to prevent animation flickering */}
               <div
-                class="absolute w-max"
+                class="absolute w-max after:absolute after:-inset-1"
                 data-part="label"
                 style={
                   labelStyles[station.labelSide] +
                   labelDirections[station.labelSide]
                 }
               >
-                {station.id ? (
-                  <slot name={station.id}>
+                <div data-part="text">
+                  {station.id ? (
+                    <slot name={station.id}>
+                      <span>{station.label}</span>
+                    </slot>
+                  ) : (
                     <span>{station.label}</span>
-                  </slot>
-                ) : (
-                  <span>{station.label}</span>
-                )}
+                  )}
+                </div>
               </div>
             </div>
           </a>

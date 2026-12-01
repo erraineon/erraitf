@@ -1,10 +1,11 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@custom-variant outer (& [data-part="outer"]);
-@custom-variant inner (& [data-part="inner"]);
-@custom-variant label (& [data-part="label"]);
-@custom-variant line (&[data-part="line"]);
+@custom-variant subway-outer (& [data-part="outer"]);
+@custom-variant subway-inner (& [data-part="inner"]);
+@custom-variant subway-label (& [data-part="label"]);
+@custom-variant subway-text (& [data-part="text"]);
+@custom-variant subway-line (&[data-part="line"]);
 
 @theme {
   --color-accent-50: #fff0f3;
