@@ -62,6 +62,8 @@ fieldDisplay:
         label: Chinese
       - value: french
         label: French
+      - value: mexican
+        label: Mexican
       - value: german
         label: German
       - value: japanese

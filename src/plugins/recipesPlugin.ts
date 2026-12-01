@@ -154,13 +154,12 @@ function sectionIngredientsTwoColumns(
             ? context.data.astro?.frontmatter?.thinFirstColumn !== true
               ? "sm:grid-cols-2"
               : "sm:grid-cols-[1fr_2fr]"
-            : "sm:grid-cols-1",
+            : "sm:grid-cols-1 print:block",
           "sm:gap-4",
           "[&_ol,&_ul]:list-none",
           "[&_ol,&_ul]:ps-0",
           "[&_li]:ps-0",
           "[&_h2]:mt-0",
-          "print:block",
         ],
       ),
       ...children.slice(flushIndex),
