@@ -10,53 +10,51 @@ const { class: className, ...rest } = Astro.props;
 <SubwayNav
   class:list={["px-4 py-4 font-light print:hidden", className]}
   {...rest}
+  size={{ width: 304, height: 80 }}
   stations={[
     {
+      position: { x: 32, y: 40 },
       href: "/",
       label: "Home",
       angle: 0,
       spacing: 48,
-      colorClass: "text-gray-600",
-      outerClass:
-        "transition-transform duration-100 ease-out group-hover:scale-110",
-      innerClass:
-        "bg-white transition-transform duration-100 ease-out group-hover:scale-155",
+      class: `
+        text-gray-600 stroke-4
+        **:transition-transform **:duration-100 **:ease-out
+        group-hover:label:translate-x-[calc(var(--nudge-x)*3px)] group-hover:label:translate-y-[calc(var(--nudge-y)*3px)]
+        group-hover:outer:scale-110 group-hover:inner:scale-125
+      `,
       labelSide: "above",
       labelOffset: 14,
-      stationRadius: 12,
-      lineClass: "stroke-4",
+      radius: 12,
     },
     {
       href: "/posts",
       label: "Posts",
-      colorClass: "text-accent-600",
-      lineColorClass: "text-gray-600",
+      class: "text-accent-600 line:text-gray-600",
       labelSide: "below",
     },
     {
       href: "/photos",
       label: "Photos",
-      colorClass: "text-cyan-400",
-      lineColorClass: "text-gray-600",
+      class: "text-cyan-400",
       labelSide: "above",
     },
     {
       href: "/about",
       label: "About",
-      colorClass: "text-yellow-400",
-      lineColorClass: "text-gray-600",
+      class: "text-yellow-400",
       labelSide: "below",
     },
     {
       href: "/recipes",
       label: "Recipes",
-      colorClass: "text-gray-600",
+      class: "text-gray-600",
       labelSide: "above",
     },
     {
       href: "/reviews",
       label: "Reviews",
-      colorClass: "text-gray-600",
       labelSide: "below",
     },
   ]}

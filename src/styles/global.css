@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@custom-variant outer (& [data-part="outer"]);
+@custom-variant inner (& [data-part="inner"]);
+@custom-variant label (& [data-part="label"]);
+@custom-variant line (&[data-part="line"]);
+
 @theme {
   --color-accent-50: #fff0f3;
   --color-accent-100: #ffe2e7;

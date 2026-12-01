@@ -15,143 +15,137 @@ const posts = (await getCollection("blog"))
       (a.data.updatedDate ?? a.data.pubDate).valueOf(),
   );
 
-const mainStations: [Partial<SubwayStation>, ...Partial<SubwayStation>[]] = [
-  {
-    id: "posts",
-    label: "Posts",
-    href: "/posts",
-    colorClass: "text-accent-600",
-    outerClass:
-      "transition-transform duration-100 ease-out group-hover:scale-110",
-    innerClass:
-      "bg-white transition-transform duration-100 ease-out group-hover:scale-155",
-    labelSide: "right",
-    spacing: 128,
-    stationRadius: 24,
-    innerRadiusRatio: 0.5,
-    lineClass: "stroke-8",
-    labelOffset: 32,
-    labelClass: "text-xl font-bold uppercase",
-    angle: -45,
-  },
-  {
-    id: "about",
-    label: "About",
-    href: "/about",
-    colorClass: "text-yellow-400",
-    lineColorClass: "text-gray-600",
-  },
-  {
-    id: "photos",
-    label: "Photos",
-    href: "/photos",
-    colorClass: "text-cyan-400",
-    lineColorClass: "text-gray-600",
-  },
-  {
-    id: "logo",
-    label: "",
-    angle: -90,
-    stationRadius: 38,
-    position: { x: 72, y: -128 },
-    turn: { radius: 32 },
-    labelSide: "left",
-    labelOffset: 56,
-    labelClass: "normal-case",
-    colorClass: "text-gray-600",
-  },
-  {
-    from: "about",
-    stationRadius: 16,
-    angle: 0,
-    position: { x: 48, y: 48 },
-    turn: { radius: 32, startAngle: 90 },
-    innerRadiusRatio: 3 / 4,
-    spacing: 32,
-    href: "https://discordapp.com/users/382774230267330567",
-    icon: "simple-icons:discord",
-    outerClass:
-      "transition-transform duration-100 ease-out group-hover:scale-130",
-    innerClass:
-      "bg-white transition-transform duration-100 ease-out group-hover:scale-110",
-  },
-  {
-    lineClass: "stroke-32",
-    href: "https://x.com/errai",
-    icon: "simple-icons:twitter",
-  },
-  {
-    href: "https://github.com/erraineon",
-    icon: "simple-icons:github",
-  },
-  {
-    lineClass: "stroke-8",
-    spacing: 48,
-    href: "/about#links",
-    icon: "lucide:ellipsis",
-  },
-  {
-    from: "posts",
-    href: "/recipes",
-    label: "recipes",
-    labelSide: "right",
-    angle: -90,
-    position: { x: -48, y: -128 },
-    turn: { radius: 32, startAngle: 180 },
-    spacing: 64,
-    stationRadius: 18,
-    colorClass: "text-gray-600",
-  },
-  {
-    label: "reviews",
-    href: "/reviews",
-    colorClass: "text-gray-600",
-  },
-  ...posts.map((post, index): Partial<SubwayStation> => ({
-    label: post.data.title,
-    href: `/${post.id}`,
-    ...(index === 0
-      ? {
-          from: "posts",
-          angle: 45,
-          spacing: 56,
-          stationRadius: 12,
-          innerRadiusRatio: 2 / 3,
-          lineClass: "stroke-24",
-          labelSide: "right",
-          labelClass: "text-sm",
-          outerClass:
-            "transition-transform duration-100 ease-out group-hover:scale-150",
-          innerClass:
-            "bg-white transition-transform duration-100 ease-out group-hover:scale-120",
-        }
-      : index === 2
-        ? {
-            labelSide: "left",
-          }
-        : index === 3
-          ? {
-              angle: 90,
-              position: { x: 24, y: 48 },
-              turn: { radius: 32 },
-              spacing: 48,
-              labelOffset: 32,
-            }
-          : {}),
-  })),
-
-  {
-    // Dummy station to cap the path off
-    spacing: 24,
-    label: "",
-    innerRadiusRatio: 0,
-  },
-];
+const verticalPostsGap = 48;
 ---
 
 <BaseLayout title="Home" description="Errai's personal website">
   <div class="flex w-full flex-1 items-center justify-center p-4">
-    <SubwayNav stations={mainStations}>
+    <SubwayNav
+      stations={[
+        {
+          id: "posts",
+          label: "Posts",
+          href: "/posts",
+          position: { x: 70, y: 375 },
+          class: `
+            text-accent-600 text-xl font-bold uppercase stroke-8
+            **:transition-transform **:duration-100 **:ease-out
+            group-hover:label:translate-x-[calc(var(--nudge-x)*3px)] group-hover:label:translate-y-[calc(var(--nudge-y)*3px)]
+            group-hover:outer:scale-110 group-hover:inner:scale-155
+          `,
+          labelSide: "right",
+          spacing: 128,
+          radius: 24,
+          labelOffset: 32,
+          angle: -45,
+        },
+        {
+          id: "about",
+          label: "About",
+          href: "/about",
+          class: "text-yellow-400 line:text-gray-600",
+        },
+        {
+          id: "photos",
+          label: "Photos",
+          href: "/photos",
+          class: "text-cyan-400",
+        },
+        {
+          id: "logo",
+          label: "",
+          angle: -90,
+          radius: 38,
+          position: { x: 72, y: -128 },
+          turn: { radius: 32 },
+          labelSide: "left",
+          labelOffset: 56,
+          class: "text-gray-600 normal-case",
+        },
+        {
+          from: "about",
+          radius: 16,
+          angle: 0,
+          position: { x: 48, y: 48 },
+          turn: { radius: 32, startAngle: 90 },
+          innerRadius: 12,
+          spacing: 32,
+          href: "https://discordapp.com/users/382774230267330567",
+          icon: "simple-icons:discord",
+          class:
+            "line:text-yellow-400 group-hover:outer:scale-130 group-hover:inner:scale-110",
+        },
+        {
+          class: "stroke-32",
+          href: "https://x.com/errai",
+          icon: "simple-icons:twitter",
+        },
+        {
+          href: "https://github.com/erraineon",
+          icon: "simple-icons:github",
+        },
+        {
+          class: "stroke-8",
+          spacing: 48,
+          href: "/about#links",
+          icon: "lucide:ellipsis",
+        },
+        {
+          from: "posts",
+          href: "/recipes",
+          label: "recipes",
+          labelSide: "right",
+          angle: -90,
+          position: { x: -48, y: -128 },
+          turn: { radius: 32, startAngle: 180 },
+          spacing: 64,
+          radius: 18,
+          class: "text-gray-600",
+        },
+        {
+          label: "reviews",
+          href: "/reviews",
+        },
+        ...posts.map((post, index): Partial<SubwayStation> => ({
+          label: post.data.title,
+          href: `/${post.id}`,
+          ...(index === 0
+            ? {
+                from: "posts",
+                angle: 45,
+                spacing: 56,
+                radius: 12,
+                innerRadius: 8,
+                class:
+                  "stroke-24 text-sm font-normal normal-case group-hover:outer:scale-150 group-hover:inner:scale-120",
+                labelSide: "right",
+              }
+            : index === 2
+              ? {
+                  labelSide: "left",
+                }
+              : index === 3
+                ? {
+                    angle: 90,
+                    position: { x: 24, y: verticalPostsGap },
+                    turn: { radius: 32 },
+                    spacing: verticalPostsGap,
+                    labelOffset: 32,
+                  }
+                : {}),
+        })),
+
+        {
+          // Waypoint to cap the path off
+          spacing: 24,
+        },
+      ]}
+      size={{
+        width: 370,
+        // The height is variable and depends on number of posts
+        height: 560 + (posts.length - 4) * verticalPostsGap + 24,
+      }}
+    >
       <header slot="logo">
         <p class="text-8xl">
           <span class="font-bold tracking-tight text-gray-800">errai</span>
