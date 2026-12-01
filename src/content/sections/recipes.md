@@ -76,6 +76,8 @@ fieldDisplay:
         label: Vietnamese
       - value: indian
         label: Indian
+      - value: korean
+        label: Korean
       - value: filipino
         label: Filipino
 ---

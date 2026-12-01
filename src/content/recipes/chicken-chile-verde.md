@@ -28,3 +28,8 @@ pubDate: 2026-12-01
 3. Blend with an immersion blender, then season to taste with salt.
 4. Return the chicken to the sauce, shredding if desired.
 5. Garnish with chopped cilantro, and serve with corn tortillas and lime wedges.
+
+## Links
+
+- https://www.seriouseats.com/pressure-cooker-fast-and-easy-chicken-chile-verde-recipe
+- With pork instead of chicken: https://tastesbetterfromscratch.com/pork-chile-verde/

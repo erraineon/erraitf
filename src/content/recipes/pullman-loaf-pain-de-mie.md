@@ -31,3 +31,7 @@ image: pullman-loaf-pain-de-mie.jpeg
 10. Place the pan on a baking sheet and bake on the center rack for 45 to 50 minutes, until the bottom sounds hollow when tapped or an instant-read thermometer reads 160°F to 180°F.
 11. Partially slide open the lid and cool for 10 minutes, then invert onto a cooling rack and cover with a clean kitchen towel for 5 minutes. Cool for at least 1 hour before slicing.
 12. Store in a bread bag at room temperature for 4-5 days, or freeze for 3 months.
+
+## Links
+
+- https://veenaazmanov.com/pullman-sandwich-bread-pain-de-mie/
