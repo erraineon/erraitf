@@ -160,6 +160,7 @@ function sectionIngredientsTwoColumns(
           "[&_ol,&_ul]:ps-0",
           "[&_li]:ps-0",
           "[&_h2]:mt-0",
+          "print:block",
         ],
       ),
       ...children.slice(flushIndex),

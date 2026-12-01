@@ -56,14 +56,14 @@ fieldDisplay:
     values:
       - value: american
         label: American
+      - value: italian
+        label: Italian
       - value: chinese
         label: Chinese
       - value: french
         label: French
       - value: german
         label: German
-      - value: italian
-        label: Italian
       - value: japanese
         label: Japanese
       - value: middle-eastern
