@@ -15,19 +15,20 @@ image: tortellini-panna-and-prosciutto.jpeg
 - 2 tablespoons of butter
 - 1 small onion, chopped
 - 1 cup of heavy cream
-- Parmesan
+- 20 grams of Parmesan
 - 2 twigs of thyme
 - Sage
+- Nutmeg
 
 ## Directions
 
-1. Melt butter and fry the onion with 2 pinches of kosher salt.
+1. Melt 2 tablespoons of butter and fry the onion with 2 pinches of kosher salt.
 2. Add the ham and sear for a bit.
 3. Optionally add peas and cook until most liquid evaporates.
-4. Add heavy cream and bring to a simmer.
-5. Add herbs.
+4. Add 1 cup of heavy cream and bring to a simmer.
+5. Add herbs and nutmeg.
 6. Melt parmesan and remove from heat.
-7. Add slightly undercooked tortellini and mix well on high heat.
+7. Add slightly undercooked tortellini and mix well on high heat, adding some starchy water to thicken the sauce if needed.
 8. Grind some black pepper after serving.
 
 ## Links
