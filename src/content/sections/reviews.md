@@ -16,6 +16,8 @@ fieldDisplay:
         label: Movies
       - value: tea
         label: Tea
+      - value: tv-show
+        label: TV Shows
   recommended:
     label: Verdict
     values:
