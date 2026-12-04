@@ -14,6 +14,8 @@ fieldDisplay:
         label: Games
       - value: movie
         label: Movies
+      - value: tea
+        label: Tea
   recommended:
     label: Verdict
     values:
