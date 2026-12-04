@@ -8,7 +8,7 @@
   type: game
 - id: 007-first-light
   title: "007 First Light"
-  recommended: true
+  recommended: false
   pubDate: 2026-12-03
   link: https://store.steampowered.com/app/3768760/007_First_Light/
   type: game
@@ -22,3 +22,11 @@
   link: https://memteaimports.com/products/blue-flower-earl-grey
   image: https://memteaimports.com/cdn/shop/files/blue-flower-earl-grey-black-whole-leaf-loose-tea-circle.png
   body: Strong citrusy aroma.
+- id: les-revenants
+  title: Les Revenants
+  pubDate: 2026-12-04
+  recommended: false
+  type: tv-show
+  link: https://www.imdb.com/title/tt2521668/
+  image: https://m.media-amazon.com/images/M/MV5BMjEwOTExNDY5MV5BMl5BanBnXkFtZTgwMzMzOTU5MTE@._V1_.jpg
+  body: Melodramatic characters in a glacially paced story built around an uncompelling mystery.

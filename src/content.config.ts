@@ -44,10 +44,12 @@ const reviews = defineCollection({
       return file("./src/content/reviews.yaml").load({
         ...context,
         parseData: async ({ id, data, filePath }) => {
-          const rendered = await context.renderMarkdown(
-            data.body as string,
-            filePath ? { fileURL: pathToFileURL(filePath) } : undefined,
-          );
+          const rendered = data.body
+            ? await context.renderMarkdown(
+                data.body as string,
+                filePath ? { fileURL: pathToFileURL(filePath) } : undefined,
+              )
+            : { html: undefined };
           return context.parseData({
             id,
             data: { ...data, bodyHtml: rendered.html },
@@ -60,8 +62,8 @@ const reviews = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      body: z.string(),
-      bodyHtml: z.string(),
+      body: z.string().optional(),
+      bodyHtml: z.string().optional(),
       recommended: z.boolean(),
       favorite: z.boolean().optional(),
       pubDate: z.coerce.date(),
