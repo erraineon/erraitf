@@ -14,10 +14,10 @@ fieldDisplay:
         label: Games
       - value: movie
         label: Movies
-      - value: tea
-        label: Tea
       - value: tv-show
         label: TV Shows
+      - value: tea
+        label: Tea
   recommended:
     label: Verdict
     values:
