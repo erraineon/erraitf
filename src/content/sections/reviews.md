@@ -2,10 +2,10 @@
 title: My reviews
 description: Judge the world
 sourceCollection: reviews
-singleColumn: true
+layout: full
 inline: true
 defaultGroupBy: type
-groupBy: [type, recommended]
+groupBy: [type, rating]
 fieldDisplay:
   type:
     label: Type
@@ -18,13 +18,36 @@ fieldDisplay:
         label: TV Shows
       - value: tea
         label: Tea
-  recommended:
+      - value: anime
+        label: Anime
+        layout: compact
+  rating:
     label: Verdict
     values:
       - value: true
         label: Good
       - value: false
         label: Bad
+      - value: 5
+        label: 5 stars
+      - value: 4.5
+        label: 4.5 stars
+      - value: 4
+        label: 4 stars
+      - value: 3.5
+        label: 3.5 stars
+      - value: 3
+        label: 3 stars
+      - value: 2.5
+        label: 2.5 stars
+      - value: 2
+        label: 2 stars
+      - value: 1.5
+        label: 1.5 stars
+      - value: 1
+        label: 1 star
+      - value: 0.5
+        label: 0.5 stars
 ---
 
 I always wanted to have a space to jot down short thoughts and experiences, mostly to remember I did or tried something before; so I built this! It's a similar idea to https://compend.org, but just for me.

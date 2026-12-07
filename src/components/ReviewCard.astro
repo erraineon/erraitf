@@ -7,71 +7,123 @@ import FormattedDate from "./FormattedDate.astro";
 interface Props {
   entry: CollectionEntry<"reviews">;
   showPostDate: boolean;
+  layout: "full" | "half" | "compact";
 }
 
-const { entry } = Astro.props;
+const { entry, layout } = Astro.props;
+const isCompact = layout === "compact";
 const { data: review } = entry;
-const { Content } = await render({
-  ...entry,
-  rendered: { html: review.bodyHtml },
-});
+const { rating } = review;
+const Content =
+  review.bodyHtml === undefined
+    ? undefined
+    : (await render({ ...entry, rendered: { html: review.bodyHtml } })).Content;
 ---
 
 <article
   id={entry.id}
-  class="flow-root gap-4 outline outline-black/5 print:outline-none prose-h3:mt-2 prose-h3:mb-2 prose-h3:text-xl prose-p:mt-2 prose-p:mb-0"
+  class:list={[
+    "flex flex-col gap-2 prose-h3:mt-2 prose-h3:mb-2 prose-h3:text-xl prose-p:mt-2 prose-p:mb-0",
+    !isCompact && "flow-root outline outline-black/5 print:outline-none",
+  ]}
 >
   {review.image && (
     <a
-      class="mx-auto block w-fit sm:float-right sm:m-4"
+      class="relative mx-auto block w-fit sm:float-right"
       href={review.link}
       target="_blank"
       rel="noopener noreferrer"
+      title={review.title}
     >
       <Image
         src={review.image}
-        height={192}
-        width={256}
+        height={450}
+        width={300}
         alt=""
-        class="not-prose h-32 w-auto justify-self-center object-cover outline outline-black/5"
+        class:list={[
+          "not-prose w-auto object-cover outline outline-black/5",
+          !isCompact && "m-4 h-32",
+        ]}
       />
+      {/* This is so that you can ctrl f the title */}
+      {isCompact && (
+        <span
+          class:list={[
+            "absolute inset-0 overflow-hidden",
+            review.image && "text-transparent",
+          ]}
+        >
+          {review.title}
+        </span>
+      )}
     </a>
   )}
   <div class="px-3 pb-3">
-    <h3>
-      {review.title}
-      <a
-        href={`#${entry.id}`}
-        class="ml-2 inline-block text-gray-400 no-underline hover:text-gray-600"
-      >
-        <Icon name="lucide:link" class="size-4 align-baseline" />
-      </a>
-      {review.link && (
+    <!-- For really long titles -->
+    {!isCompact && (
+      <h3 class="wrap-break-word">
+        {review.title}
         <a
-          href={review.link}
+          href={`#${entry.id}`}
           class="ml-2 inline-block text-gray-400 no-underline hover:text-gray-600"
-          target="_blank"
-          rel="noopener noreferrer"
         >
-          <Icon
-            name="lucide:external-link"
-            class="inline size-4 align-baseline"
-          />
+          <Icon name="lucide:link" class="size-4 align-baseline" />
         </a>
-      )}
-    </h3>
-    <div class="flex items-center gap-4">
-      <div class="flex gap-2">
-        {review.favorite && <Icon class="text-accent-600" name="lucide:star" />}
-
-        <Icon
-          name={review.recommended ? "lucide:thumbs-up" : "lucide:thumbs-down"}
-        />
+        {review.link && (
+          <a
+            href={review.link}
+            class="ml-2 inline-block text-gray-400 no-underline hover:text-gray-600"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon
+              name="lucide:external-link"
+              class="inline size-4 align-baseline"
+            />
+          </a>
+        )}
+      </h3>
+    )}
+    <div
+      class:list={[
+        "flex flex-wrap items-center",
+        isCompact ? "flex-col gap-1" : "gap-4",
+      ]}
+    >
+      <div class="flex gap-2 text-accent-400">
+        {review.favorite && (
+          <Icon name="material-symbols:favorite" aria-label="Favorite" />
+        )}
+        {typeof rating === "number" ? (
+          <span class="flex">
+            {Array.from({ length: 5 }, (_, index) => (
+              <span class="relative block size-4">
+                <Icon
+                  class="size-4 text-gray-200"
+                  name="material-symbols:star"
+                />
+                <Icon
+                  class="absolute inset-0 size-4"
+                  name="material-symbols:star"
+                  style={`clip-path: inset(0 ${100 - Math.max(0, Math.min(rating - index, 1)) * 100}% 0 0)`}
+                />
+              </span>
+            ))}
+          </span>
+        ) : (
+          <Icon
+            name={
+              rating
+                ? "material-symbols:thumb-up"
+                : "material-symbols:thumb-down"
+            }
+          />
+        )}
       </div>
       <span class="font-sans text-sm text-gray-500">
         <FormattedDate date={review.updatedDate ?? review.pubDate} />
       </span>
     </div>
-    <Content />
+    {Content && !isCompact && <Content />}
   </div>
 </article>

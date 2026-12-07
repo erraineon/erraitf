@@ -35,7 +35,7 @@ const {
   defaultGroupBy = "all",
   groupBy = [],
   fieldDisplay = {},
-  singleColumn,
+  layout,
 } = section.data;
 
 const posts = (await getCollection(sourceCollection))
@@ -48,6 +48,20 @@ const posts = (await getCollection(sourceCollection))
 
 const sectionPath = `/${section.id}`;
 const selectedGroupField = groupField ?? defaultGroupBy;
+
+function getLayout(post: (typeof posts)[number]) {
+  const entryOverride =
+    post.collection === "reviews" ? post.data.layout : undefined;
+  const data: Record<string, unknown> = post.data;
+  const groupOverride = Object.entries(fieldDisplay)
+    .map(
+      ([field, display]) =>
+        display.values.find((value) => value.value === data[field])?.layout,
+    )
+    .find((value) => value !== undefined);
+  const resolvedLayout = entryOverride ?? groupOverride ?? layout;
+  return resolvedLayout;
+}
 
 // Link to each grouping and the ungrouped view
 const groupingLinks = [
@@ -162,21 +176,31 @@ if (selectedGroupField === "all") {
         {group.heading && <h2 class="ms-2 inline">{group.heading.label}</h2>}
       </summary>
       {group.heading?.description && <p>{group.heading.description}</p>}
-      <ul
-        class:list={[
-          "grid list-none grid-cols-1 items-start gap-2 p-0 [&>li]:my-0 [&>li]:p-0",
-          !singleColumn && "sm:grid-cols-2",
-        ]}
-      >
-        {group.posts.map((post) => (
-          <li>
-            {post.collection === "reviews" ? (
-              <ReviewCard entry={post} showPostDate={showPostDate} />
-            ) : (
-              <PostCard entry={post} showPostDate={showPostDate} />
-            )}
-          </li>
-        ))}
+      <ul class="grid list-none grid-cols-3 items-start gap-2 p-0 sm:grid-cols-6 [&>li]:my-0 [&>li]:p-0">
+        {group.posts.map((post) => {
+          const postLayout = getLayout(post);
+          return (
+            <li
+              class={
+                postLayout === "full"
+                  ? "col-span-full"
+                  : postLayout === "half"
+                    ? "col-span-3"
+                    : "col-span-1"
+              }
+            >
+              {post.collection === "reviews" ? (
+                <ReviewCard
+                  entry={post}
+                  showPostDate={showPostDate}
+                  layout={postLayout}
+                />
+              ) : (
+                <PostCard entry={post} showPostDate={showPostDate} />
+              )}
+            </li>
+          );
+        })}
       </ul>
     </details>
   ))}

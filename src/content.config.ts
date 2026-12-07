@@ -3,6 +3,8 @@ import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { pathToFileURL } from "node:url";
 
+const listLayout = z.enum(["full", "half", "compact"]);
+
 const blog = defineCollection({
   loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
   schema: ({ image }) =>
@@ -64,7 +66,7 @@ const reviews = defineCollection({
       title: z.string(),
       body: z.string().optional(),
       bodyHtml: z.string().optional(),
-      recommended: z.boolean(),
+      rating: z.union([z.boolean(), z.number().min(0.5).max(5)]),
       favorite: z.boolean().optional(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
@@ -72,6 +74,7 @@ const reviews = defineCollection({
       link: z.string().optional(),
       type: z.string().nullish(),
       isDraft: z.boolean().optional(),
+      layout: listLayout.optional(),
     }),
 });
 
@@ -79,6 +82,7 @@ const fieldValueDisplay = z.object({
   value: z.union([z.string(), z.number(), z.boolean()]),
   label: z.string().optional(),
   description: z.string().optional(),
+  layout: listLayout.optional(),
 });
 
 const fieldDisplay = z.object({
@@ -97,7 +101,7 @@ const sections = defineCollection({
     defaultGroupBy: z.string().default("all"),
     groupBy: z.array(z.string()).default([]),
     fieldDisplay: z.record(z.string(), fieldDisplay).default({}),
-    singleColumn: z.boolean().default(false),
+    layout: listLayout.default("full"),
   }),
 });
 
