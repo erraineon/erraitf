@@ -27,9 +27,11 @@ const Content =
     !isCompact && "flow-root outline outline-black/5 print:outline-none",
   ]}
 >
+  <!-- For compact view, set the link as relative so the hidden title behind it is anchored, and set w-full so that its size is reserved when page loads
+   For desktop, float right -->
   {review.image && (
     <a
-      class="relative mx-auto block w-fit sm:float-right"
+      class={isCompact ? "relative w-full" : "mx-auto block sm:float-right"}
       href={review.link}
       target="_blank"
       rel="noopener noreferrer"
@@ -41,8 +43,8 @@ const Content =
         width={300}
         alt=""
         class:list={[
-          "not-prose w-auto object-cover outline outline-black/5",
-          !isCompact && "m-4 h-32",
+          "not-prose object-cover outline outline-black/5",
+          isCompact ? "w-full" : "m-4 h-32 w-auto",
         ]}
       />
       {/* This is so that you can ctrl f the title */}
@@ -58,7 +60,8 @@ const Content =
       )}
     </a>
   )}
-  <div class="px-3 pb-3">
+  <!-- Always keep the bottom padding  -->
+  <div class:list={[!isCompact && "px-3", "pb-3"]}>
     <!-- For really long titles -->
     {!isCompact && (
       <h3 class="wrap-break-word">

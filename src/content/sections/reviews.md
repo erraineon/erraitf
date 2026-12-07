@@ -14,15 +14,16 @@ fieldDisplay:
         label: Games
       - value: movie
         label: Movies
+        layout: compact
       - value: tv-show
         label: TV Shows
-      - value: tea
-        label: Tea
       - value: anime
         label: Anime
         layout: compact
+      - value: tea
+        label: Tea
   rating:
-    label: Verdict
+    label: Rating
     values:
       - value: true
         label: Good
