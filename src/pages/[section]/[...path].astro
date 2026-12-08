@@ -2,29 +2,106 @@
 import { getCollection, render } from "astro:content";
 import PostCard from "../../components/PostCard.astro";
 import ReviewCard from "../../components/ReviewCard.astro";
+import { Icon } from "astro-icon/components";
 import PageLayout from "../../layouts/PageLayout.astro";
 
-// Get all permutations of sections by grouping field
 export async function getStaticPaths() {
   const sections = await getCollection("sections");
-  return sections.flatMap((section) => {
-    const { groupBy = [], defaultGroupBy = "all" } = section.data;
-    const baseSectionPath = {
-      params: { section: section.id, path: undefined },
-      props: { section },
-    };
-    const groupPaths = ["all", ...groupBy]
-      .filter((field) => field !== defaultGroupBy)
-      .map((field) => ({
-        params: { section: section.id, path: `by/${field}` },
-        props: { section, groupField: field },
+  const pathsBySection = await Promise.all(
+    sections.map(async (section) => {
+      const entries = (
+        await getCollection(section.data.sourceCollection)
+      ).filter((post) => !post.data.isDraft);
+      // Filter by values declared on post fields, in configured order.
+      const filters = section.data.filterBy.flatMap((fieldName) => {
+        const usedValues = [
+          ...new Set(
+            entries.map(
+              (x) => (x.data as Record<string, unknown>)[fieldName] ?? null,
+            ),
+          ),
+        ];
+        const fieldConfiguration =
+          section.data.fieldDisplay[fieldName]?.values ?? [];
+        return usedValues
+          .map((value) => ({
+            fieldName,
+            value,
+            display: fieldConfiguration.find((item) => item.value === value),
+          }))
+          .toSorted((firstOption, secondOption) => {
+            const a = fieldConfiguration.findIndex(
+              (item) => item.value === firstOption.value,
+            );
+            const b = fieldConfiguration.findIndex(
+              (item) => item.value === secondOption.value,
+            );
+            return (
+              (firstOption.value === null ? fieldConfiguration.length : a) -
+              (secondOption.value === null ? fieldConfiguration.length : b)
+            );
+          });
+      });
+      const allGroupings = section.data.groupBy.map((fieldName) => ({
+        fieldName,
+        display: section.data.fieldDisplay[fieldName],
       }));
+      // Undefined selects the unfiltered view or the default grouping
+      const routes = [undefined, ...filters].flatMap((filter) =>
+        [
+          undefined,
+          // Return the cartesian product of groups x filters as paths, except when the filter field is the one being grouped by
+          // aka it makes no sense to group by type and then also filter by type, resulting in only one group being shown
+          ...["all", ...section.data.groupBy].filter((groupByField) =>
+            filter
+              ? groupByField !== filter.fieldName
+              : groupByField !== section.data.defaultGroupBy,
+          ),
+        ].map((groupByField) => {
+          const pathSegments: string[] = [];
+          // Construct the actual paths, i.e. /reviews/type/game/by/rating
+          if (filter) {
+            pathSegments.push(
+              filter.fieldName,
+              filter.value === null ? "uncategorized" : String(filter.value),
+            );
+          }
+          if (groupByField) {
+            pathSegments.push("by", groupByField);
+          }
+          const path = pathSegments.join("/");
+          return {
+            filter,
+            groupByField: groupByField ?? section.data.defaultGroupBy,
+            path: path || undefined,
+          };
+        }),
+      );
 
-    return [baseSectionPath, ...groupPaths];
-  });
+      return routes.map(({ filter, groupByField, path }) => ({
+        params: { section: section.id, path },
+        props: {
+          section,
+          allFilters: filters,
+          allGroupings,
+          routes,
+          currentFilter: filter,
+          currentGroupByField: groupByField,
+        },
+      }));
+    }),
+  );
+  return pathsBySection.flat();
 }
 
-const { section, groupField } = Astro.props;
+const {
+  section,
+  currentGroupByField,
+  currentFilter,
+  allFilters,
+  allGroupings,
+  routes,
+} = Astro.props;
 const { Content } = await render(section);
 
 const {
@@ -32,145 +109,190 @@ const {
   description,
   sourceCollection,
   showPostDate,
-  defaultGroupBy = "all",
-  groupBy = [],
-  fieldDisplay = {},
+  defaultGroupBy,
+  fieldDisplay,
   layout,
 } = section.data;
 
-const posts = (await getCollection(sourceCollection))
-  .filter((post) => !post.data.isDraft)
-  .toSorted(
-    (a, b) =>
-      (b.data.updatedDate ?? b.data.pubDate).valueOf() -
-      (a.data.updatedDate ?? a.data.pubDate).valueOf(),
-  );
+function getHref(path: string | undefined) {
+  return path ? `/${section.id}/${path}` : `/${section.id}`;
+}
 
-const sectionPath = `/${section.id}`;
-const selectedGroupField = groupField ?? defaultGroupBy;
+const selectedFilterDescription = currentFilter?.display?.description;
+
+const currentRoutes = routes.filter(
+  ({ filter }) =>
+    filter?.fieldName === currentFilter?.fieldName &&
+    filter?.value === currentFilter?.value,
+);
+// Link to each grouping and the ungrouped view
+const groupingLinks = [
+  { fieldName: "all", display: undefined },
+  ...allGroupings,
+]
+  // Exclude the group view for the current filter
+  .filter(({ fieldName }) => fieldName !== currentFilter?.fieldName)
+  .map(({ fieldName, display }) => {
+    const route = currentRoutes.find(
+      (route) => route.groupByField === fieldName,
+    )!;
+    return { field: fieldName, path: route.path, display };
+  });
+
+// If we're in the all grouping in filter view, return to the default grouping for the section. Reverse of what entering the filter view in all grouping does
+const clearGrouping =
+  currentGroupByField === "all" ? defaultGroupBy : currentGroupByField;
+// Find the route for that groupBy but without a filter.
+const clearRoute = routes.find(
+  ({ filter, groupByField }) => !filter && groupByField === clearGrouping,
+)!;
+
+const posts = (await getCollection(sourceCollection))
+  .filter((post) => {
+    const data: Record<string, unknown> = post.data;
+    return (
+      // Omit drafts of posts that don't match the filter
+      !post.data.isDraft &&
+      (!currentFilter ||
+        (data[currentFilter.fieldName] ?? null) === currentFilter.value)
+    );
+  })
+  .toSorted(
+    (firstPost, secondPost) =>
+      (secondPost.data.updatedDate ?? secondPost.data.pubDate).valueOf() -
+      (firstPost.data.updatedDate ?? firstPost.data.pubDate).valueOf(),
+  );
 
 function getLayout(post: (typeof posts)[number]) {
   const entryOverride =
     post.collection === "reviews" ? post.data.layout : undefined;
   const data: Record<string, unknown> = post.data;
-  const groupOverride = Object.entries(fieldDisplay)
+  const fieldOverride = Object.entries(fieldDisplay)
     .map(
       ([field, display]) =>
         display.values.find((value) => value.value === data[field])?.layout,
     )
     .find((value) => value !== undefined);
-  const resolvedLayout = entryOverride ?? groupOverride ?? layout;
+  const resolvedLayout = entryOverride ?? fieldOverride ?? layout;
   return resolvedLayout;
 }
 
-// Link to each grouping and the ungrouped view
-const groupingLinks = [
-  ...groupBy.map((field) => ({
-    field,
-    label: fieldDisplay[field]?.label ?? field,
-  })),
-  { field: "all", label: "All" },
-].map((grouping) => ({
-  ...grouping,
-  href:
-    grouping.field === defaultGroupBy
-      ? sectionPath
-      : `${sectionPath}/by/${grouping.field}`,
-}));
-
 let postGroups;
-if (selectedGroupField === "all") {
-  postGroups = [{ heading: null, id: "", posts }];
+if (currentGroupByField === "all") {
+  postGroups = [{ heading: null, id: "", posts: posts }];
 } else {
   // Group posts by the selected field, combining null and missing values
   const postsByGroupValue = Map.groupBy(posts, (post) => {
     const data: Record<string, unknown> = post.data;
-    return data[selectedGroupField] ?? null;
+    return data[currentGroupByField] ?? null;
   });
-  const knownValues = fieldDisplay[selectedGroupField]?.values ?? [];
+  // Assume there are no misconfigured posts
+  const currentGroupBy = allGroupings.find(
+    ({ fieldName }) => fieldName === currentGroupByField,
+  )!;
 
-  // Show known values first, then other values found in posts, then uncategorized
-  const orderedGroupValues = [
-    ...knownValues.map((configuredValue) => configuredValue.value),
-    ...[...postsByGroupValue.keys()].filter(
-      (value) =>
-        value !== null &&
-        !knownValues.some((configuredValue) => configuredValue.value === value),
-    ),
-    null,
-  ];
+  // Show values in configured order, then uncategorized
+  function getOrder(value: unknown) {
+    if (value === null) return currentGroupBy.display.values.length + 1;
+    return currentGroupBy.display.values.findIndex(
+      (item) => item.value === value,
+    );
+  }
+  const orderedGroupValues = [...postsByGroupValue.keys()].toSorted(
+    (a, b) => getOrder(a) - getOrder(b),
+  );
 
   // Build headings from configured labels and descriptions and omit empty groups
-  postGroups = orderedGroupValues
-    .map((value) => {
-      if (value === null) {
-        return {
-          heading: { label: "Uncategorized" },
-          id: "uncategorized",
-          posts: postsByGroupValue.get(null) ?? [],
-        };
-      }
-
-      const valueDisplay = knownValues.find(
-        (configuredValue) => configuredValue.value === value,
-      );
-      return {
-        heading: {
-          label: valueDisplay?.label ?? String(value),
-          description: valueDisplay?.description,
-        },
-        id: String(value),
-        posts: postsByGroupValue.get(value) ?? [],
-      };
-    })
-    .filter((group) => group.posts.length > 0);
+  postGroups = orderedGroupValues.map((value) => {
+    const valueDisplay = currentGroupBy.display.values.find(
+      (configuredValue) => configuredValue.value === value,
+    );
+    return {
+      heading: {
+        label: valueDisplay?.label ?? String(value ?? "Uncategorized"),
+        description: valueDisplay?.description,
+      },
+      id: value === null ? "uncategorized" : String(value),
+      posts: postsByGroupValue.get(value)!,
+    };
+  });
 }
 ---
 
 <PageLayout title={title} description={description}>
-  <Content />
-  <!-- Hide group links if there's none or only one -->
   {groupingLinks.length > 1 && (
     <nav
       slot="header-actions"
-      class="prose prose-ul:list-none prose-ul:ps-0 prose-li:ps-0"
+      class="prose flex-col justify-center prose-a:inline-flex prose-a:items-center prose-a:gap-2 prose-a:px-3 prose-a:py-2 prose-a:no-underline prose-a:data-selected:bg-gray-700 prose-a:data-selected:text-white prose-ul:my-0 prose-ul:list-none prose-ul:ps-0 prose-li:my-0 prose-li:ps-0"
     >
-      <ul class="flex flex-row-reverse justify-end gap-2">
-        {groupingLinks.map(({ field, label, href }) => (
+      <ul class="flex flex-row-reverse gap-2">
+        {groupingLinks.map(({ field, path, display }) => (
           <li>
             <a
-              href={href}
-              aria-current={selectedGroupField === field ? "page" : undefined}
-              class:list={[
-                "px-3 py-2 font-sans no-underline",
-                selectedGroupField === field && "bg-gray-700 prose-invert",
-              ]}
+              href={getHref(path)}
+              data-selected={currentGroupByField === field ? "" : undefined}
             >
-              {label}
+              {field === "all" ? "All" : (display?.label ?? field)}
             </a>
           </li>
         ))}
       </ul>
     </nav>
   )}
-  {selectedGroupField !== "all" && postGroups.length > 0 && (
-    <nav>
-      <ul class="not-prose flex flex-wrap gap-2">
-        {postGroups.map((group) => (
-          <li class="bg-gray-200 px-2 py-0.5 font-sans text-nowrap">
-            <a class="underline" href={`#${group.id}`}>
-              {group.heading?.label}
-            </a>
-          </li>
-        ))}
+  {allFilters.length > 0 && (
+    <nav class="my-4 prose font-sans prose-a:flex prose-a:items-center prose-a:gap-2 prose-a:bg-gray-200 prose-a:px-2 prose-a:py-0.5 prose-a:font-normal prose-a:text-nowrap prose-a:no-underline prose-a:data-selected:bg-gray-700 prose-a:data-selected:text-white prose-ul:list-none prose-ul:ps-0 prose-li:my-0 prose-li:ps-0">
+      <ul class="flex min-w-0 flex-wrap items-center gap-2">
+        {allFilters
+          .map((value) => {
+            const isSelected =
+              currentFilter?.fieldName === value.fieldName &&
+              currentFilter.value === value.value;
+            const grouping =
+              currentGroupByField === value.fieldName
+                ? "all"
+                : currentGroupByField;
+            const route = routes.find(
+              ({ filter, groupByField: group }) =>
+                filter?.fieldName === value.fieldName &&
+                filter.value === value.value &&
+                group === grouping,
+            )!;
+            return {
+              ...value,
+              isSelected,
+              path: isSelected ? clearRoute.path : route.path,
+            };
+          })
+          .map(({ isSelected, path, display, value }) => (
+            <li>
+              <a
+                href={getHref(path)}
+                data-selected={isSelected ? "" : undefined}
+              >
+                {display?.label ??
+                  (value === null ? "Uncategorized" : String(value))}
+                {isSelected && <Icon name="lucide:x" aria-hidden="true" />}
+              </a>
+            </li>
+          ))}
       </ul>
     </nav>
+  )}
+  {selectedFilterDescription ? <p>{selectedFilterDescription}</p> : <Content />}
+  {currentGroupByField !== "all" && (
+    <button
+      type="button"
+      class="cursor-pointer underline"
+      onclick="const shouldOpen = !document.querySelector('details[data-section-group][open]'); document.querySelectorAll('details[data-section-group]').forEach((section) => section.open = shouldOpen)"
+    >
+      Toggle all sections
+    </button>
   )}
   {postGroups.map((group) => (
-    <details open>
+    <details data-section-group open>
       <summary
         id={group.heading ? group.id : undefined}
-        class="mt-10 cursor-pointer"
+        class="mt-4 cursor-pointer"
         hidden={!group.heading}
       >
         {group.heading && <h2 class="ms-2 inline">{group.heading.label}</h2>}

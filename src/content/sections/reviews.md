@@ -4,8 +4,8 @@ description: Judge the world
 sourceCollection: reviews
 layout: full
 inline: true
-defaultGroupBy: type
-groupBy: [type, rating]
+groupBy: [rating]
+filterBy: [type]
 fieldDisplay:
   type:
     label: Type

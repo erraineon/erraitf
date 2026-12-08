@@ -100,6 +100,7 @@ const sections = defineCollection({
     showPostDate: z.boolean().default(true),
     defaultGroupBy: z.string().default("all"),
     groupBy: z.array(z.string()).default([]),
+    filterBy: z.array(z.string()).default([]),
     fieldDisplay: z.record(z.string(), fieldDisplay).default({}),
     layout: listLayout.default("full"),
   }),

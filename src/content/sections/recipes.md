@@ -3,8 +3,9 @@ title: My recipes
 description: What I'm cooking (Work in progress!)
 sourceCollection: recipes
 showPostDate: false
-defaultGroupBy: dishType
-groupBy: [dishType, course, cuisine]
+filterBy: [dishType]
+groupBy: [course, cuisine]
+layout: half
 fieldDisplay:
   dishType:
     label: Dish type
