@@ -5,7 +5,7 @@ sourceCollection: recipes
 showPostDate: false
 filterBy: [dishType]
 groupBy: [course, cuisine]
-layout: half
+layout: third
 fieldDisplay:
   dishType:
     label: Dish type

@@ -298,7 +298,7 @@ if (currentGroupByField === "all") {
         {group.heading && <h2 class="ms-2 inline">{group.heading.label}</h2>}
       </summary>
       {group.heading?.description && <p>{group.heading.description}</p>}
-      <ul class="grid list-none grid-cols-3 items-start gap-2 p-0 sm:grid-cols-6 [&>li]:my-0 [&>li]:p-0">
+      <ul class="grid list-none grid-cols-6 items-start gap-2 p-0 sm:grid-cols-12 [&>li]:my-0 [&>li]:p-0">
         {group.posts.map((post) => {
           const postLayout = getLayout(post);
           return (
@@ -307,8 +307,10 @@ if (currentGroupByField === "all") {
                 postLayout === "full"
                   ? "col-span-full"
                   : postLayout === "half"
-                    ? "col-span-3"
-                    : "col-span-1"
+                    ? "col-span-6"
+                    : postLayout === "third"
+                      ? "col-span-3 sm:col-span-4"
+                      : "col-span-2"
               }
             >
               {post.collection === "reviews" ? (

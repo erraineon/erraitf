@@ -7,7 +7,7 @@ import FormattedDate from "./FormattedDate.astro";
 interface Props {
   entry: CollectionEntry<"reviews">;
   showPostDate: boolean;
-  layout: "full" | "half" | "compact";
+  layout: "full" | "half" | "third" | "compact";
 }
 
 const { entry, layout } = Astro.props;
