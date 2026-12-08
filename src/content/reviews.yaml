@@ -2480,6 +2480,7 @@
   link: "https://backloggd.com/games/the-binding-of-isaac-repentance/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5dfa.jpg"
   type: game
+  layout: compact
 - id: disgaea-pc
   title: "Disgaea PC"
   rating: false
@@ -2487,6 +2488,7 @@
   link: "https://backloggd.com/games/disgaea-pc/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tvw.jpg"
   type: game
+  layout: compact
 - id: deadeye-deepfake-simulacrum
   title: "Deadeye Deepfake Simulacrum"
   rating: false
@@ -2494,6 +2496,7 @@
   link: "https://backloggd.com/games/deadeye-deepfake-simulacrum/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coapj4.jpg"
   type: game
+  layout: compact
 - id: endacopia
   title: "Endacopia"
   rating: false
@@ -2501,6 +2504,7 @@
   link: "https://backloggd.com/games/endacopia/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocnnk.jpg"
   type: game
+  layout: compact
 - id: assassins-creed-black-flag-resynced
   title: "Assassin's Creed Black Flag Resynced"
   rating: false
@@ -2508,6 +2512,7 @@
   link: "https://backloggd.com/games/assassins-creed-black-flag-resynced/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobyue.jpg"
   type: game
+  layout: compact
 - id: borderlands-4
   title: "Borderlands 4"
   rating: 1.5
@@ -2547,6 +2552,7 @@
   link: "https://backloggd.com/games/pragmata/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobxnx.jpg"
   type: game
+  layout: compact
 - id: death-stranding-2-on-the-beach
   title: "Death Stranding 2: On the Beach"
   rating: 3.5
@@ -2594,6 +2600,7 @@
   link: "https://backloggd.com/games/once-upon-a-katamari--1/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaxcx.jpg"
   type: game
+  layout: compact
 - id: hollow-knight-silksong
   title: "Hollow Knight: Silksong"
   rating: 3.5
@@ -2617,6 +2624,7 @@
   link: "https://backloggd.com/games/chroma-zero/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co97ka.jpg"
   type: game
+  layout: compact
 - id: isles-of-sea-and-sky
   title: "Isles of Sea and Sky"
   rating: 2.0
@@ -2624,6 +2632,7 @@
   link: "https://backloggd.com/games/isles-of-sea-and-sky/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8amm.jpg"
   type: game
+  layout: compact
 - id: riven
   title: "Riven"
   rating: false
@@ -2631,6 +2640,7 @@
   link: "https://backloggd.com/games/riven/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8y7n.jpg"
   type: game
+  layout: compact
 - id: donkey-kong-bananza
   title: "Donkey Kong Bananza"
   rating: 3.0
@@ -2654,6 +2664,7 @@
   link: "https://backloggd.com/games/doom-the-dark-ages/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9b3o.jpg"
   type: game
+  layout: compact
 - id: gunstar-heroes
   title: "Gunstar Heroes"
   rating: 3.0
@@ -2661,6 +2672,7 @@
   link: "https://backloggd.com/games/gunstar-heroes/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3wad.jpg"
   type: game
+  layout: compact
 - id: clair-obscur-expedition-33
   title: "Clair Obscur: Expedition 33"
   rating: 5.0
@@ -2676,6 +2688,7 @@
   link: "https://backloggd.com/games/the-talos-principle/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rb5.jpg"
   type: game
+  layout: compact
 - id: braid
   title: "Braid"
   rating: 3.0
@@ -2683,6 +2696,7 @@
   link: "https://backloggd.com/games/braid/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co25ni.jpg"
   type: game
+  layout: compact
 - id: antichamber
   title: "Antichamber"
   rating: 3.0
@@ -2690,6 +2704,7 @@
   link: "https://backloggd.com/games/antichamber/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coado3.jpg"
   type: game
+  layout: compact
 - id: outer-wilds
   title: "Outer Wilds"
   rating: 4.0
@@ -2697,6 +2712,7 @@
   link: "https://backloggd.com/games/outer-wilds/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co65ac.jpg"
   type: game
+  layout: compact
 - id: tunic
   title: "Tunic"
   rating: 3.5
@@ -2704,6 +2720,7 @@
   link: "https://backloggd.com/games/tunic/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/td1t8kb33gyo8mvhl2pc.jpg"
   type: game
+  layout: compact
 - id: baba-is-you
   title: "Baba Is You"
   rating: 4.0
@@ -2711,6 +2728,7 @@
   link: "https://backloggd.com/games/baba-is-you/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2hqt.jpg"
   type: game
+  layout: compact
 - id: the-witness
   title: "The Witness"
   rating: 4.0
@@ -2718,6 +2736,7 @@
   link: "https://backloggd.com/games/the-witness/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3hih.jpg"
   type: game
+  layout: compact
 - id: chants-of-sennaar
   title: "Chants of Sennaar"
   rating: 3.0
@@ -2741,6 +2760,7 @@
   link: "https://backloggd.com/games/grand-theft-auto-v/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbd.jpg"
   type: game
+  layout: compact
 - id: rabi-ribi
   title: "Rabi-Ribi"
   rating: 4.0
@@ -2756,6 +2776,7 @@
   link: "https://backloggd.com/games/void-stranger/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6xgv.jpg"
   type: game
+  layout: compact
 - id: ender-magnolia-bloom-in-the-mist
   title: "Ender Magnolia: Bloom in the Mist"
   rating: 3.0
@@ -2803,6 +2824,7 @@
   link: "https://backloggd.com/games/diceomancer/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7qf8.jpg"
   type: game
+  layout: compact
 - id: stranger-of-paradise-final-fantasy-origin
   title: "Stranger of Paradise: Final Fantasy Origin"
   rating: false
@@ -2810,6 +2832,7 @@
   link: "https://backloggd.com/games/stranger-of-paradise-final-fantasy-origin/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobp48.jpg"
   type: game
+  layout: compact
 - id: sonic-frontiers
   title: "Sonic Frontiers"
   rating: false
@@ -2817,6 +2840,7 @@
   link: "https://backloggd.com/games/sonic-frontiers/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5p52.jpg"
   type: game
+  layout: compact
 - id: final-fantasy-xvi
   title: "Final Fantasy XVI"
   rating: 4.0
@@ -2848,6 +2872,7 @@
   link: "https://backloggd.com/games/patricks-parabox/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2obc.jpg"
   type: game
+  layout: compact
 - id: core-keeper
   title: "Core Keeper"
   rating: 3.0
@@ -2855,6 +2880,7 @@
   link: "https://backloggd.com/games/core-keeper/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocytn.jpg"
   type: game
+  layout: compact
 - id: refind-self-the-personality-test-game
   title: "Refind Self: The Personality Test Game"
   rating: 2.0
@@ -2862,6 +2888,7 @@
   link: "https://backloggd.com/games/refind-self-the-personality-test-game/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co726c.jpg"
   type: game
+  layout: compact
 - id: environmental-station-alpha
   title: "Environmental Station Alpha"
   rating: 4.0
@@ -2877,6 +2904,7 @@
   link: "https://backloggd.com/games/ai-the-somnium-files/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobbvz.jpg"
   type: game
+  layout: compact
 - id: taiji
   title: "Taiji"
   rating: 2.5
@@ -2884,6 +2912,7 @@
   link: "https://backloggd.com/games/taiji/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co42v2.jpg"
   type: game
+  layout: compact
 - id: zero-escape-trilogy
   title: "Zero Escape Trilogy"
   rating: 3.0
@@ -2899,6 +2928,7 @@
   link: "https://backloggd.com/games/nine-sols/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4l2s.jpg"
   type: game
+  layout: compact
 - id: tevi
   title: "Tevi"
   rating: 2.0
@@ -2906,6 +2936,7 @@
   link: "https://backloggd.com/games/tevi/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6luj.jpg"
   type: game
+  layout: compact
 - id: animal-well
   title: "Animal Well"
   rating: 4.0
@@ -2913,6 +2944,7 @@
   link: "https://backloggd.com/games/animal-well/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4hdh.jpg"
   type: game
+  layout: compact
 - id: superliminal
   title: "Superliminal"
   rating: 3.5
@@ -2920,6 +2952,7 @@
   link: "https://backloggd.com/games/superliminal/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1uqz.jpg"
   type: game
+  layout: compact
 - id: spyro-reignited-trilogy
   title: "Spyro Reignited Trilogy"
   rating: 2.0
@@ -2935,6 +2968,7 @@
   link: "https://backloggd.com/games/deaths-gambit-afterlife/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3a9u.jpg"
   type: game
+  layout: compact
 - id: jak-3
   title: "Jak 3"
   rating: 3.0
@@ -2942,6 +2976,7 @@
   link: "https://backloggd.com/games/jak-3/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6kks.jpg"
   type: game
+  layout: compact
 - id: noita
   title: "Noita"
   rating: 4.0
