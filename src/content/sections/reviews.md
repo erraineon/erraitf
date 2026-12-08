@@ -25,6 +25,8 @@ fieldDisplay:
   rating:
     label: Rating
     values:
+      - value: pending
+        label: Pending
       - value: true
         label: Good
       - value: false

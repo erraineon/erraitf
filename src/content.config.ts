@@ -66,7 +66,9 @@ const reviews = defineCollection({
       title: z.string(),
       body: z.string().optional(),
       bodyHtml: z.string().optional(),
-      rating: z.union([z.boolean(), z.number().min(0.5).max(5)]),
+      rating: z
+        .union([z.boolean(), z.number().min(0.5).max(5), z.literal("pending")])
+        .optional(),
       favorite: z.boolean().optional(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),

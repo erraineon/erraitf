@@ -93,36 +93,40 @@ const Content =
         isCompact ? "flex-col gap-1" : "gap-4",
       ]}
     >
-      <div class="flex gap-2 text-accent-400">
-        {review.favorite && (
-          <Icon name="material-symbols:favorite" aria-label="Favorite" />
-        )}
-        {typeof rating === "number" ? (
-          <span class="flex">
-            {Array.from({ length: 5 }, (_, index) => (
-              <span class="relative block size-4">
-                <Icon
-                  class="size-4 text-gray-200"
-                  name="material-symbols:star"
-                />
-                <Icon
-                  class="absolute inset-0 size-4"
-                  name="material-symbols:star"
-                  style={`clip-path: inset(0 ${100 - Math.max(0, Math.min(rating - index, 1)) * 100}% 0 0)`}
-                />
+      {(review.favorite || rating !== undefined) && (
+        <div class="flex gap-2 text-accent-400">
+          {review.favorite && <Icon name="material-symbols:favorite" />}
+          {rating !== undefined &&
+            (typeof rating === "number" ? (
+              <span class="flex">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <span class="relative block size-4">
+                    <Icon
+                      class="size-4 text-gray-200"
+                      name="material-symbols:star"
+                    />
+                    <Icon
+                      class="absolute inset-0 size-4"
+                      name="material-symbols:star"
+                      style={`clip-path: inset(0 ${100 - Math.max(0, Math.min(rating - index, 1)) * 100}% 0 0)`}
+                    />
+                  </span>
+                ))}
               </span>
+            ) : (
+              <Icon
+                name={
+                  rating === "pending"
+                    ? "material-symbols:schedule"
+                    : rating
+                      ? "material-symbols:thumb-up"
+                      : "material-symbols:thumb-down"
+                }
+                title="pending"
+              />
             ))}
-          </span>
-        ) : (
-          <Icon
-            name={
-              rating
-                ? "material-symbols:thumb-up"
-                : "material-symbols:thumb-down"
-            }
-          />
-        )}
-      </div>
+        </div>
+      )}
       <span class="font-sans text-sm text-gray-500">
         <FormattedDate date={review.updatedDate ?? review.pubDate} />
       </span>
