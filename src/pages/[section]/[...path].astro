@@ -137,7 +137,8 @@ const groupingLinks = [
       (route) => route.groupByField === fieldName,
     )!;
     return { field: fieldName, path: route.path, display };
-  });
+  })
+  .toReversed();
 
 // If we're in the all grouping in filter view, return to the default grouping for the section. Reverse of what entering the filter view in all grouping does
 const clearGrouping =
@@ -225,7 +226,7 @@ if (currentGroupByField === "all") {
       slot="header-actions"
       class="prose flex-col justify-center prose-a:inline-flex prose-a:items-center prose-a:gap-2 prose-a:px-3 prose-a:py-2 prose-a:no-underline prose-a:data-selected:bg-gray-700 prose-a:data-selected:text-white prose-ul:my-0 prose-ul:list-none prose-ul:ps-0 prose-li:my-0 prose-li:ps-0"
     >
-      <ul class="flex flex-row-reverse gap-2">
+      <ul class="flex gap-2">
         {groupingLinks.map(({ field, path, display }) => (
           <li>
             <a
