@@ -31,7 +31,7 @@ const Content =
    For desktop, float right -->
   {review.image && (
     <a
-      class={isCompact ? "relative w-full" : "block w-fit sm:float-right"}
+      class={isCompact ? "relative w-full" : "block w-fit sm:float-left"}
       href={review.link}
       target="_blank"
       rel="noopener noreferrer"
@@ -44,7 +44,7 @@ const Content =
         alt=""
         class:list={[
           "not-prose object-cover outline outline-black/5",
-          isCompact ? "w-full" : "m-4 h-64 w-auto sm:h-40",
+          isCompact ? "w-full" : "mr-4 h-auto w-42 sm:w-30",
         ]}
       />
       {/* This is so that you can ctrl f the title */}
