@@ -23,8 +23,8 @@ const Content =
 <article
   id={entry.id}
   class:list={[
-    "flex flex-col gap-2 prose-h3:mt-2 prose-h3:mb-2 prose-h3:text-xl prose-p:mt-2 prose-p:mb-0",
-    !isCompact && "flow-root outline outline-black/5 print:outline-none",
+    "mb-10 flex flex-col gap-2 prose-h3:mt-2 prose-h3:mb-2 prose-h3:text-xl prose-p:mt-2 prose-p:mb-0",
+    isCompact ? "" : "flow-root",
   ]}
 >
   <!-- For compact view, set the link as relative so the hidden title behind it is anchored, and set w-full so that its size is reserved when page loads
@@ -61,7 +61,7 @@ const Content =
     </a>
   )}
   <!-- Always keep the bottom padding  -->
-  <div class:list={[!isCompact && "px-3", "pb-3"]}>
+  <div class:list={[!isCompact && "px-3 pb-3"]}>
     <!-- For really long titles -->
     {!isCompact && (
       <h3 class="wrap-break-word">
