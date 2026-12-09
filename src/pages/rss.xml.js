@@ -19,7 +19,13 @@ export async function GET(context) {
       description: `My short review of ${review.data.title}`,
       link: new URL(`reviews/#${review.id}`, context.site).href,
     })),
-  ].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+  ].sort((a, b) => {
+    const first = firstPost.data.updatedDate ?? firstPost.data.pubDate;
+    const second = secondPost.data.updatedDate ?? secondPost.data.pubDate;
+    if (first === undefined) return second === undefined ? 0 : 1;
+    if (second === undefined) return -1;
+    return second.valueOf() - first.valueOf();
+  });
 
   return rss({
     // `<title>` field in output xml

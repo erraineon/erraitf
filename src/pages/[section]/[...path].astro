@@ -158,11 +158,13 @@ const posts = (await getCollection(sourceCollection))
         (data[currentFilter.fieldName] ?? null) === currentFilter.value)
     );
   })
-  .toSorted(
-    (firstPost, secondPost) =>
-      (secondPost.data.updatedDate ?? secondPost.data.pubDate).valueOf() -
-      (firstPost.data.updatedDate ?? firstPost.data.pubDate).valueOf(),
-  );
+  .toSorted((firstPost, secondPost) => {
+    const first = firstPost.data.updatedDate ?? firstPost.data.pubDate;
+    const second = secondPost.data.updatedDate ?? secondPost.data.pubDate;
+    if (first === undefined) return second === undefined ? 0 : 1;
+    if (second === undefined) return -1;
+    return second.valueOf() - first.valueOf();
+  });
 
 function getLayout(post: (typeof posts)[number]) {
   const entryOverride =

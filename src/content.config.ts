@@ -71,7 +71,7 @@ const reviews = defineCollection({
         .enum(["completed", "abandoned", "in-progress", "backlog"])
         .default("completed"),
       favorite: z.boolean().optional(),
-      pubDate: z.coerce.date(),
+      pubDate: z.coerce.date().optional(),
       updatedDate: z.coerce.date().optional(),
       image: z.optional(image()),
       link: z.string().optional(),

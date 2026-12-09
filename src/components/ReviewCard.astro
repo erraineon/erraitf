@@ -13,6 +13,7 @@ interface Props {
 const { entry, layout } = Astro.props;
 const isCompact = layout === "compact";
 const { data: review } = entry;
+const date = review.updatedDate ?? review.pubDate;
 const { rating } = review;
 const Content =
   review.bodyHtml === undefined
@@ -126,9 +127,11 @@ const Content =
           ))}
       </div>
     )}
-    <span class="font-sans text-sm text-gray-500">
-      <FormattedDate date={review.updatedDate ?? review.pubDate} />
-    </span>
+    {date && (
+      <span class="font-sans text-sm text-gray-500">
+        <FormattedDate date={date} />
+      </span>
+    )}
   </div>
   {Content && !isCompact && <Content />}
 </article>

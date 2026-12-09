@@ -39,7 +39,7 @@
   link: "https://myanimelist.net/anime/306/Abenobashi_Mahou☆Shoutengai"
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1350/113655.jpg?s=9de1aada74f56d7469dfe7fbf84b960d"
   type: anime
-- id: akira
+- id: akira-1988
   layout: compact
   title: "Akira"
   rating: 5
@@ -3487,3 +3487,35 @@
   link: https://myanimelist.net/anime/52215/Chi_Chikyuu_no_Undou_ni_Tsuite
   image: https://cdn.myanimelist.net/r/300x450/images/anime/1749/145922.jpg
   body: Uncommon setting and a large cast of characters who are more like embodiments of the era's various schools of thought than human beings, resulting in an ambitious but predictable and long-winded plot.
+- id: ajin
+  title: "Ajin"
+  pubDate: 2025-08-11
+  rating: 3.5
+  type: manga
+  link: https://myanimelist.net/manga/49865/Ajin
+  image: https://cdn.myanimelist.net/r/300x450/images/manga/3/307700.jpg
+  layout: compact
+- id: akira
+  title: "Akira"
+  pubDate: 2025-09-28
+  rating: 2.5
+  type: manga
+  link: https://myanimelist.net/manga/664/Akira
+  image: https://cdn.myanimelist.net/r/300x450/images/manga/3/271629.jpg
+  layout: compact
+- id: land-of-the-lustruous
+  title: "Land of the Lustrous"
+  pubDate: 2025-11-07
+  rating: 4
+  type: manga
+  link: https://myanimelist.net/manga/44489/Houseki_no_Kuni
+  image: https://cdn.myanimelist.net/r/300x450/images/manga/1/115443.jpg
+  layout: compact
+- id: steel-ball-run
+  title: "JoJo's Bizarre Adventure Part 7: Steel Ball Run"
+  pubDate: 2026-03-11
+  rating: 3.5
+  type: manga
+  link: https://myanimelist.net/manga/1706/JoJo_no_Kimyou_na_Bouken_Part_7__Steel_Ball_Run
+  image: https://cdn.myanimelist.net/r/300x450/images/manga/3/179882.jpg
+  layout: compact

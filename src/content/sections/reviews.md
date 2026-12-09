@@ -20,6 +20,8 @@ fieldDisplay:
       - value: anime
         label: Anime
         layout: compact
+      - value: manga
+        label: Manga
       - value: tea
         label: Tea
   rating:
