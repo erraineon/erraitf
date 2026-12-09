@@ -5,7 +5,7 @@ dishType: pasta
 course: main
 cuisine: italian
 pubDate: 2026-11-14
-image: carbonara.jpg
+image: carbonara.jpeg
 ---
 
 ## Ingredients

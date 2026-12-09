@@ -1,54 +1,48 @@
 ---
-title: "Chili"
+title: "Instant pot chili"
 dishType: stew
 course: main
 cuisine: american
-pubDate: 2026-11-14
+pubDate: 2026-12-09
+image: chili.jpeg
+description: Yields 6 large servings.
+thinFirstColumn: true
 ---
 
 ## Ingredients
 
-- ½ pound of bacon, chopped
+- 8 ounces of bacon, chopped
+- 1 pound of ground beef, 80/20
+- 2 teaspoons of salt, divided
 - 1 large yellow onion, diced
-- 1 red bell pepper, diced
+- 1 green bell pepper, diced
 - 3 cloves of garlic, minced
-- 1 pound of ground beef, 90%
-- 1 ¼ cups of beef broth
-- One 15-ounce can each of each dark red kidney beans and black beans, lightly rinsed and drained
-- 14.5-ounce can of fire-roasted tomatoes
-- 2 ounces of tomato paste
-- 1 tablespoon of Worcestershire sauce
-- 2 ounces of jalapeños in brine OR 8 ounces of fire-roasted chilis
-
-### Spices
-
+- ½ cup of beef broth
+- Two 15-ounce cans of beans, drained and rinsed
+- 14.5-ounce can of tomatoes
+- 4 tablespoons of tomato paste
+- 1 lime, quartered
+- ½ a bunch of cilantro, chopped
 - 1 tablespoon of brown sugar
 - 2 tablespoons of chili powder
 - 1 ½ teaspoons of paprika
-- 1 teaspoon of cumin
+- 2 teaspoons of cumin
 - 1 teaspoon of onion powder
 - ¾ teaspoon of black pepper
-- 1 teaspoon of salt
 - ½ teaspoon of cayenne
-
-### Toppings
-
-- Sour cream
-- Shredded cheese
-- Corn chips
+- Sour cream (optional)
 
 ## Directions
 
-1. Cook bacon until crispy, dry on paper plate, drain most grease.
-2. Cook onion and pepper until soft.
-3. Cook garlic for a minute.
-4. Cook beef until mostly browned.
-5. Add spices and tomato paste and bloom for a minute, then add liquids and stir.
-6. Add everything else, including half of the bacon.
-7. Boil for 2 minutes.
-8. Simmer for 30 minutes uncovered, stir occasionally.
-9. Add the rest of the bacon as a crispy topping.
+1. Preheat instant pot on saute mode on the high setting with 1 tablespoon of olive oil, saute bacon until crispy, then transfer to a bowl and drain most grease out of the pot.
+2. Saute ground beef undisturbed until browned for 7 minutes, then stir and cook for an extra minute before. Transfer to a bowl and add ½ a teaspoon of salt.
+3. Add onion, pepper, jalapenos, garlic, and ½ a teaspoon of salt, stir and cook until soft. Add 4 tablespoons of tomato paste to the center of the pot and bloom for a minute.
+4. Add 1 tablespoon of brown sugar, 2 tablespoons of chili powder, 1 ½ teaspoons of paprika, 2 teaspoons of cumin, 1 teaspoon of onion powder, ¾ teaspoon of black pepper, ½ teaspoon of cayenne, 1 teaspoon of salt.
+5. Add beans, ½ cup of beef broth, tomatoes, ground beef, and half of the bacon, and stir.
+6. Pressure cook on high for 8 minutes and natural release. 9. Reduce as needed until thick, then add cilantro leaves and squeeze half of the lime.
+7. Serve with the rest of the bacon as a crispy topping and top with sour cream.
 
 ## Links
 
-https://sugarspunrun.com/best-chili-recipe/
+- https://sugarspunrun.com/best-chili-recipe/
+- https://cooking.nytimes.com/recipes/1019159-pressure-cooker-classic-beef-chili

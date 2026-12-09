@@ -32,6 +32,7 @@
   body: Melodramatic characters in a glacially paced story built around an uncompelling mystery.
   status: abandoned
 - id: abenobashi-mahoushoutengai
+  layout: compact
   title: "Abenobashi Mahou☆Shoutengai"
   rating: 3
   pubDate: 2023-04-26
@@ -39,6 +40,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1350/113655.jpg?s=9de1aada74f56d7469dfe7fbf84b960d"
   type: anime
 - id: akira
+  layout: compact
   title: "Akira"
   rating: 5
   pubDate: 2016-05-31
@@ -46,6 +48,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1408/114012.jpg?s=cccbe98f0a30d6c557aab125064f127d"
   type: anime
 - id: aku-no-hana
+  layout: compact
   title: "Aku no Hana"
   rating: 3
   pubDate: 2016-05-31
@@ -53,6 +56,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/8/50559.jpg?s=3df6205c2e69ac49c759df26458db6c9"
   type: anime
 - id: akudama-drive
+  layout: compact
   title: "Akudama Drive"
   rating: 3.5
   pubDate: 2024-02-03
@@ -60,6 +64,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1468/109172.jpg?s=c0ec2e05874399a6cbd974adf73904ad"
   type: anime
 - id: ao-no-6-gou
+  layout: compact
   title: "Ao no 6-gou"
   rating: 3.5
   pubDate: 2024-01-31
@@ -67,6 +72,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/20750.jpg?s=f320ef513934cc2f90289eef9c81f7f4"
   type: anime
 - id: baccano
+  layout: compact
   title: "Baccano!"
   rating: 4
   pubDate: 2016-05-31
@@ -74,6 +80,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/14547.jpg?s=5e98367aac97e89614d8deaf9e894149"
   type: anime
 - id: baki
+  layout: compact
   title: "Baki"
   rating: 3
   pubDate: 2024-01-03
@@ -81,6 +88,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1979/93135.jpg?s=27dbeec8a0fe34a76c1919738dce84fa"
   type: anime
 - id: boku-dake-ga-inai-machi
+  layout: compact
   title: "Boku dake ga Inai Machi"
   rating: 3
   pubDate: 2016-05-31
@@ -88,6 +96,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/10/77957.jpg?s=2a823e65b904c9557b2b184f75c69872"
   type: anime
 - id: bokura-no
+  layout: compact
   title: "Bokura no"
   rating: 3
   pubDate: 2018-08-18
@@ -95,6 +104,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1690/97048.jpg?s=3ac1aeaaf720c10c2d30cca39abeb1db"
   type: anime
 - id: boogiepop-wa-warawanai
+  layout: compact
   title: "Boogiepop wa Warawanai"
   rating: 3
   pubDate: 2016-05-31
@@ -102,6 +112,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1327/95777.jpg?s=da759e4cad84c5f4e09b3f684bfb9438"
   type: anime
 - id: boogiepop-wa-warawanai-2019
+  layout: compact
   title: "Boogiepop wa Warawanai (2019)"
   rating: 3
   pubDate: 2019-03-29
@@ -109,6 +120,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1135/95454.jpg?s=a1603d8e19015e4a9cd12cb5cb9ac347"
   type: anime
 - id: brigadoon-marin-to-melan
+  layout: compact
   title: "Brigadoon: Marin to Melan"
   rating: 4
   pubDate: 2023-01-08
@@ -116,6 +128,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/7/75820.jpg?s=4d256255684c79ec9d18ee81762f123c"
   type: anime
 - id: chainsaw-man
+  layout: compact
   title: "Chainsaw Man"
   rating: 4
   pubDate: 2022-09-18
@@ -123,6 +136,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1806/126216.jpg?s=6ec84201471890577a860594817833f7"
   type: anime
 - id: chaos-head
+  layout: compact
   title: "ChäoS;HEAd"
   rating: 2
   pubDate: 2018-08-19
@@ -130,6 +144,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/13/15443.jpg?s=75bdf5d29ea61deedb50bdabd0fb3f63"
   type: anime
 - id: chio-chan-no-tsuugakuro
+  layout: compact
   title: "Chio-chan no Tsuugakuro"
   rating: 3.5
   pubDate: 2018-08-05
@@ -137,6 +152,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1073/95042.jpg?s=4224b52272bd9e6f10988e9ddf707940"
   type: anime
 - id: code-geass-hangyaku-no-lelouch
+  layout: compact
   title: "Code Geass: Hangyaku no Lelouch"
   rating: 3.5
   pubDate: 2017-07-01
@@ -144,6 +160,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1032/135088.jpg?s=7fc91a20b4351859f589ae8cddcbbd91"
   type: anime
 - id: code-geass-hangyaku-no-lelouch-r2
+  layout: compact
   title: "Code Geass: Hangyaku no Lelouch R2"
   rating: 3.5
   pubDate: 2017-07-01
@@ -151,6 +168,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1088/135089.jpg?s=644467e60af6bc013425ca39b447b350"
   type: anime
 - id: cossette-no-shouzou
+  layout: compact
   title: "Cossette no Shouzou"
   rating: 3
   pubDate: 2023-03-22
@@ -158,6 +176,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/11/77004.jpg?s=e62ebecf9cd5ae2da43939a87dfa4d0b"
   type: anime
 - id: cowboy-bebop
+  layout: compact
   title: "Cowboy Bebop"
   rating: 4
   pubDate: 2016-05-31
@@ -165,6 +184,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/4/19644.jpg?s=aa40e14c009147bfdd64e4ac10692b3b"
   type: anime
 - id: cyberpunk-edgerunners
+  layout: compact
   title: "Cyberpunk: Edgerunners"
   rating: 2
   pubDate: 2022-06-19
@@ -172,6 +192,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1818/126435.jpg?s=0be17183a1db49a9a2fb43affb404d81"
   type: anime
 - id: darker-than-black-kuro-no-keiyakusha
+  layout: compact
   title: "Darker than Black: Kuro no Keiyakusha"
   rating: 2.5
   pubDate: 2017-07-01
@@ -179,6 +200,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/5/19570.jpg?s=19b2df3087eed81cd32f4ee46a51eed1"
   type: anime
 - id: dead-leaves
+  layout: compact
   title: "Dead Leaves"
   rating: 3.5
   pubDate: 2020-10-09
@@ -186,6 +208,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1827/112657.jpg?s=e4817e3120decb9eb638b0b869fd00c8"
   type: anime
 - id: death-note
+  layout: compact
   title: "Death Note"
   rating: 4.5
   pubDate: 2016-05-31
@@ -193,6 +216,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1079/138100.jpg?s=35ce21706ada158e33c5d9165eac06ab"
   type: anime
 - id: death-parade
+  layout: compact
   title: "Death Parade"
   rating: 4
   pubDate: 2016-05-31
@@ -200,6 +224,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/5/71553.jpg?s=52074a59721f09b569102fe3f20a0e4f"
   type: anime
 - id: deca-dence
+  layout: compact
   title: "Deca-Dence"
   rating: 3.5
   pubDate: 2022-07-14
@@ -207,6 +232,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1787/132772.jpg?s=d0055279ae419356b34c9468a847d33f"
   type: anime
 - id: dennou-coil
+  layout: compact
   title: "Dennou Coil"
   rating: 3
   pubDate: 2018-08-19
@@ -214,6 +240,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/5/12844.jpg?s=eb3d3ea4ea20993bfcb94c4491f7e95d"
   type: anime
 - id: detroit-metal-city
+  layout: compact
   title: "Detroit Metal City"
   rating: 2
   pubDate: 2016-06-03
@@ -221,6 +248,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/9853.jpg?s=a307771537a53e3ae9f703e1d075eaec"
   type: anime
 - id: devilman-crybaby
+  layout: compact
   title: "Devilman: Crybaby"
   rating: 4.5
   pubDate: 2018-01-17
@@ -228,6 +256,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/2/89973.jpg?s=79cd3f3de608e4b9161d9ffcb82f29e2"
   type: anime
 - id: dorohedoro
+  layout: compact
   title: "Dorohedoro"
   rating: 3.5
   pubDate: 2019-12-26
@@ -235,6 +264,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1230/119278.jpg?s=461ea227fa90a5b904935d5c0d9f3848"
   type: anime
 - id: dungeon-meshi
+  layout: compact
   title: "Dungeon Meshi"
   rating: 3.5
   pubDate: 2024-02-03
@@ -242,6 +272,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1711/142478.jpg?s=f3493d93a2fa26c2aacbd22cb2bec4e0"
   type: anime
 - id: durarara
+  layout: compact
   title: "Durarara!!"
   rating: 2
   pubDate: 2016-05-31
@@ -249,6 +280,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/10/71772.jpg?s=7c15440c09dc84e75ef89c7f621b6d10"
   type: anime
 - id: elfen-lied
+  layout: compact
   title: "Elfen Lied"
   rating: 2
   pubDate: 2016-05-31
@@ -256,6 +288,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1780/121555.jpg?s=67d392e8ecee624cab8c4040f1afa0dd"
   type: anime
 - id: ergo-proxy
+  layout: compact
   title: "Ergo Proxy"
   rating: 4.5
   pubDate: 2016-05-31
@@ -263,6 +296,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1183/136187.jpg?s=0c30b9ff88f5737270c3d61613cb00df"
   type: anime
 - id: eve-no-jikan
+  layout: compact
   title: "Eve no Jikan"
   rating: 3.5
   pubDate: 2022-10-15
@@ -270,6 +304,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/13/19480.jpg?s=e246fda834b866535df960ced285325a"
   type: anime
 - id: flcl
+  layout: compact
   title: "FLCL"
   rating: 2.5
   pubDate: 2016-05-31
@@ -277,6 +312,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/7/77356.jpg?s=cea42bd34b6b6cf6c626364a2d75496b"
   type: anime
 - id: flip-flappers
+  layout: compact
   title: "Flip Flappers"
   rating: 4.5
   pubDate: 2022-07-14
@@ -284,6 +320,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/4/82292.jpg?s=a1d4bf28189c9f766c6606dbc4ae2ee0"
   type: anime
 - id: full-metal-panic-fumoffu
+  layout: compact
   title: "Full Metal Panic? Fumoffu"
   rating: 3
   pubDate: 2024-02-03
@@ -291,6 +328,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/4/75260.jpg?s=f8f7302490f86a91939f8caa270af1aa"
   type: anime
 - id: gankutsuou
+  layout: compact
   title: "Gankutsuou"
   rating: 4
   pubDate: 2022-02-21
@@ -298,6 +336,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1910/138560.jpg?s=1a9b851929a12d9994f679422952d255"
   type: anime
 - id: gatchaman-crowds
+  layout: compact
   title: "Gatchaman Crowds"
   rating: 3.5
   pubDate: 2023-02-14
@@ -305,6 +344,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/7/52471.jpg?s=ae2f155058cb57f1280b014329a96ad8"
   type: anime
 - id: gilgamesh
+  layout: compact
   title: "Gilgamesh"
   rating: 4
   pubDate: 2016-05-31
@@ -312,6 +352,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/13/6640.jpg?s=b970d406a732dccb87ad492afa65e67d"
   type: anime
 - id: ginga-eiyuu-densetsu
+  layout: compact
   title: "Ginga Eiyuu Densetsu"
   rating: 4
   pubDate: 2022-04-13
@@ -319,6 +360,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1976/142016.jpg?s=d84409237704e3d26d97dd3c0c3fce67"
   type: anime
 - id: ginga-tetsudou-no-yoru
+  layout: compact
   title: "Ginga Tetsudou no Yoru"
   rating: 4
   pubDate: 2022-01-05
@@ -326,6 +368,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1694/120347.jpg?s=6f0af9e1388d9cc593cbf4d8a75c84f6"
   type: anime
 - id: gintama
+  layout: compact
   title: "Gintama"
   rating: 3.5
   pubDate: 2016-05-31
@@ -333,6 +376,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/10/73274.jpg?s=2d13bf45970ab0e085cac58c53ed1368"
   type: anime
 - id: gintama-9969
+  layout: compact
   title: "Gintama'"
   rating: 3.5
   pubDate: 2016-05-31
@@ -340,6 +384,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/4/50361.jpg?s=e31ccae79509b5f38e9e6e7307c4f4c7"
   type: anime
 - id: gintama-enchousen
+  layout: compact
   title: "Gintama': Enchousen"
   rating: 4
   pubDate: 2016-06-03
@@ -347,6 +392,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1452/123686.jpg?s=7765b7e54e3774789b86747f4d6486d2"
   type: anime
 - id: gintama-28977
+  layout: compact
   title: "Gintama°"
   rating: 3.5
   pubDate: 2016-05-31
@@ -354,6 +400,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/72078.jpg?s=6a133e637d9682cda3403ca8c159fc58"
   type: anime
 - id: gleipnir
+  layout: compact
   title: "Gleipnir"
   rating: 2.5
   pubDate: 2022-11-04
@@ -361,6 +408,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1808/111697.jpg?s=b3680b7f8a2c1cfef73354524a1555b0"
   type: anime
 - id: grappler-baki-tv
+  layout: compact
   title: "Grappler Baki (TV)"
   rating: 3.5
   pubDate: 2022-04-17
@@ -368,6 +416,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1782/128917.jpg?s=483cecd7fa57c43494394354490747f0"
   type: anime
 - id: great-teacher-onizuka
+  layout: compact
   title: "Great Teacher Onizuka"
   rating: 3.5
   pubDate: 2016-06-03
@@ -375,6 +424,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/13/11460.jpg?s=8f4b39225ba4b45773640bc263d7f7dc"
   type: anime
 - id: gungrave
+  layout: compact
   title: "Gungrave"
   rating: 4
   pubDate: 2016-05-31
@@ -382,6 +432,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/11/75724.jpg?s=9edccbb7adef78004fea088a6d1d98e1"
   type: anime
 - id: gyakkyou-burai-kaiji-hakairoku-hen
+  layout: compact
   title: "Gyakkyou Burai Kaiji: Hakairoku-hen"
   rating: 3.5
   pubDate: 2016-05-31
@@ -389,6 +440,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/10/30599.jpg?s=c14bd30c6758c0e11c7c0ef4133f9b4b"
   type: anime
 - id: gyakkyou-burai-kaiji-ultimate-survivor
+  layout: compact
   title: "Gyakkyou Burai Kaiji: Ultimate Survivor"
   rating: 4
   pubDate: 2016-05-31
@@ -396,6 +448,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/12/80032.jpg?s=159e6c07ce852210ea25794fe074f0f9"
   type: anime
 - id: haibane-renmei
+  layout: compact
   title: "Haibane Renmei"
   rating: 3
   pubDate: 2018-08-19
@@ -403,6 +456,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/9/13134.jpg?s=580d708ba238abc06e8e20bd630e1f80"
   type: anime
 - id: hanma-baki-son-of-ogre-2nd-season
+  layout: compact
   title: "Hanma Baki: Son of Ogre 2nd Season"
   rating: 3
   pubDate: 2022-11-05
@@ -410,6 +464,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1800/135847.jpg?s=b8e71b3689e41952c38d2380dcb90817"
   type: anime
 - id: hellsing-ultimate
+  layout: compact
   title: "Hellsing Ultimate"
   rating: 4
   pubDate: 2022-09-15
@@ -417,6 +472,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1012/143965.jpg?s=b7d40ee3c9e4d3f10f9f965ce02fcbdf"
   type: anime
 - id: heppoko-jikken-animation-excelsaga
+  layout: compact
   title: "Heppoko Jikken Animation Excel♥Saga"
   rating: 3.5
   pubDate: 2018-08-18
@@ -424,6 +480,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/2/11744.jpg?s=6966b31afbfb0bba44b4403cac0c0d22"
   type: anime
 - id: higashi-no-eden
+  layout: compact
   title: "Higashi no Eden"
   rating: 3
   pubDate: 2022-10-21
@@ -431,6 +488,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/9/15033.jpg?s=798a1c57192c8d25aedb58f8bbd83f2d"
   type: anime
 - id: houseki-no-kuni
+  layout: compact
   title: "Houseki no Kuni"
   rating: 4
   pubDate: 2022-07-14
@@ -438,6 +496,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/88293.jpg?s=6aed03abbcf4586ff71866e89e742bdb"
   type: anime
 - id: id-invaded
+  layout: compact
   title: "Id:Invaded"
   rating: 3.5
   pubDate: 2020-04-18
@@ -445,6 +504,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1889/105337.jpg?s=d52c967e0fd85cb8240105718ef37283"
   type: anime
 - id: ima-soko-ni-iru-boku
+  layout: compact
   title: "Ima, Soko ni Iru Boku"
   rating: 4
   pubDate: 2018-08-11
@@ -452,6 +512,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1094/109008.jpg?s=e54d3b1e9892d16018ba610634d47060"
   type: anime
 - id: innocence
+  layout: compact
   title: "Innocence"
   rating: 3.5
   pubDate: 2016-05-31
@@ -459,6 +520,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/10/75628.jpg?s=32add0500236dab849c17edbed5268a6"
   type: anime
 - id: inuyashiki
+  layout: compact
   title: "Inuyashiki"
   rating: 3.5
   pubDate: 2018-02-24
@@ -466,6 +528,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/7/88471.jpg?s=fa9d772723b5d5948f61777bf120a321"
   type: anime
 - id: jin-rou
+  layout: compact
   title: "Jin-Rou"
   rating: 3.5
   pubDate: 2018-08-07
@@ -473,6 +536,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1323/103343.jpg?s=9c05e7d4194b522c68e5d2a7291d5ac4"
   type: anime
 - id: jinrui-wa-suitai-shimashita
+  layout: compact
   title: "Jinrui wa Suitai Shimashita"
   rating: 3.5
   pubDate: 2018-08-19
@@ -480,6 +544,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/12/50345.jpg?s=cf1dd54146b98ea41688cbf843683b2d"
   type: anime
 - id: jojo-no-kimyou-na-bouken-part-3-stardust-crusaders
+  layout: compact
   title: "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders"
   rating: 3.5
   pubDate: 2016-05-31
@@ -487,6 +552,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/11/55267.jpg?s=458daa19d9d3adfb90d409422e1e2c2a"
   type: anime
 - id: jojo-no-kimyou-na-bouken-part-3-stardust-crusaders-egypt-hen
+  layout: compact
   title: "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders - Egypt-hen"
   rating: 3.5
   pubDate: 2016-05-31
@@ -494,6 +560,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/11/75045.jpg?s=e51f2337929b661cf9a744f1b6b99582"
   type: anime
 - id: jojo-no-kimyou-na-bouken-part-5-ougon-no-kaze
+  layout: compact
   title: "JoJo no Kimyou na Bouken Part 5: Ougon no Kaze"
   rating: 4
   pubDate: 2019-07-29
@@ -501,6 +568,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1882/94989.jpg?s=7fb284766bc79e1add4dce6e45c53805"
   type: anime
 - id: jojo-no-kimyou-na-bouken-part-6-stone-ocean-part-2
+  layout: compact
   title: "JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 2"
   rating: 3.5
   pubDate: 2022-09-18
@@ -508,6 +576,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1051/121959.jpg?s=02dbac176d346b73042667d0fd73f63c"
   type: anime
 - id: kaiba
+  layout: compact
   title: "Kaiba"
   rating: 5
   pubDate: 2016-05-31
@@ -515,6 +584,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1959/147908.jpg?s=d6c25237548b54d0ff4d2db3be5deb7b"
   type: anime
 - id: kara-no-kyoukai-movie-1-fukan-fuukei
+  layout: compact
   title: "Kara no Kyoukai Movie 1: Fukan Fuukei"
   rating: 2.5
   pubDate: 2024-03-26
@@ -522,6 +592,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/12/21741.jpg?s=b462d556bfdbfa66e135df64924ee541"
   type: anime
 - id: katanagatari
+  layout: compact
   title: "Katanagatari"
   rating: 4
   pubDate: 2022-11-15
@@ -529,6 +600,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1112/119225.jpg?s=484b1622d9b6ce3a498a3bb43d6f41f3"
   type: anime
 - id: kemono-friends
+  layout: compact
   title: "Kemono Friends"
   rating: 4
   pubDate: 2017-07-04
@@ -536,6 +608,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/2/83518.jpg?s=80f1fed1fda755cec724fdae502c58ac"
   type: anime
 - id: kemonozume
+  layout: compact
   title: "Kemonozume"
   rating: 3.5
   pubDate: 2016-05-31
@@ -543,6 +616,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/86766.jpg?s=8d0f4302832a17b02b1f4129c46bc3b9"
   type: anime
 - id: kemurikusa-tv
+  layout: compact
   title: "Kemurikusa (TV)"
   rating: 3.5
   pubDate: 2021-02-02
@@ -550,6 +624,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1254/100472.jpg?s=649c291ba3576e24c4e10eba7131aa9b"
   type: anime
 - id: key-the-metal-idol
+  layout: compact
   title: "Key the Metal Idol"
   rating: 3.5
   pubDate: 2016-05-31
@@ -557,6 +632,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1793/115026.jpg?s=ac846a983b5fa8354218769a840acb48"
   type: anime
 - id: kill-la-kill
+  layout: compact
   title: "Kill la Kill"
   rating: 3.5
   pubDate: 2016-06-15
@@ -564,6 +640,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1464/111943.jpg?s=f3b7e6a76b59ae9a82146d20178cb249"
   type: anime
 - id: kimi-no-na-wa
+  layout: compact
   title: "Kimi no Na wa."
   rating: 3
   pubDate: 2016-10-09
@@ -571,6 +648,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/5/87048.jpg?s=6229957bf0186372369774708d38e1c8"
   type: anime
 - id: kino-no-tabi-the-beautiful-world
+  layout: compact
   title: "Kino no Tabi: The Beautiful World"
   rating: 3.5
   pubDate: 2016-05-31
@@ -578,6 +656,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1763/95397.jpg?s=f46542ce68f9468211ea1947f4f3fec1"
   type: anime
 - id: kiseijuu-sei-no-kakuritsu
+  layout: compact
   title: "Kiseijuu: Sei no Kakuritsu"
   rating: 4
   pubDate: 2016-06-03
@@ -585,6 +664,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/73178.jpg?s=10cc6330364cb0b69f8eb9f16469b177"
   type: anime
 - id: kobayashi-san-chi-no-maid-dragon
+  layout: compact
   title: "Kobayashi-san Chi no Maid Dragon"
   rating: 3.5
   pubDate: 2017-08-27
@@ -592,6 +672,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/5/85434.jpg?s=9a21feb1832208c1e111c95670016705"
   type: anime
 - id: kono-subarashii-sekai-ni-shukufuku-wo
+  layout: compact
   title: "Kono Subarashii Sekai ni Shukufuku wo!"
   rating: 3.5
   pubDate: 2017-07-01
@@ -599,6 +680,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1895/142748.jpg?s=3c36db103bf2d62af03c9812170f2d37"
   type: anime
 - id: kono-subarashii-sekai-ni-shukufuku-wo-2
+  layout: compact
   title: "Kono Subarashii Sekai ni Shukufuku wo! 2"
   rating: 3.5
   pubDate: 2017-07-01
@@ -606,6 +688,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/2/83188.jpg?s=b5335b435a1e7602aec579b7444a79f4"
   type: anime
 - id: koukaku-kidoutai
+  layout: compact
   title: "Koukaku Kidoutai"
   rating: 4
   pubDate: 2016-05-31
@@ -613,6 +696,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/10/82594.jpg?s=6a38398c27b945933b41ceed8a2f5328"
   type: anime
 - id: kurozuka
+  layout: compact
   title: "Kurozuka"
   rating: 2
   pubDate: 2016-05-31
@@ -620,6 +704,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/4/21844.jpg?s=64a8febdcd2fa1dc9fae8ef3807f4ad1"
   type: anime
 - id: kuuchuu-buranko
+  layout: compact
   title: "Kuuchuu Buranko"
   rating: 4
   pubDate: 2016-05-31
@@ -627,6 +712,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/18386.jpg?s=229c4d9c187cbe521bb613ca3311bf2b"
   type: anime
 - id: kyousou-giga-tv
+  layout: compact
   title: "Kyousou Giga (TV)"
   rating: 4
   pubDate: 2021-07-04
@@ -634,6 +720,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/5/85431.jpg?s=7801094c448937cd17d755326de20ac7"
   type: anime
 - id: made-in-abyss
+  layout: compact
   title: "Made in Abyss"
   rating: 4
   pubDate: 2018-01-29
@@ -641,6 +728,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/6/86733.jpg?s=f925034fd328f06efe25bf60410345b0"
   type: anime
 - id: made-in-abyss-movie-1-tabidachi-no-yoake
+  layout: compact
   title: "Made in Abyss Movie 1: Tabidachi no Yoake"
   rating: 3
   pubDate: 2025-06-23
@@ -648,6 +736,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1173/95167.jpg?s=141998c70a7dee4fda5c9fdb3b895775"
   type: anime
 - id: made-in-abyss-movie-2-hourou-suru-tasogare
+  layout: compact
   title: "Made in Abyss Movie 2: Hourou Suru Tasogare"
   rating: 3
   pubDate: 2025-06-23
@@ -655,6 +744,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1336/95168.jpg?s=6ca6b30de2a2384291b91c509f795920"
   type: anime
 - id: made-in-abyss-retsujitsu-no-ougonkyou
+  layout: compact
   title: "Made in Abyss: Retsujitsu no Ougonkyou"
   rating: 3.5
   pubDate: 2024-03-29
@@ -662,6 +752,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1864/122519.jpg?s=4920f5736e115a4c860352d5fed167e0"
   type: anime
 - id: mahou-shoujo-madokamagica
+  layout: compact
   title: "Mahou Shoujo Madoka☆Magica"
   rating: 4
   pubDate: 2016-05-31
@@ -669,6 +760,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/11/55225.jpg?s=da8970eb43d1d680cef07f4fad60b84b"
   type: anime
 - id: mardock-scramble-the-first-compression
+  layout: compact
   title: "Mardock Scramble: The First Compression"
   rating: 3
   pubDate: 2022-10-15
@@ -676,6 +768,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/26215.jpg?s=0ebd3ef43b7ff48d022f9c4d18c9c298"
   type: anime
 - id: mawaru-penguindrum
+  layout: compact
   title: "Mawaru Penguindrum"
   rating: 4
   pubDate: 2016-07-28
@@ -683,6 +776,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/5/30238.jpg?s=4697f05586c55c466fd5b139b5adffc8"
   type: anime
 - id: megalo-box
+  layout: compact
   title: "Megalo Box"
   rating: 3
   pubDate: 2018-05-01
@@ -690,6 +784,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1958/93533.jpg?s=af5be0b453f7ea71b0f043ba328eeed0"
   type: anime
 - id: memories
+  layout: compact
   title: "Memories"
   rating: 3.5
   pubDate: 2022-11-15
@@ -697,6 +792,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/9/74781.jpg?s=ce5ff8898c808362d5c69e1079fd8079"
   type: anime
 - id: mind-game
+  layout: compact
   title: "Mind Game"
   rating: 4.5
   pubDate: 2016-05-31
@@ -704,6 +800,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1861/112656.jpg?s=a5a91c7aeff100c31255ac6ad8c76856"
   type: anime
 - id: mirai-nikki-tv
+  layout: compact
   title: "Mirai Nikki (TV)"
   rating: 3
   pubDate: 2016-05-31
@@ -711,6 +808,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/13/33465.jpg?s=64e79261a0e3025f6b747d5822a53f3d"
   type: anime
 - id: mob-psycho-100
+  layout: compact
   title: "Mob Psycho 100"
   rating: 3.5
   pubDate: 2016-08-21
@@ -718,6 +816,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/8/80356.jpg?s=4c98a3ed436e8096e05d8c01d1e63a10"
   type: anime
 - id: mob-psycho-100-ii
+  layout: compact
   title: "Mob Psycho 100 II"
   rating: 3.5
   pubDate: 2019-04-01
@@ -725,6 +824,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1918/96303.jpg?s=f56b63d6ac3219eb8776460b8f9a3012"
   type: anime
 - id: mob-psycho-100-iii
+  layout: compact
   title: "Mob Psycho 100 III"
   rating: 3
   pubDate: 2022-09-18
@@ -732,6 +832,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1228/125011.jpg?s=cfb9e4fcff175cf13cb9c0d0a81dc1dc"
   type: anime
 - id: mononoke
+  layout: compact
   title: "Mononoke"
   rating: 3.5
   pubDate: 2022-11-15
@@ -739,6 +840,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/20713.jpg?s=372a54412ee9c246e70c023bcf67e9e5"
   type: anime
 - id: mononoke-movie-1-karakasa
+  layout: compact
   title: "Mononoke Movie 1: Karakasa"
   rating: 3
   pubDate: 2024-07-22
@@ -746,6 +848,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1903/142810.jpg?s=f860e9953036c314d7ad289237040802"
   type: anime
 - id: monster
+  layout: compact
   title: "Monster"
   rating: 4
   pubDate: 2016-05-31
@@ -753,6 +856,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/10/18793.jpg?s=b467d33eb4db2d9babfd02538c35c795"
   type: anime
 - id: mouryou-no-hako
+  layout: compact
   title: "Mouryou no Hako"
   rating: 1.5
   pubDate: 2016-05-31
@@ -760,6 +864,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/10/75492.jpg?s=1942c7ec41ec88accbda03ebc08b1e4e"
   type: anime
 - id: mousou-dairinin
+  layout: compact
   title: "Mousou Dairinin"
   rating: 4
   pubDate: 2016-05-31
@@ -767,6 +872,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/7/10240.jpg?s=628b9ef8079ce5666ea6c1477e18886b"
   type: anime
 - id: neko-no-ongaeshi
+  layout: compact
   title: "Neko no Ongaeshi"
   rating: 3
   pubDate: 2017-08-27
@@ -774,6 +880,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1109/138719.jpg?s=249da546f1ea55cd6c5f9a680a0f16b5"
   type: anime
 - id: nekojiru-sou
+  layout: compact
   title: "Nekojiru-sou"
   rating: 3.5
   pubDate: 2018-08-19
@@ -781,6 +888,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/5/84241.jpg?s=32e97e2094fb936adccab860950c465e"
   type: anime
 - id: nhk-ni-youkoso
+  layout: compact
   title: "NHK ni Youkoso!"
   rating: 3.5
   pubDate: 2017-07-01
@@ -788,6 +896,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/52675.jpg?s=e2384fc2bc7bf262d40601cf0b943194"
   type: anime
 - id: night-head-2041
+  layout: compact
   title: "Night Head 2041"
   rating: 2.5
   pubDate: 2023-04-30
@@ -795,6 +904,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1819/116662.jpg?s=ea08c38a7e13a79c664f3e63989350fe"
   type: anime
 - id: occultic-nine
+  layout: compact
   title: "Occultic;Nine"
   rating: 2
   pubDate: 2016-11-13
@@ -802,6 +912,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1050/149751.jpg?s=d895e067eb6d933a41179e6fed173af3"
   type: anime
 - id: odd-taxi
+  layout: compact
   title: "Odd Taxi"
   rating: 4
   pubDate: 2021-07-04
@@ -809,6 +920,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1981/113348.jpg?s=b284c0a47ee5791a005d398ef792b965"
   type: anime
 - id: one-outs
+  layout: compact
   title: "One Outs"
   rating: 3
   pubDate: 2022-11-15
@@ -816,6 +928,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/7/21065.jpg?s=b6eaf4c37db0f1876553fbbb9a57d007"
   type: anime
 - id: one-punch-man
+  layout: compact
   title: "One Punch Man"
   rating: 3.5
   pubDate: 2017-07-01
@@ -823,6 +936,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/12/76049.jpg?s=8a6af524cfe586d8c6099dbbf2803294"
   type: anime
 - id: ookami-kodomo-no-ame-to-yuki
+  layout: compact
   title: "Ookami Kodomo no Ame to Yuki"
   rating: 2.5
   pubDate: 2017-08-27
@@ -830,6 +944,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/9/35721.jpg?s=94e5e9ca7a24c6e8def265da3b1da9e4"
   type: anime
 - id: panty-stocking-with-garterbelt
+  layout: compact
   title: "Panty & Stocking with Garterbelt"
   rating: 3.5
   pubDate: 2017-12-06
@@ -837,6 +952,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1296/142674.jpg?s=e452e9697ed2ccbd71a205cc80297042"
   type: anime
 - id: paprika
+  layout: compact
   title: "Paprika"
   rating: 3.5
   pubDate: 2016-05-31
@@ -844,6 +960,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1929/93629.jpg?s=c73510be5062b9684a325131b40c7b95"
   type: anime
 - id: perfect-blue
+  layout: compact
   title: "Perfect Blue"
   rating: 4
   pubDate: 2016-05-31
@@ -851,6 +968,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1254/134212.jpg?s=698d4458869274bd136e46616190fe84"
   type: anime
 - id: pet
+  layout: compact
   title: "Pet"
   rating: 3
   pubDate: 2019-12-26
@@ -858,6 +976,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1399/94794.jpg?s=7ba473f40c17953524ad673e0cd8f84e"
   type: anime
 - id: ping-pong-the-animation
+  layout: compact
   title: "Ping Pong the Animation"
   rating: 4.5
   pubDate: 2016-05-31
@@ -865,6 +984,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1586/146565.jpg?s=a04ad7af4e534cdd0515031d60f9df17"
   type: anime
 - id: planetes
+  layout: compact
   title: "Planetes"
   rating: 4.5
   pubDate: 2022-10-05
@@ -872,6 +992,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1209/142900.jpg?s=224f8a02fd11e3d40bab01dc7bb82400"
   type: anime
 - id: pluto
+  layout: compact
   title: "Pluto"
   rating: 4
   pubDate: 2024-03-26
@@ -879,6 +1000,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1021/138568.jpg?s=f1260a773a223e32d308f6525a862c9f"
   type: anime
 - id: poputepipikku
+  layout: compact
   title: "Poputepipikku"
   rating: 3
   pubDate: 2018-08-21
@@ -886,6 +1008,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/88816.jpg?s=50f18d8991a37190929a7ea26d480190"
   type: anime
 - id: princess-tutu
+  layout: compact
   title: "Princess Tutu"
   rating: 3.5
   pubDate: 2022-07-18
@@ -893,6 +1016,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1145/93646.jpg?s=1b6770416df3c8f09c5f870dd558af45"
   type: anime
 - id: promare
+  layout: compact
   title: "Promare"
   rating: 4
   pubDate: 2019-09-17
@@ -900,6 +1024,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1008/101845.jpg?s=243f1946455e96ebb233ef768db2bfed"
   type: anime
 - id: psycho-pass
+  layout: compact
   title: "Psycho-Pass"
   rating: 3.5
   pubDate: 2016-05-31
@@ -907,6 +1032,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1314/142015.jpg?s=45ef034a08f69f41c9d5bfa247367bcd"
   type: anime
 - id: psycho-pass-2
+  layout: compact
   title: "Psycho-Pass 2"
   rating: 3
   pubDate: 2018-08-19
@@ -914,6 +1040,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1197/100616.jpg?s=5a7d70534b774faa8270b1d593ca6dfb"
   type: anime
 - id: re-creators
+  layout: compact
   title: "Re:Creators"
   rating: 3.5
   pubDate: 2022-10-21
@@ -921,6 +1048,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/11/85469.jpg?s=182993969c5e5b089e2e3338d6724f95"
   type: anime
 - id: re-zero-kara-hajimeru-isekai-seikatsu
+  layout: compact
   title: "Re:Zero kara Hajimeru Isekai Seikatsu"
   rating: 2.5
   pubDate: 2016-08-21
@@ -928,6 +1056,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1522/128039.jpg?s=fa18667f7e01c40f0c08efed87bd8a4b"
   type: anime
 - id: redline
+  layout: compact
   title: "Redline"
   rating: 3.5
   pubDate: 2018-02-03
@@ -935,6 +1064,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/12/28553.jpg?s=5f168c26fe6bc1773385286f6212c6a2"
   type: anime
 - id: roujin-z
+  layout: compact
   title: "Roujin Z"
   rating: 3
   pubDate: 2018-08-19
@@ -942,6 +1072,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1584/93628.jpg?s=a833ec2462b37b5e42fc6884cdc1c255"
   type: anime
 - id: sakigake-cromartie-koukou
+  layout: compact
   title: "Sakigake!! Cromartie Koukou"
   rating: 3
   pubDate: 2016-05-31
@@ -949,6 +1080,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1782/130913.jpg?s=ebe75c3ed48ff2aa846ab255bcd7d343"
   type: anime
 - id: sarazanmai
+  layout: compact
   title: "Sarazanmai"
   rating: 3
   pubDate: 2024-02-03
@@ -956,6 +1088,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1159/100455.jpg?s=14145b1eec880bbc0e239924a7bbdd81"
   type: anime
 - id: seikaisuru-kado
+  layout: compact
   title: "Seikaisuru Kado"
   rating: 3.5
   pubDate: 2017-07-01
@@ -963,6 +1096,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/3/85255.jpg?s=cc97ca44c7ea1b1543bf55192698aac1"
   type: anime
 - id: sen-to-chihiro-no-kamikakushi
+  layout: compact
   title: "Sen to Chihiro no Kamikakushi"
   rating: 4
   pubDate: 2016-05-31
@@ -970,6 +1104,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/6/79597.jpg?s=9be2b26501dad1ef733e2c38e2741c44"
   type: anime
 - id: sennen-joyuu
+  layout: compact
   title: "Sennen Joyuu"
   rating: 3.5
   pubDate: 2022-10-15
@@ -977,6 +1112,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1648/93626.jpg?s=47693f38953034f6abb26d0f09b4495f"
   type: anime
 - id: serial-experiments-lain
+  layout: compact
   title: "Serial Experiments Lain"
   rating: 4
   pubDate: 2016-05-31
@@ -984,6 +1120,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1718/91550.jpg?s=acb0ab119d86def55918a4254406b4c4"
   type: anime
 - id: shiki
+  layout: compact
   title: "Shiki"
   rating: 3.5
   pubDate: 2023-03-05
@@ -991,6 +1128,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1531/119165.jpg?s=d27ec002981a83c031b782c4ca547b15"
   type: anime
 - id: shinreigari
+  layout: compact
   title: "Shinreigari"
   rating: 2.5
   pubDate: 2016-05-31
@@ -998,6 +1136,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/2/80967.jpg?s=66fffb855ecd3c0c444abbd1b4eae8e7"
   type: anime
 - id: shinseiki-evangelion
+  layout: compact
   title: "Shinseiki Evangelion"
   rating: 4
   pubDate: 2016-05-31
@@ -1005,6 +1144,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1314/108941.jpg?s=dfafabfbb184bafdd8649c73b705097c"
   type: anime
 - id: shinsekai-yori
+  layout: compact
   title: "Shinsekai yori"
   rating: 3.5
   pubDate: 2016-05-31
@@ -1012,6 +1152,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1549/136389.jpg?s=dbbdbf8c444ad8a379c939fc199dd007"
   type: anime
 - id: shoujo-kakumei-utena
+  layout: compact
   title: "Shoujo Kakumei Utena"
   rating: 3
   pubDate: 2018-08-19
@@ -1019,6 +1160,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1078/95285.jpg?s=80abaf27f69a6b363cc79c4fcfd32c2d"
   type: anime
 - id: shouwa-genroku-rakugo-shinjuu
+  layout: compact
   title: "Shouwa Genroku Rakugo Shinjuu"
   rating: 4
   pubDate: 2022-11-15
@@ -1026,6 +1168,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1354/124768.jpg?s=021f0210c63a4f8dd38588deaa0f2cd7"
   type: anime
 - id: sonny-boy
+  layout: compact
   title: "Sonny Boy"
   rating: 4
   pubDate: 2021-07-04
@@ -1033,6 +1176,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1509/117149.jpg?s=b010067ccdc242240adc31aedb6fab32"
   type: anime
 - id: speed-grapher
+  layout: compact
   title: "Speed Grapher"
   rating: 4
   pubDate: 2018-12-02
@@ -1040,6 +1184,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/13/12343.jpg?s=c171f57c66c620ba0c2748070db49c41"
   type: anime
 - id: spy-x-family
+  layout: compact
   title: "Spy x Family"
   rating: 3
   pubDate: 2022-04-13
@@ -1047,6 +1192,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1441/122795.jpg?s=346291a4d41400ff951e8f7d65a402c6"
   type: anime
 - id: steins-gate
+  layout: compact
   title: "Steins;Gate"
   rating: 4
   pubDate: 2016-05-31
@@ -1054,6 +1200,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1935/127974.jpg?s=82ada9442e8693db63d325f457cf186b"
   type: anime
 - id: summer-wars
+  layout: compact
   title: "Summer Wars"
   rating: 2
   pubDate: 2018-08-19
@@ -1061,6 +1208,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1593/116751.jpg?s=4419fde6b736ba90690e6d1e5712212a"
   type: anime
 - id: summertime-render
+  layout: compact
   title: "Summertime Render"
   rating: 2
   pubDate: 2024-10-09
@@ -1068,6 +1216,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1120/120796.jpg?s=eaf9ba799fb1f94b63897704222b4eb7"
   type: anime
 - id: suzumiya-haruhi-no-yuuutsu
+  layout: compact
   title: "Suzumiya Haruhi no Yuuutsu"
   rating: 3.5
   pubDate: 2018-08-19
@@ -1075,6 +1224,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1470/137929.jpg?s=4d21d91fe36bfb9040c7408063f07f19"
   type: anime
 - id: tekkon-kinkreet
+  layout: compact
   title: "Tekkon Kinkreet"
   rating: 3
   pubDate: 2016-06-12
@@ -1082,6 +1232,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/12/8520.jpg?s=bf700ad80b6b18230f64ff10c8279a92"
   type: anime
 - id: tengen-toppa-gurren-lagann
+  layout: compact
   title: "Tengen Toppa Gurren Lagann"
   rating: 4
   pubDate: 2018-08-18
@@ -1089,6 +1240,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/4/5123.jpg?s=ea53808ecf45b91df0ce86a856084fd3"
   type: anime
 - id: tenshi-no-tamago
+  layout: compact
   title: "Tenshi no Tamago"
   rating: 3
   pubDate: 2022-01-14
@@ -1096,6 +1248,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1034/135640.jpg?s=df70a4fb8ec0a3ddc2c25ea8cf451b83"
   type: anime
 - id: texhnolyze
+  layout: compact
   title: "Texhnolyze"
   rating: 5
   pubDate: 2016-05-31
@@ -1103,6 +1256,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1027/131977.jpg?s=2b0e40b29ae396c29d3173bd4e7a36cc"
   type: anime
 - id: the-big-o
+  layout: compact
   title: "The Big O"
   rating: 3.5
   pubDate: 2022-11-05
@@ -1110,6 +1264,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1960/146892.jpg?s=ab9cf44c56d71c07980bbe9c83de4125"
   type: anime
 - id: toki-wo-kakeru-shoujo
+  layout: compact
   title: "Toki wo Kakeru Shoujo"
   rating: 2.5
   pubDate: 2016-06-03
@@ -1117,6 +1272,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1/2432.jpg?s=2c2de6dd5e27c2035b556088539cda59"
   type: anime
 - id: tokyo-godfathers
+  layout: compact
   title: "Tokyo Godfathers"
   rating: 5
   pubDate: 2016-05-31
@@ -1124,6 +1280,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1480/132791.jpg?s=401c60972a31eb83ce45595029e01f94"
   type: anime
 - id: touhai-densetsu-akagi-yami-ni-maiorita-tensai
+  layout: compact
   title: "Touhai Densetsu Akagi: Yami ni Maiorita Tensai"
   rating: 3.5
   pubDate: 2016-05-31
@@ -1131,6 +1288,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/11/53587.jpg?s=f0ed71f254cd43ddc510a422ceb7acea"
   type: anime
 - id: uchuu-patrol-luluco
+  layout: compact
   title: "Uchuu Patrol Luluco"
   rating: 4
   pubDate: 2018-07-08
@@ -1138,6 +1296,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/4/79073.jpg?s=6f6fed181c6f4980fcbb551f27b960d0"
   type: anime
 - id: un-go
+  layout: compact
   title: "Un-Go"
   rating: 2
   pubDate: 2023-04-30
@@ -1145,6 +1304,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1823/136763.jpg?s=c4f7d1931f394b09383b2d3c9657bafb"
   type: anime
 - id: vivy-fluorite-eye-s-song
+  layout: compact
   title: "Vivy: Fluorite Eye's Song"
   rating: 3.5
   pubDate: 2021-07-04
@@ -1152,6 +1312,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1551/128960.jpg?s=6bef86951f15c43360b459c184abf867"
   type: anime
 - id: watashi-ga-motenai-no-wa-dou-kangaetemo-omaera-ga-warui
+  layout: compact
   title: "Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui!"
   rating: 3.5
   pubDate: 2017-08-27
@@ -1159,6 +1320,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/12/51619.jpg?s=f5bd115b446610a100a7007435847fbb"
   type: anime
 - id: yakusoku-no-neverland
+  layout: compact
   title: "Yakusoku no Neverland"
   rating: 3.5
   pubDate: 2019-03-28
@@ -1166,6 +1328,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1830/118780.jpg?s=fdd351fc4865e9d5ef100f065e90f596"
   type: anime
 - id: yojouhan-shinwa-taikei
+  layout: compact
   title: "Yojouhan Shinwa Taikei"
   rating: 4.5
   pubDate: 2016-07-28
@@ -1173,6 +1336,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1633/123689.jpg?s=ee58a8b8f2ea1b22d8ee611c4c413834"
   type: anime
 - id: yojouhan-time-machine-blues
+  layout: compact
   title: "Yojouhan Time Machine Blues"
   rating: 3
   pubDate: 2022-09-18
@@ -1180,6 +1344,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/1583/126128.jpg?s=61bc3822e4a7847580c788927ad9034a"
   type: anime
 - id: yoru-wa-mijikashi-arukeyo-otome
+  layout: compact
   title: "Yoru wa Mijikashi Arukeyo Otome"
   rating: 3.5
   pubDate: 2018-01-21
@@ -1187,6 +1352,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/2/86940.jpg?s=e05ce8b5cb4d44a4d87ec3d589443889"
   type: anime
 - id: zetsuen-no-tempest
+  layout: compact
   title: "Zetsuen no Tempest"
   rating: 3.5
   pubDate: 2022-07-14
@@ -1194,6 +1360,7 @@
   image: "https://cdn.myanimelist.net/r/300x450/images/anime/7/42453.jpg?s=5b3ccf6177414075e9336e2995ea1ac6"
   type: anime
 - id: eternal-sunshine-of-the-spotless-mind-2004
+  layout: compact
   title: "Eternal Sunshine of the Spotless Mind"
   rating: true
   favorite: true
@@ -1202,6 +1369,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/ay/bp/kl/1y/uBfQ7IGpi0jXSP3GPCzp9Pzm10v-0-300-0-450-crop.jpg?v=116621c401"
   type: movie
 - id: kill-bill-vol-1-2003
+  layout: compact
   title: "Kill Bill: Vol. 1"
   rating: true
   favorite: true
@@ -1210,6 +1378,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/sw/w2/ep/v4/9O50TVszkz0dcP5g6Ej33UhR7vw-0-300-0-450-crop.jpg?v=5a65f5202f"
   type: movie
 - id: the-truman-show-1998
+  layout: compact
   title: "The Truman Show"
   rating: true
   favorite: true
@@ -1218,6 +1387,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/xx/io/jp/45/the-truman-show-0-300-0-450-crop.jpg?v=704ba393f7"
   type: movie
 - id: inception-2010
+  layout: compact
   title: "Inception"
   rating: true
   favorite: true
@@ -1226,6 +1396,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/sv/95/s9/4j/inception-0-300-0-450-crop.jpg?v=30d7224316"
   type: movie
 - id: inglourious-basterds-2009
+  layout: compact
   title: "Inglourious Basterds"
   rating: true
   pubDate: 2017-08-31
@@ -1233,6 +1404,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/1/3/5/2/41352-inglourious-basterds-0-300-0-450-crop.jpg"
   type: movie
 - id: shutter-island-2010
+  layout: compact
   title: "Shutter Island"
   rating: true
   pubDate: 2017-08-31
@@ -1240,6 +1412,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/5/4/0/9/45409-shutter-island-0-300-0-450-crop.jpg"
   type: movie
 - id: the-prestige-2006
+  layout: compact
   title: "The Prestige"
   rating: true
   favorite: true
@@ -1248,6 +1421,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/1/4/7/51147-the-prestige-0-300-0-450-crop.jpg"
   type: movie
 - id: v-for-vendetta-2005
+  layout: compact
   title: "V for Vendetta"
   rating: true
   pubDate: 2017-08-31
@@ -1255,6 +1429,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/0/0/51400-v-for-vendetta-0-300-0-450-crop.jpg"
   type: movie
 - id: the-shining-1980
+  layout: compact
   title: "The Shining"
   rating: true
   pubDate: 2017-08-31
@@ -1262,6 +1437,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/7s/m2/bw/d0/caoYMcjUamGoBVy65i1AHJBvdzw-0-300-0-450-crop.jpg?v=88d9d6cce4"
   type: movie
 - id: pulp-fiction-1994
+  layout: compact
   title: "Pulp Fiction"
   rating: true
   favorite: true
@@ -1270,6 +1446,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/4/4/51444-pulp-fiction-0-300-0-450-crop.jpg"
   type: movie
 - id: requiem-for-a-dream-2000
+  layout: compact
   title: "Requiem for a Dream"
   rating: true
   pubDate: 2017-08-31
@@ -1277,6 +1454,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/lv/4b/f2/zj/muym4jTjdLx7E6as09d1wlC3sOB-0-300-0-450-crop.jpg?v=b4d5a4aa37"
   type: movie
 - id: catch-me-if-you-can-2002
+  layout: compact
   title: "Catch Me If You Can"
   rating: true
   pubDate: 2017-08-31
@@ -1284,6 +1462,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/4/51484-catch-me-if-you-can-0-300-0-450-crop.jpg?v=942d676423"
   type: movie
 - id: the-usual-suspects-1995
+  layout: compact
   title: "The Usual Suspects"
   rating: true
   favorite: true
@@ -1292,6 +1471,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/9/5/51495-the-usual-suspects-0-300-0-450-crop.jpg"
   type: movie
 - id: the-matrix-1999
+  layout: compact
   title: "The Matrix"
   rating: true
   favorite: true
@@ -1300,6 +1480,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-300-0-450-crop.jpg"
   type: movie
 - id: fight-club-1999
+  layout: compact
   title: "Fight Club"
   rating: true
   favorite: true
@@ -1308,6 +1489,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/5/6/8/51568-fight-club-0-300-0-450-crop.jpg"
   type: movie
 - id: reservoir-dogs-1992
+  layout: compact
   title: "Reservoir Dogs"
   rating: true
   favorite: true
@@ -1316,6 +1498,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/u0/4o/op/yx/g7spS2Y4SZoQoC6Hn7zoqEqdYqR-0-300-0-450-crop.jpg?v=6d1aaa720c"
   type: movie
 - id: a-beautiful-mind-2001
+  layout: compact
   title: "A Beautiful Mind"
   rating: true
   pubDate: 2017-08-31
@@ -1323,6 +1506,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/6/4/8/51648-a-beautiful-mind-0-300-0-450-crop.jpg"
   type: movie
 - id: kill-bill-vol-2-2004
+  layout: compact
   title: "Kill Bill: Vol. 2"
   rating: true
   pubDate: 2017-08-31
@@ -1330,6 +1514,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/ka/7q/dh/8m/bxbX4sHZHcy81dnNs4VAVs7HXDL-0-300-0-450-crop.jpg?v=52e9a07730"
   type: movie
 - id: the-shawshank-redemption-1994
+  layout: compact
   title: "The Shawshank Redemption"
   rating: true
   pubDate: 2017-08-31
@@ -1337,6 +1522,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/7/7/8/51778-the-shawshank-redemption-0-300-0-450-crop.jpg"
   type: movie
 - id: taxi-driver-1976
+  layout: compact
   title: "Taxi Driver"
   rating: true
   favorite: true
@@ -1345,6 +1531,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/9/4/7/51947-taxi-driver-0-300-0-450-crop.jpg"
   type: movie
 - id: leon-the-professional-1994
+  layout: compact
   title: "Léon: The Professional"
   rating: true
   favorite: true
@@ -1353,6 +1540,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/6x/vq/25/fy/gE8S02QUOhVnAmYu4tcrBlMTujz-0-300-0-450-crop.jpg?v=f72423fa1f"
   type: movie
 - id: memento-2000
+  layout: compact
   title: "Memento"
   rating: true
   favorite: true
@@ -1361,6 +1549,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/9/7/3/51973-memento-0-300-0-450-crop.jpg"
   type: movie
 - id: django-unchained-2012
+  layout: compact
   title: "Django Unchained"
   rating: true
   favorite: true
@@ -1369,6 +1558,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/2/5/1/6/52516-django-unchained-0-300-0-450-crop.jpg"
   type: movie
 - id: the-wolf-of-wall-street-2013
+  layout: compact
   title: "The Wolf of Wall Street"
   rating: true
   pubDate: 2017-08-31
@@ -1376,6 +1566,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/8/6/1/1/4/86114-the-wolf-of-wall-street-0-300-0-450-crop.jpg"
   type: movie
 - id: interstellar-2014
+  layout: compact
   title: "Interstellar"
   rating: true
   favorite: true
@@ -1384,6 +1575,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/1/7/6/2/1/117621-interstellar-0-300-0-450-crop.jpg"
   type: movie
 - id: drive-2011
+  layout: compact
   title: "Drive"
   rating: true
   favorite: true
@@ -1392,6 +1584,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/6d/6l/r3/e9/nu7XIa67cXc2t7frXCE5voXUJcN.jpg-0-300-0-450-crop.jpg?v=58a476ae28"
   type: movie
 - id: looper-2012
+  layout: compact
   title: "Looper"
   rating: true
   pubDate: 2017-08-31
@@ -1399,6 +1592,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/qp/zb/lh/ec/yZ7e9bmLURRe89No7ei6eZQO1qZ-0-300-0-450-crop.jpg?v=b145ef432f"
   type: movie
 - id: district-9-2009
+  layout: compact
   title: "District 9"
   rating: true
   favorite: true
@@ -1407,6 +1601,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/0/8/6/0/40860-district-9-0-300-0-450-crop.jpg"
   type: movie
 - id: el-mariachi-1992
+  layout: compact
   title: "El Mariachi"
   rating: true
   favorite: true
@@ -1415,6 +1610,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/7/2/2/8/47228-el-mariachi-0-300-0-450-crop.jpg"
   type: movie
 - id: no-country-for-old-men-2007
+  layout: compact
   title: "No Country for Old Men"
   rating: true
   favorite: true
@@ -1423,6 +1619,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/8/1/4/0/48140-no-country-for-old-men-0-300-0-450-crop.jpg"
   type: movie
 - id: the-machinist-2004
+  layout: compact
   title: "The Machinist"
   rating: true
   pubDate: 2017-08-31
@@ -1430,6 +1627,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/9/2/5/4/49254-the-machinist-0-300-0-450-crop.jpg"
   type: movie
 - id: the-game-1997
+  layout: compact
   title: "The Game"
   rating: true
   pubDate: 2017-08-31
@@ -1437,6 +1635,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/1/6/8/50168-the-game-0-300-0-450-crop.jpg"
   type: movie
 - id: vanilla-sky-2001
+  layout: compact
   title: "Vanilla Sky"
   rating: true
   favorite: true
@@ -1445,6 +1644,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/7/0/2/50702-vanilla-sky-0-300-0-450-crop.jpg"
   type: movie
 - id: fear-and-loathing-in-las-vegas-1998
+  layout: compact
   title: "Fear and Loathing in Las Vegas"
   rating: true
   favorite: true
@@ -1453,6 +1653,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/7/2/5/50725-fear-and-loathing-in-las-vegas-0-300-0-450-crop.jpg"
   type: movie
 - id: inland-empire-2006
+  layout: compact
   title: "Inland Empire"
   rating: true
   pubDate: 2017-08-31
@@ -1460,6 +1661,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/8/2/2/50822-inland-empire-0-300-0-450-crop.jpg"
   type: movie
 - id: american-psycho-2000
+  layout: compact
   title: "American Psycho"
   rating: true
   favorite: true
@@ -1468,6 +1670,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/5b/u9/av/il/ecoY7zJL6Ub3URP1oPhPfGflEjV-0-300-0-450-crop.jpg?v=8126850315"
   type: movie
 - id: mulholland-drive-2001
+  layout: compact
   title: "Mulholland Drive"
   rating: true
   favorite: true
@@ -1476,6 +1679,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/kv/7n/p8/tv/fMC8JBWx2VjsJ53JopAcFjqmlYv-0-300-0-450-crop.jpg?v=3d69c00608"
   type: movie
 - id: blue-velvet-1986
+  layout: compact
   title: "Blue Velvet"
   rating: true
   pubDate: 2017-08-31
@@ -1483,6 +1687,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/3/5/9/51359-blue-velvet-0-300-0-450-crop.jpg"
   type: movie
 - id: lost-highway-1997
+  layout: compact
   title: "Lost Highway"
   rating: true
   favorite: true
@@ -1491,6 +1696,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/6/51486-lost-highway-0-300-0-450-crop.jpg"
   type: movie
 - id: being-john-malkovich-1999
+  layout: compact
   title: "Being John Malkovich"
   rating: true
   favorite: true
@@ -1499,6 +1705,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/6/1/8/51618-being-john-malkovich-0-300-0-450-crop.jpg"
   type: movie
 - id: wild-at-heart-1990
+  layout: compact
   title: "Wild at Heart"
   rating: true
   pubDate: 2017-08-31
@@ -1506,6 +1713,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/bi/3h/zv/k4/5Lu9HbcGBxjm4R1KNthmqaD5VRT-0-300-0-450-crop.jpg?v=36a83d1697"
   type: movie
 - id: the-straight-story-1999
+  layout: compact
   title: "The Straight Story"
   rating: true
   pubDate: 2017-08-31
@@ -1513,6 +1721,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/6/8/6/51686-the-straight-story-0-300-0-450-crop.jpg"
   type: movie
 - id: magnolia-1999
+  layout: compact
   title: "Magnolia"
   rating: true
   favorite: true
@@ -1521,6 +1730,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/7/2/8/51728-magnolia-0-300-0-450-crop.jpg"
   type: movie
 - id: fargo-1996
+  layout: compact
   title: "Fargo"
   rating: true
   favorite: true
@@ -1529,6 +1739,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/1/51781-fargo-0-300-0-450-crop.jpg"
   type: movie
 - id: natural-born-killers-1994
+  layout: compact
   title: "Natural Born Killers"
   rating: true
   pubDate: 2017-08-31
@@ -1536,6 +1747,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/8/1/5/51815-natural-born-killers-0-300-0-450-crop.jpg"
   type: movie
 - id: donnie-darko-2001
+  layout: compact
   title: "Donnie Darko"
   rating: true
   pubDate: 2017-08-31
@@ -1543,6 +1755,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/ye/jq/f3/22/nmb4QhCRmdfNP6rgb81yUFgI83l-0-300-0-450-crop.jpg?v=caa3999c6f"
   type: movie
 - id: groundhog-day-1993
+  layout: compact
   title: "Groundhog Day"
   rating: true
   pubDate: 2017-08-31
@@ -1550,6 +1763,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/9/1/4/51914-groundhog-day-0-300-0-450-crop.jpg"
   type: movie
 - id: the-big-lebowski-1998
+  layout: compact
   title: "The Big Lebowski"
   rating: true
   favorite: true
@@ -1558,6 +1772,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/9/3/5/51935-the-big-lebowski-0-300-0-450-crop.jpg"
   type: movie
 - id: brazil-1985
+  layout: compact
   title: "Brazil"
   rating: true
   favorite: true
@@ -1566,6 +1781,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/9/8/1/51981-brazil-0-300-0-450-crop.jpg"
   type: movie
 - id: source-code-2011
+  layout: compact
   title: "Source Code"
   rating: true
   pubDate: 2017-08-31
@@ -1573,6 +1789,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/zf/hs/c9/gh/7mf5uH97NS2tUDcw01kcU5wdSZt-0-300-0-450-crop.jpg?v=fcd156c7fe"
   type: movie
 - id: enter-the-void-2009
+  layout: compact
   title: "Enter the Void"
   rating: true
   favorite: true
@@ -1581,6 +1798,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/2/9/0/4/1/29041-enter-the-void-0-300-0-450-crop.jpg"
   type: movie
 - id: mr-nobody-2009
+  layout: compact
   title: "Mr. Nobody"
   rating: true
   favorite: true
@@ -1589,6 +1807,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/fu/f9/40/ky/7JHWNrOZgMDGNdyH4eZRSu2ENmB-0-300-0-450-crop.jpg?v=5246294768"
   type: movie
 - id: triangle-2009
+  layout: compact
   title: "Triangle"
   rating: true
   pubDate: 2017-08-31
@@ -1596,6 +1815,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/5/3/0/7/35307-triangle-0-300-0-450-crop.jpg?v=5b48fb0d4d"
   type: movie
 - id: black-dynamite-2009
+  layout: compact
   title: "Black Dynamite"
   rating: true
   favorite: true
@@ -1604,6 +1824,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/6/5/0/0/36500-black-dynamite-0-300-0-450-crop.jpg"
   type: movie
 - id: moon-2009
+  layout: compact
   title: "Moon"
   rating: true
   favorite: true
@@ -1612,6 +1833,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/1/0/1/2/41012-moon-0-300-0-450-crop.jpg"
   type: movie
 - id: survive-style-5-2004
+  layout: compact
   title: "Survive Style 5+"
   rating: true
   favorite: true
@@ -1620,6 +1842,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/1/8/0/4/41804-survive-style-5--0-300-0-450-crop.jpg?v=4cf8a2a2ca"
   type: movie
 - id: the-man-from-earth-2007
+  layout: compact
   title: "The Man from Earth"
   rating: true
   pubDate: 2017-08-31
@@ -1627,6 +1850,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/3/9/5/2/43952-the-man-from-earth-0-300-0-450-crop.jpg"
   type: movie
 - id: el-topo-1970
+  layout: compact
   title: "El Topo"
   rating: true
   pubDate: 2017-08-31
@@ -1634,6 +1858,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/4/1/9/9/44199-el-topo-0-300-0-450-crop.jpg"
   type: movie
 - id: waking-life-2001
+  layout: compact
   title: "Waking Life"
   rating: true
   favorite: true
@@ -1642,6 +1867,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/7/3/6/3/47363-waking-life-0-300-0-450-crop.jpg"
   type: movie
 - id: the-holy-mountain-1973
+  layout: compact
   title: "The Holy Mountain"
   rating: true
   pubDate: 2017-08-31
@@ -1649,6 +1875,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/7/8/0/5/47805-the-holy-mountain-0-300-0-450-crop.jpg"
   type: movie
 - id: a-scanner-darkly-2006
+  layout: compact
   title: "A Scanner Darkly"
   rating: true
   pubDate: 2017-09-02
@@ -1656,6 +1883,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/68/rw/e9/tb/wS0QhF2RTwap84BKGr9hKHzNAMx-0-300-0-450-crop.jpg?v=d11b983543"
   type: movie
 - id: stalker-1979
+  layout: compact
   title: "Stalker"
   rating: true
   pubDate: 2017-08-31
@@ -1663,6 +1891,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/0/6/2/51062-stalker-0-300-0-450-crop.jpg"
   type: movie
 - id: the-fountain-2006
+  layout: compact
   title: "The Fountain"
   rating: true
   pubDate: 2017-08-31
@@ -1670,6 +1899,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/ik/k2/ap/k2/the-fountain-0-300-0-450-crop.jpg?v=fb17f64db0"
   type: movie
 - id: contact-1997
+  layout: compact
   title: "Contact"
   rating: true
   favorite: true
@@ -1678,6 +1908,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/4/0/51440-contact-0-300-0-450-crop.jpg"
   type: movie
 - id: oldboy-2003
+  layout: compact
   title: "Oldboy"
   rating: true
   favorite: true
@@ -1686,6 +1917,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/5/4/51454-oldboy-0-300-0-450-crop.jpg"
   type: movie
 - id: a-i-artificial-intelligence-2001
+  layout: compact
   title: "A.I. Artificial Intelligence"
   rating: true
   favorite: true
@@ -1694,6 +1926,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/0/51480-a-i-artificial-intelligence-0-300-0-450-crop.jpg?v=cce766abd8"
   type: movie
 - id: trainspotting-1996
+  layout: compact
   title: "Trainspotting"
   rating: true
   pubDate: 2017-08-31
@@ -1701,6 +1934,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/4/9/7/51497-trainspotting-0-300-0-450-crop.jpg"
   type: movie
 - id: city-of-god-2002
+  layout: compact
   title: "City of God"
   rating: true
   favorite: true
@@ -1709,6 +1943,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/5/2/3/51523-city-of-god-0-300-0-450-crop.jpg"
   type: movie
 - id: big-fish-2003
+  layout: compact
   title: "Big Fish"
   rating: true
   pubDate: 2017-08-31
@@ -1716,6 +1951,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/w2/v9/2v/lv/6DRFdlNZpAaEt7eejsbAlJGgaM7-0-300-0-450-crop.jpg?v=89bfbcf64e"
   type: movie
 - id: pi-1998
+  layout: compact
   title: "Pi"
   rating: true
   pubDate: 2017-08-31
@@ -1723,6 +1959,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/6/3/0/51630-pi-0-300-0-450-crop.jpg"
   type: movie
 - id: heat-1995
+  layout: compact
   title: "Heat"
   rating: true
   favorite: true
@@ -1731,6 +1968,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/9/9/4/51994-heat-0-300-0-450-crop.jpg?v=54dce97dc6"
   type: movie
 - id: cloud-atlas-2012
+  layout: compact
   title: "Cloud Atlas"
   rating: true
   favorite: true
@@ -1739,6 +1977,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/6/9/9/9/8/69998-cloud-atlas-0-300-0-450-crop.jpg"
   type: movie
 - id: predestination-2014
+  layout: compact
   title: "Predestination"
   rating: true
   favorite: true
@@ -1747,6 +1986,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/4/7/5/0/9/147509-predestination-0-300-0-450-crop.jpg"
   type: movie
 - id: hell-or-high-water-2016
+  layout: compact
   title: "Hell or High Water"
   rating: true
   favorite: true
@@ -1755,6 +1995,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/2/6/8/1/9/2/268192-hell-or-high-water-0-300-0-450-crop.jpg"
   type: movie
 - id: apocalypse-now-1979
+  layout: compact
   title: "Apocalypse Now"
   rating: true
   pubDate: 2018-06-20
@@ -1762,6 +2003,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/2/6/9/0/2690-apocalypse-now-0-300-0-450-crop.jpg"
   type: movie
 - id: the-warriors-1979
+  layout: compact
   title: "The Warriors"
   rating: true
   pubDate: 2018-05-20
@@ -1769,6 +2011,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/5/2/7/0/45270-the-warriors-0-300-0-450-crop.jpg"
   type: movie
 - id: synecdoche-new-york-2008
+  layout: compact
   title: "Synecdoche, New York"
   rating: true
   favorite: true
@@ -1777,6 +2020,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/z9/j9/kx/ve/l3r5MgeN0UUySPbf6aWeUyKGdb2-0-300-0-450-crop.jpg?v=0185077fb6"
   type: movie
 - id: adaptation-2002
+  layout: compact
   title: "Adaptation."
   rating: true
   pubDate: 2021-08-14
@@ -1784,6 +2028,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/1/1/2/50112-adaptation--0-300-0-450-crop.jpg?v=5bf5496cc7"
   type: movie
 - id: naked-lunch-1991
+  layout: compact
   title: "Naked Lunch"
   rating: true
   favorite: true
@@ -1792,6 +2037,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/9s/s8/eg/uk/tMninSG4OAAhx9SNjdnMJM1R3Wn-0-300-0-450-crop.jpg?v=fa99bd4191"
   type: movie
 - id: jacob-s-ladder-1990
+  layout: compact
   title: "Jacob's Ladder"
   rating: true
   favorite: true
@@ -1800,6 +2046,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/3/5/8/50358-jacob-s-ladder-0-300-0-450-crop.jpg?v=f2a3a739d6"
   type: movie
 - id: open-your-eyes-1997
+  layout: compact
   title: "Open Your Eyes"
   rating: true
   pubDate: 2021-08-14
@@ -1807,6 +2054,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/7/0/3/50703-open-your-eyes-0-300-0-450-crop.jpg"
   type: movie
 - id: dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb-1964
+  layout: compact
   title: "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb"
   rating: true
   pubDate: 2018-06-21
@@ -1814,6 +2062,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/2/1/8/51218-dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb-0-300-0-450-crop.jpg"
   type: movie
 - id: se7en-1995
+  layout: compact
   title: "Se7en"
   rating: true
   pubDate: 2018-06-16
@@ -1821,6 +2070,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/3/4/5/51345-se7en-0-300-0-450-crop.jpg"
   type: movie
 - id: goodfellas-1990
+  layout: compact
   title: "GoodFellas"
   rating: true
   favorite: true
@@ -1829,6 +2079,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/3/8/3/51383-goodfellas-0-300-0-450-crop.jpg"
   type: movie
 - id: casino-1995
+  layout: compact
   title: "Casino"
   rating: true
   favorite: true
@@ -1837,6 +2088,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/6p/om/dp/mc/casino-original-0-300-0-450-crop.jpg?v=4bb9a2596f"
   type: movie
 - id: one-flew-over-the-cuckoo-s-nest-1975
+  layout: compact
   title: "One Flew Over the Cuckoo's Nest"
   rating: true
   pubDate: 2018-06-08
@@ -1844,6 +2096,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/lf/ry/hy/2e/RHteRHXqym9f0gI4cmChbFOxD-0-300-0-450-crop.jpg?v=1e6a37509a"
   type: movie
 - id: scarface-1983
+  layout: compact
   title: "Scarface"
   rating: true
   pubDate: 2018-06-08
@@ -1851,6 +2104,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/9/3/9/51939-scarface-0-300-0-450-crop.jpg?v=e64e66a6b8"
   type: movie
 - id: prisoners-2013
+  layout: compact
   title: "Prisoners"
   rating: true
   pubDate: 2018-06-07
@@ -1858,6 +2112,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/iw/eg/4g/nm/3w79tTsv6tmlT8Jww6snyPrgVok-0-300-0-450-crop.jpg?v=778c7ae8b8"
   type: movie
 - id: gone-girl-2014
+  layout: compact
   title: "Gone Girl"
   rating: true
   favorite: true
@@ -1866,6 +2121,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/4/9/8/5/7/149857-gone-girl-0-300-0-450-crop.jpg"
   type: movie
 - id: nightcrawler-2014
+  layout: compact
   title: "Nightcrawler"
   rating: true
   favorite: true
@@ -1874,6 +2130,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/6/9/9/0/7/169907-nightcrawler-0-300-0-450-crop.jpg"
   type: movie
 - id: whiplash-2014
+  layout: compact
   title: "Whiplash"
   rating: true
   favorite: true
@@ -1882,6 +2139,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/cl/dn/kr/f1/4C9LHDxMsoYI0S3iMPZdm3Oevwo-0-300-0-450-crop.jpg?v=d13ea36528"
   type: movie
 - id: arrival-2016
+  layout: compact
   title: "Arrival"
   rating: true
   favorite: true
@@ -1890,6 +2148,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/3u/dy/qd/qd/4Iu5f2nv7huqvuYkmZvSPOtbFjs-0-300-0-450-crop.jpg?v=0fc28fdf2c"
   type: movie
 - id: blade-runner-2049-2017
+  layout: compact
   title: "Blade Runner 2049"
   rating: true
   pubDate: 2018-06-08
@@ -1897,6 +2156,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/2/6/5/4/3/9/265439-blade-runner-2049-0-300-0-450-crop.jpg"
   type: movie
 - id: three-billboards-outside-ebbing-missouri-2017
+  layout: compact
   title: "Three Billboards Outside Ebbing, Missouri"
   rating: true
   favorite: true
@@ -1905,6 +2165,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/2/9/1/6/1/0/291610-three-billboards-outside-ebbing-missouri-0-300-0-450-crop.jpg"
   type: movie
 - id: the-irishman-2019
+  layout: compact
   title: "The Irishman"
   rating: true
   favorite: true
@@ -1913,6 +2174,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/3/3/2/0/3/333203-the-irishman-0-300-0-450-crop.jpg?v=44b0138d78"
   type: movie
 - id: possessor-2020
+  layout: compact
   title: "Possessor"
   rating: true
   favorite: true
@@ -1921,6 +2183,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/6/8/5/4/0/368540-possessor-0-300-0-450-crop.jpg"
   type: movie
 - id: once-upon-a-time-in-hollywood-2019
+  layout: compact
   title: "Once Upon a Time... in Hollywood"
   rating: true
   favorite: true
@@ -1929,6 +2192,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/9/7/8/5/9/397859-once-upon-a-time-in-hollywood-0-300-0-450-crop.jpg"
   type: movie
 - id: parasite-2019
+  layout: compact
   title: "Parasite"
   rating: true
   favorite: true
@@ -1937,6 +2201,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-300-0-450-crop.jpg?v=8f5653f710"
   type: movie
 - id: i-m-thinking-of-ending-things-2020
+  layout: compact
   title: "I'm Thinking of Ending Things"
   rating: true
   favorite: true
@@ -1945,6 +2210,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/3/0/8/0/6/430806-i-m-thinking-of-ending-things-0-300-0-450-crop.jpg?v=16bd3ec573"
   type: movie
 - id: black-swan-2010
+  layout: compact
   title: "Black Swan"
   rating: true
   pubDate: 2021-09-20
@@ -1952,6 +2218,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/yt/ae/iz/kj/bIjkE9Og0nulRycj144sCcQcsZ6-0-300-0-450-crop.jpg?v=a571e4c644"
   type: movie
 - id: mother-2009
+  layout: compact
   title: "Mother"
   rating: true
   pubDate: 2021-09-20
@@ -1959,6 +2226,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/d9/ak/bf/ux/mHdlmzflukTX2a2w6rwOkCix34v-0-300-0-450-crop.jpg?v=81bd682d39"
   type: movie
 - id: happiness-1998
+  layout: compact
   title: "Happiness"
   rating: true
   pubDate: 2021-09-10
@@ -1966,6 +2234,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/5/9/9/3/45993-happiness-0-300-0-450-crop.jpg"
   type: movie
 - id: upstream-color-2013
+  layout: compact
   title: "Upstream Color"
   rating: true
   favorite: true
@@ -1974,6 +2243,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/1/0/1/3/8/110138-upstream-color-0-300-0-450-crop.jpg"
   type: movie
 - id: birdman-or-the-unexpected-virtue-of-ignorance-2014
+  layout: compact
   title: "Birdman or (The Unexpected Virtue of Ignorance)"
   rating: true
   favorite: true
@@ -1982,6 +2252,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/3/9/7/9/5/139795-birdman-0-300-0-450-crop.jpg?v=345680513e"
   type: movie
 - id: the-invitation-2015
+  layout: compact
   title: "The Invitation"
   rating: true
   pubDate: 2021-09-27
@@ -1989,6 +2260,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/d0/yt/w1/l2/v5Bdti2w5sqKNPge6I9jF2YpAqF-0-300-0-450-crop.jpg?v=26794d9001"
   type: movie
 - id: nocturnal-animals-2016
+  layout: compact
   title: "Nocturnal Animals"
   rating: true
   favorite: true
@@ -1997,6 +2269,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/2/7/0/1/0/6/270106-nocturnal-animals-0-300-0-450-crop.jpg"
   type: movie
 - id: aniara-2018
+  layout: compact
   title: "Aniara"
   rating: true
   favorite: true
@@ -2005,6 +2278,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/2/6/9/8/3/426983-aniara-0-300-0-450-crop.jpg?v=950c9734dd"
   type: movie
 - id: videodrome-1983
+  layout: compact
   title: "Videodrome"
   rating: true
   pubDate: 2022-08-20
@@ -2012,6 +2286,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/3/1/5/51315-videodrome-0-300-0-450-crop.jpg"
   type: movie
 - id: pig-2021
+  layout: compact
   title: "Pig"
   rating: true
   pubDate: 2023-01-31
@@ -2019,6 +2294,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/6/1/7/6/3/561763-pig-0-300-0-450-crop.jpg?v=fb522b9d9a"
   type: movie
 - id: the-whale-2022
+  layout: compact
   title: "The Whale"
   rating: true
   pubDate: 2023-03-20
@@ -2026,6 +2302,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/7/0/3/4/7/8/703478-the-whale-0-300-0-450-crop.jpg?v=84e98165fb"
   type: movie
 - id: hereditary-2018
+  layout: compact
   title: "Hereditary"
   rating: true
   pubDate: 2023-04-25
@@ -2033,6 +2310,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/2/4/3/4/8/424348-hereditary-0-300-0-450-crop.jpg"
   type: movie
 - id: the-lives-of-others-2006
+  layout: compact
   title: "The Lives of Others"
   rating: true
   favorite: true
@@ -2041,6 +2319,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/5/3/8/51538-the-lives-of-others-0-300-0-450-crop.jpg"
   type: movie
 - id: holy-motors-2012
+  layout: compact
   title: "Holy Motors"
   rating: true
   pubDate: 2023-04-27
@@ -2048,6 +2327,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/jv/uy/hh/bg/d5amUFExQCqLkRpWQ6QspBtyWUe-0-300-0-450-crop.jpg?v=2dfef9dc60"
   type: movie
 - id: rrr-2022
+  layout: compact
   title: "RRR"
   rating: true
   favorite: true
@@ -2056,6 +2336,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/8/0/3/7/508037-rrr-0-300-0-450-crop.jpg"
   type: movie
 - id: the-lighthouse-2019
+  layout: compact
   title: "The Lighthouse"
   rating: true
   favorite: true
@@ -2064,6 +2345,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/3/3/8/6/3/433863-the-lighthouse-0-300-0-450-crop.jpg?v=ee97005537"
   type: movie
 - id: everything-everywhere-all-at-once-2022
+  layout: compact
   title: "Everything Everywhere All at Once"
   rating: true
   favorite: true
@@ -2072,6 +2354,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/7/4/4/7/4/474474-everything-everywhere-all-at-once-0-300-0-450-crop.jpg"
   type: movie
 - id: sorry-to-bother-you-2018
+  layout: compact
   title: "Sorry to Bother You"
   rating: true
   favorite: true
@@ -2080,6 +2363,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/5/8/2/7/1/358271-sorry-to-bother-you-0-300-0-450-crop.jpg"
   type: movie
 - id: ex-machina-2015
+  layout: compact
   title: "Ex Machina"
   rating: true
   favorite: true
@@ -2088,6 +2372,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/8/7/9/8/6/187986-ex-machina-0-300-0-450-crop.jpg?v=2b4212d498"
   type: movie
 - id: the-fool-2014
+  layout: compact
   title: "The Fool"
   rating: true
   favorite: true
@@ -2096,6 +2381,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/2/1/1/0/2/0/211020-the-fool-0-300-0-450-crop.jpg?v=b7c69687c0"
   type: movie
 - id: pan-s-labyrinth-2006
+  layout: compact
   title: "Pan's Labyrinth"
   rating: true
   pubDate: 2024-09-08
@@ -2103,6 +2389,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/1/0/4/7/51047-pan-s-labyrinth-0-300-0-450-crop.jpg?v=79f89e7325"
   type: movie
 - id: trap-2024
+  layout: compact
   title: "Trap"
   rating: true
   favorite: true
@@ -2111,6 +2398,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/9/3/1/1/6/4/931164-trap-0-300-0-450-crop.jpg?v=23298a998e"
   type: movie
 - id: the-substance-2024
+  layout: compact
   title: "The Substance"
   rating: true
   pubDate: 2024-11-03
@@ -2118,6 +2406,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/8/3/8/1/4/0/838140-the-substance-0-300-0-450-crop.jpg"
   type: movie
 - id: the-house-that-jack-built-2018
+  layout: compact
   title: "The House That Jack Built"
   rating: true
   favorite: true
@@ -2126,6 +2415,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/3/2/4/3/2/332432-the-house-that-jack-built-0-300-0-450-crop.jpg?v=874acb1dbc"
   type: movie
 - id: mandy-2018
+  layout: compact
   title: "Mandy"
   rating: true
   pubDate: 2024-12-19
@@ -2133,6 +2423,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/9/2/6/5/4/392654-mandy-0-300-0-450-crop.jpg?v=cf29f00f84"
   type: movie
 - id: a-history-of-violence-2005
+  layout: compact
   title: "A History of Violence"
   rating: true
   pubDate: 2024-12-25
@@ -2140,6 +2431,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/7g/wl/b8/1g/mz1qCHXxTUJm2AqOdW3IIpwYdo3-0-300-0-450-crop.jpg?v=782f3e510e"
   type: movie
 - id: sicario-2015
+  layout: compact
   title: "Sicario"
   rating: true
   favorite: true
@@ -2148,6 +2440,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/9/7/6/2/8/197628-sicario-0-300-0-450-crop.jpg?v=06d4163bb2"
   type: movie
 - id: mickey-17-2025
+  layout: compact
   title: "Mickey 17"
   rating: true
   pubDate: 2025-04-13
@@ -2155,6 +2448,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/6/2/0/2/8/1/620281-mickey-17-0-300-0-450-crop.jpg"
   type: movie
 - id: memories-of-murder-2003
+  layout: compact
   title: "Memories of Murder"
   rating: true
   favorite: true
@@ -2163,6 +2457,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/84/xt/e8/mw/gawnVe9cFowdoDLo9Pok12NTw39-0-300-0-450-crop.jpg?v=7cad204593"
   type: movie
 - id: sonatine-1993
+  layout: compact
   title: "Sonatine"
   rating: true
   favorite: true
@@ -2171,6 +2466,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/8/0/1/1/48011-sonatine-0-300-0-450-crop.jpg"
   type: movie
 - id: the-menu-2022
+  layout: compact
   title: "The Menu"
   rating: true
   pubDate: 2025-06-25
@@ -2178,6 +2474,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/2/1/3/2/3/521323-the-menu-0-300-0-450-crop.jpg?v=d00a0d03a8"
   type: movie
 - id: high-and-low-1963
+  layout: compact
   title: "High and Low"
   rating: true
   pubDate: 2025-07-14
@@ -2185,6 +2482,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/do/zm/ur/ug/dgnyE40yWdI7gbaHmmB5yCCIVpI-0-300-0-450-crop.jpg?v=b0fd9f50fd"
   type: movie
 - id: twin-peaks-fire-walk-with-me-1992
+  layout: compact
   title: "Twin Peaks: Fire Walk with Me"
   rating: true
   pubDate: 2025-08-02
@@ -2192,6 +2490,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/6/8/2/50682-twin-peaks-fire-walk-with-me-0-300-0-450-crop.jpg"
   type: movie
 - id: inherent-vice-2014
+  layout: compact
   title: "Inherent Vice"
   rating: true
   favorite: true
@@ -2200,6 +2499,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/2/5/8/3/0/125830-inherent-vice-0-300-0-450-crop.jpg"
   type: movie
 - id: good-time-2017
+  layout: compact
   title: "Good Time"
   rating: true
   favorite: true
@@ -2208,6 +2508,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/6/2/3/6/2/362362-good-time-0-300-0-450-crop.jpg"
   type: movie
 - id: one-battle-after-another-2025
+  layout: compact
   title: "One Battle After Another"
   rating: true
   favorite: true
@@ -2216,6 +2517,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/9/5/1/2/7/7/951277-one-battle-after-another-0-300-0-450-crop.jpg"
   type: movie
 - id: bugonia-2025
+  layout: compact
   title: "Bugonia"
   rating: true
   favorite: true
@@ -2224,6 +2526,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/6/2/5/4/0/0/625400-bugonia-0-300-0-450-crop.jpg"
   type: movie
 - id: little-miss-sunshine-2006
+  layout: compact
   title: "Little Miss Sunshine"
   rating: true
   pubDate: 2025-12-21
@@ -2231,6 +2534,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/h6/xm/om/q7/dOeM4R55TsAFBXCPNIDDMiJkePr-0-300-0-450-crop.jpg?v=09383296c6"
   type: movie
 - id: poor-things-2023
+  layout: compact
   title: "Poor Things"
   rating: true
   favorite: true
@@ -2239,6 +2543,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/7/1/0/3/5/2/710352-poor-things-0-300-0-450-crop.jpg?v=a0f2ee9a0e"
   type: movie
 - id: eddington-2025
+  layout: compact
   title: "Eddington"
   rating: true
   favorite: true
@@ -2247,6 +2552,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/7/4/5/9/5/574595-eddington-0-300-0-450-crop.jpg"
   type: movie
 - id: demonlover-2002
+  layout: compact
   title: "Demonlover"
   rating: true
   pubDate: 2025-08-01
@@ -2254,6 +2560,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/6/7/3/5/36735-demonlover-0-300-0-450-crop.jpg"
   type: movie
 - id: punch-drunk-love-2002
+  layout: compact
   title: "Punch-Drunk Love"
   rating: true
   favorite: true
@@ -2262,6 +2569,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/7/9/1/4/47914-punch-drunk-love-0-300-0-450-crop.jpg"
   type: movie
 - id: no-other-choice-2025
+  layout: compact
   title: "No Other Choice"
   rating: true
   favorite: true
@@ -2270,6 +2578,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/6/5/9/5/2/565952-no-other-choice-2025-0-300-0-450-crop.jpg"
   type: movie
 - id: there-will-be-blood-2007
+  layout: compact
   title: "There Will Be Blood"
   rating: true
   favorite: true
@@ -2278,6 +2587,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/8/0/4/4/48044-there-will-be-blood-0-300-0-450-crop.jpg"
   type: movie
 - id: marty-supreme-2025
+  layout: compact
   title: "Marty Supreme"
   rating: true
   favorite: true
@@ -2286,6 +2596,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-300-0-450-crop.jpg"
   type: movie
 - id: you-were-never-really-here-2017
+  layout: compact
   title: "You Were Never Really Here"
   rating: true
   pubDate: 2026-03-07
@@ -2293,6 +2604,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/3/2/4/3/7/332437-you-were-never-really-here-0-300-0-450-crop.jpg"
   type: movie
 - id: cloud-2024
+  layout: compact
   title: "Cloud"
   rating: true
   pubDate: 2026-04-08
@@ -2300,6 +2612,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/1/2/7/0/0/5/1127005-cloud-2024-0-300-0-450-crop.jpg"
   type: movie
 - id: good-luck-have-fun-don-t-die-2025
+  layout: compact
   title: "Good Luck, Have Fun, Don't Die"
   rating: true
   favorite: true
@@ -2308,6 +2621,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/0/0/9/2/3/7/1009237-good-luck-have-fun-dont-die-0-300-0-450-crop.jpg"
   type: movie
 - id: hard-boiled-1992
+  layout: compact
   title: "Hard Boiled"
   rating: true
   favorite: true
@@ -2316,6 +2630,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/5/0/1/3/45013-hard-boiled-0-300-0-450-crop.jpg"
   type: movie
 - id: project-hail-mary-2026
+  layout: compact
   title: "Project Hail Mary"
   rating: true
   favorite: true
@@ -2324,6 +2639,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-300-0-450-crop.jpg"
   type: movie
 - id: the-killer-1989
+  layout: compact
   title: "The Killer"
   rating: true
   pubDate: 2026-06-12
@@ -2331,6 +2647,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/5/8/5/0/45850-the-killer-0-300-0-450-crop.jpg"
   type: movie
 - id: the-killer-2023
+  layout: compact
   title: "The Killer"
   rating: true
   favorite: true
@@ -2339,6 +2656,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/7/1/7/6/5/4/717654-the-killer-0-300-0-450-crop.jpg?v=39fba8ec40"
   type: movie
 - id: bullet-in-the-head-1990
+  layout: compact
   title: "Bullet in the Head"
   rating: true
   pubDate: 2026-06-19
@@ -2346,6 +2664,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/4/8/9/7/44897-bullet-in-the-head-0-300-0-450-crop.jpg"
   type: movie
 - id: obsession-2025
+  layout: compact
   title: "Obsession"
   rating: true
   favorite: true
@@ -2354,6 +2673,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-300-0-450-crop.jpg?v=cff6fc00b6"
   type: movie
 - id: the-master-2012
+  layout: compact
   title: "The Master"
   rating: true
   pubDate: 2026-07-02
@@ -2361,6 +2681,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/2/5/1/2/52512-the-master-2012-0-300-0-450-crop.jpg"
   type: movie
 - id: electric-dragon-80000v-2001
+  layout: compact
   title: "Electric Dragon 80000V"
   rating: false
   pubDate: 2026-07-05
@@ -2368,6 +2689,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/3/4/6/8/6/34686-electric-dragon-80000v-0-300-0-450-crop.jpg"
   type: movie
 - id: backrooms-2026
+  layout: compact
   title: "Backrooms"
   rating: true
   pubDate: 2026-07-15
@@ -2375,6 +2697,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-300-0-450-crop.jpg"
   type: movie
 - id: the-brutalist-2024
+  layout: compact
   title: "The Brutalist"
   rating: true
   favorite: true
@@ -2383,6 +2706,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/7/8/4/2/8/478428-the-brutalist-0-300-0-450-crop.jpg"
   type: movie
 - id: sorcerer-1977
+  layout: compact
   title: "Sorcerer"
   rating: true
   favorite: true
@@ -2391,6 +2715,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/2/5/6/5/0/25650-sorcerer-0-300-0-450-crop.jpg"
   type: movie
 - id: ran-1985
+  layout: compact
   title: "Ran"
   rating: true
   pubDate: 2026-09-13
@@ -2398,6 +2723,7 @@
   image: "https://a.ltrbxd.com/resized/sm/upload/h6/yo/p7/1t/ran-0-300-0-450-crop.jpg?v=3cabb176dc"
   type: movie
 - id: triangle-of-sadness-2022
+  layout: compact
   title: "Triangle of Sadness"
   rating: true
   pubDate: 2026-09-14
@@ -2405,6 +2731,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/2/7/9/7/0/427970-triangle-of-sadness-0-300-0-450-crop.jpg"
   type: movie
 - id: you-can-see-everything-2026
+  layout: compact
   title: "You Can See Everything"
   rating: true
   favorite: true
@@ -2413,6 +2740,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-300-0-450-crop.jpg"
   type: movie
 - id: thief-1981
+  layout: compact
   title: "Thief"
   rating: true
   favorite: true
@@ -2421,6 +2749,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/4/5/2/2/4/45224-thief-0-300-0-450-crop.jpg"
   type: movie
 - id: primetime-2026
+  layout: compact
   title: "Primetime"
   rating: true
   favorite: true
@@ -2429,6 +2758,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-300-0-450-crop.jpg"
   type: movie
 - id: collateral-2004
+  layout: compact
   title: "Collateral"
   rating: true
   favorite: true
@@ -2437,6 +2767,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/5/0/9/9/5/50995-collateral-0-300-0-450-crop.jpg"
   type: movie
 - id: wildwood-2026
+  layout: compact
   title: "Wildwood"
   rating: false
   pubDate: 2026-11-20
@@ -2444,6 +2775,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/7/0/9/4/6/0/709460-wildwood-2026-0-300-0-450-crop.jpg"
   type: movie
 - id: the-drama-2026
+  layout: compact
   title: "The Drama"
   rating: true
   favorite: true
@@ -2452,6 +2784,7 @@
   image: "https://a.ltrbxd.com/resized/film-poster/1/2/0/5/4/9/4/1205494-the-drama-0-300-0-450-crop.jpg"
   type: movie
 - id: casino-royale-2006
+  layout: compact
   title: "Casino Royale"
   rating: true
   pubDate: 2026-11-26
@@ -3140,9 +3473,17 @@
   layout: compact
 - id: 3-body-problem
   title: 3 Body Problem
-  pubDate: 2026-12-09
+  pubDate: 2026-12-08
   rating: true
   type: tv-show
   link: https://www.imdb.com/title/tt13016388/
   image: https://simkl.in/posters/14/148089372984db30c8_m.jpg
-  body: Remains odd and engaging even with the show's tone and genre shifting through the show.
+  body: Remains odd and engaging even with the show's tone and genre shifting through the first season.
+- id: orb-on-the-movements-of-the-earth
+  title: "Orb: On the Movements of the Earth"
+  pubDate: 2026-12-09
+  rating: 3.5
+  type: anime
+  link: https://myanimelist.net/anime/52215/Chi_Chikyuu_no_Undou_ni_Tsuite
+  image: https://cdn.myanimelist.net/r/300x450/images/anime/1749/145922.jpg
+  body: Uncommon setting and a large cast of characters who are more like embodiments of the era's various schools of thought than human beings, resulting in an ambitious but predictable and long-winded plot.

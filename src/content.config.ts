@@ -77,7 +77,7 @@ const reviews = defineCollection({
       link: z.string().optional(),
       type: z.string().nullish(),
       isDraft: z.boolean().optional(),
-      layout: listLayout.optional(),
+      layout: listLayout.optional().default("full"),
     }),
 });
 
