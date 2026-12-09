@@ -301,7 +301,7 @@ if (currentGroupByField === "all") {
         {group.heading && <h2 class="ms-2 inline">{group.heading.label}</h2>}
       </summary>
       {group.heading?.description && <p>{group.heading.description}</p>}
-      <ul class="grid list-none grid-cols-6 gap-2 p-0 sm:grid-cols-12 [&>li]:my-0 [&>li]:p-0">
+      <ul class="grid list-none grid-cols-6 gap-x-2 gap-y-8 p-0 sm:grid-cols-12 [&>li]:my-0 [&>li]:p-0">
         {group.posts.map((post) => {
           const postLayout = getLayout(post);
           return (
