@@ -21,10 +21,11 @@ const Content =
     : (await render({ ...entry, rendered: { html: review.bodyHtml } })).Content;
 ---
 
+<!-- mb-6 because I want reviews to have a vertical gap unlike recipes or posts -->
 <article
   id={entry.id}
   class:list={[
-    "flex flex-col gap-2 prose-h3:mt-2 prose-h3:mb-2 prose-h3:text-xl prose-p:mt-2 prose-p:mb-0",
+    "mb-6 flex flex-col gap-2 prose-h3:mt-2 prose-h3:mb-2 prose-h3:text-xl prose-p:mt-2 prose-p:mb-0",
     isCompact ? "" : "flow-root",
   ]}
 >
