@@ -91,7 +91,9 @@ const Content =
       isCompact ? "flex-col gap-1" : "gap-4",
     ]}
   >
-    {(review.favorite || rating !== undefined) && (
+    {(review.favorite ||
+      rating !== undefined ||
+      review.status == "backlog") && (
       <div class="flex gap-2 text-accent-400">
         {review.favorite && <Icon name="material-symbols:favorite" />}
         {rating !== undefined &&
@@ -114,13 +116,12 @@ const Content =
           ) : (
             <Icon
               name={
-                rating === "pending"
+                review.status === "backlog"
                   ? "material-symbols:schedule"
                   : rating
                     ? "material-symbols:thumb-up"
                     : "material-symbols:thumb-down"
               }
-              title="pending"
             />
           ))}
       </div>

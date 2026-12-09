@@ -24,12 +24,13 @@
   body: Strong citrusy aroma.
 - id: les-revenants
   title: Les Revenants
-  pubDate: 2026-12-04
+  pubDate: 2026-12-05
   rating: false
   type: tv-show
   link: https://www.imdb.com/title/tt2521668/
   image: https://m.media-amazon.com/images/M/MV5BMjEwOTExNDY5MV5BMl5BanBnXkFtZTgwMzMzOTU5MTE@._V1_.jpg
   body: Melodramatic characters in a glacially paced story built around an uncompelling mystery.
+  status: abandoned
 - id: abenobashi-mahoushoutengai
   title: "Abenobashi Mahou☆Shoutengai"
   rating: 3
@@ -3033,3 +3034,107 @@
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7cdv.jpg"
   body: "Beautiful inspiring game that makes you want to explore every bit of it."
   type: game
+- id: breaking-bad
+  title: Breaking Bad
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt0903747/
+  image: https://simkl.in/posters/97/978264e8bbc2303_m.jpg
+  layout: compact
+- id: the-wire
+  title: The Wire
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt0306414/
+  image: https://simkl.in/posters/41/419191d030211db_m.jpg
+  layout: compact
+- id: the-sopranos
+  title: The Sopranos
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt0141842/
+  image: https://simkl.in/posters/31/31678667f3a9ed0bb_m.jpg
+  layout: compact
+- id: better-call-saul
+  title: Better Call Saul
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt3032476/
+  image: https://simkl.in/posters/12/12495115bfef5b8133_m.jpg
+  layout: compact
+- id: dark
+  title: Dark
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt5753856/
+  image: https://simkl.in/posters/63/6339166c5664ac055_m.jpg
+  layout: compact
+- id: twin-peaks
+  title: Twin Peaks
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt0098936/
+  image: https://simkl.in/posters/52/5269708ff52c781bb_m.jpg
+  layout: compact
+- id: the-boys
+  title: The Boys
+  pubDate: 2026-12-04
+  rating: false
+  type: tv-show
+  link: https://www.imdb.com/title/tt1190634/
+  image: https://simkl.in/posters/19/196289114d7f60aa05_m.jpg
+  layout: compact
+- id: fringe
+  title: Fringe
+  pubDate: 2026-12-04
+  rating: false
+  type: tv-show
+  link: https://www.imdb.com/title/tt1119644/
+  image: https://simkl.in/posters/20/20667a45da3e287_m.jpg
+  layout: compact
+- id: lost
+  title: Lost
+  pubDate: 2026-12-04
+  rating: false
+  type: tv-show
+  link: https://www.imdb.com/title/tt0411008/
+  image: https://simkl.in/posters/17/175251d4373f5ce_m.jpg
+  layout: compact
+- id: the-leftovers
+  title: The Leftovers
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt2699128/
+  image: https://simkl.in/posters/20/2067252b9a237e1c7_m.jpg
+  layout: compact
+- id: the-oa
+  title: The OA
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt4635282/
+  image: https://simkl.in/posters/51/51808846cac2b726f_m.jpg
+  layout: compact
+- id: midnight-mass
+  title: Midnight Mass
+  pubDate: 2026-12-04
+  rating: false
+  type: tv-show
+  link: https://www.imdb.com/title/tt10574558/
+  image: https://simkl.in/posters/11/117546525e6c4a4e7c_m.jpg
+  layout: compact
+- id: devs
+  title: Devs
+  pubDate: 2026-12-04
+  rating: true
+  type: tv-show
+  link: https://www.imdb.com/title/tt8134186/
+  image: https://simkl.in/posters/91/91717165e3eb4457f_m.jpg
+  layout: compact

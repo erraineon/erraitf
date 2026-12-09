@@ -4,7 +4,7 @@ description: Judge the world
 sourceCollection: reviews
 layout: full
 inline: true
-groupBy: [rating]
+groupBy: [rating, status]
 filterBy: [type]
 fieldDisplay:
   type:
@@ -25,8 +25,6 @@ fieldDisplay:
   rating:
     label: Rating
     values:
-      - value: pending
-        label: Pending
       - value: true
         label: Good
       - value: false
@@ -51,6 +49,17 @@ fieldDisplay:
         label: 1 star
       - value: 0.5
         label: 0.5 stars
+  status:
+    label: Status
+    values:
+      - value: in-progress
+        label: In progress
+      - value: backlog
+        label: Backlog
+      - value: completed
+        label: Completed
+      - value: abandoned
+        label: Abandoned
 ---
 
 I always wanted to have a space to jot down short thoughts and experiences, mostly to remember I did or tried something before; so I built this! It's a similar idea to https://compend.org, but just for me.
