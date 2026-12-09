@@ -4,7 +4,7 @@ description: Judge the world
 sourceCollection: reviews
 layout: full
 inline: true
-groupBy: [rating, status]
+groupBy: [rating]
 filterBy: [type]
 fieldDisplay:
   type:
