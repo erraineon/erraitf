@@ -92,12 +92,15 @@ const Content =
       isCompact ? "flex-col gap-1" : "gap-4",
     ]}
   >
-    {(review.favorite ||
-      rating !== undefined ||
-      review.status == "backlog") && (
+    {
       <div class="flex gap-2 text-accent-400">
         {review.favorite && <Icon name="material-symbols:favorite" />}
-        {rating !== undefined &&
+        {review.status === "backlog" ? (
+          <Icon name="material-symbols:schedule" />
+        ) : review.status === "in-progress" ? (
+          <Icon name="material-symbols:play-circle" />
+        ) : (
+          rating !== undefined &&
           (typeof rating === "number" ? (
             <span class="flex">
               {Array.from({ length: 5 }, (_, index) => (
@@ -117,16 +120,15 @@ const Content =
           ) : (
             <Icon
               name={
-                review.status === "backlog"
-                  ? "material-symbols:schedule"
-                  : rating
-                    ? "material-symbols:thumb-up"
-                    : "material-symbols:thumb-down"
+                rating
+                  ? "material-symbols:thumb-up"
+                  : "material-symbols:thumb-down"
               }
             />
-          ))}
+          ))
+        )}
       </div>
-    )}
+    }
     {date && (
       <span class="font-sans text-sm text-gray-500">
         <FormattedDate date={date} />

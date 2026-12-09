@@ -20,11 +20,9 @@ export async function GET(context) {
       link: new URL(`reviews/#${review.id}`, context.site).href,
     })),
   ].sort((a, b) => {
-    const first = firstPost.data.updatedDate ?? firstPost.data.pubDate;
-    const second = secondPost.data.updatedDate ?? secondPost.data.pubDate;
-    if (first === undefined) return second === undefined ? 0 : 1;
-    if (second === undefined) return -1;
-    return second.valueOf() - first.valueOf();
+    if (a.pubDate === undefined) return b.pubDate === undefined ? 0 : 1;
+    if (b.pubDate === undefined) return -1;
+    return b.pubDate.valueOf() - a.pubDate.valueOf();
   });
 
   return rss({

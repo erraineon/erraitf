@@ -3519,3 +3519,397 @@
   link: https://myanimelist.net/manga/1706/JoJo_no_Kimyou_na_Bouken_Part_7__Steel_Ball_Run
   image: https://cdn.myanimelist.net/r/300x450/images/manga/3/179882.jpg
   layout: compact
+- id: casualties-unknown
+  layout: compact
+  title: "Casualties: Unknown"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/casualties-unknown/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocbi7.jpg"
+- id: monomoon
+  layout: compact
+  title: "Monomoon"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/monomoon/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coax94.jpg"
+- id: the-legend-of-zelda-ocarina-of-time-1
+  layout: compact
+  title: "The Legend of Zelda: Ocarina of Time"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/the-legend-of-zelda-ocarina-of-time--1/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocv5r.jpg"
+- id: grand-theft-auto-vi
+  layout: compact
+  title: "Grand Theft Auto VI"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/grand-theft-auto-vi/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocv1v.jpg"
+- id: order-of-the-sinking-star
+  layout: compact
+  title: "Order of the Sinking Star"
+  status: in-progress
+  type: game
+  link: "https://www.backloggd.com/games/order-of-the-sinking-star/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc954.jpg"
+- id: path-of-achra
+  layout: compact
+  title: "Path of Achra"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/path-of-achra/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6v0z.jpg"
+- id: phantom-blade-zero
+  layout: compact
+  title: "Phantom Blade Zero"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/phantom-blade-zero/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cococe.jpg"
+- id: voices-of-the-void-1
+  layout: compact
+  title: "Voices of the Void"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/voices-of-the-void--1/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8uks.jpg"
+- id: shadow-of-the-tomb-raider
+  layout: compact
+  title: "Shadow of the Tomb Raider"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/shadow-of-the-tomb-raider/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vcn.jpg"
+- id: final-fantasy-resonance
+  layout: compact
+  title: "Final Fantasy Resonance"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/final-fantasy-resonance/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc7q4.jpg"
+- id: castlevania-belmonts-curse
+  layout: compact
+  title: "Castlevania: Belmont's Curse"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/castlevania-belmonts-curse/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/codded.jpg"
+- id: dragons-dogma-ii
+  layout: compact
+  title: "Dragon's Dogma II"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/dragons-dogma-ii/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co833w.jpg"
+- id: control-resonant-1
+  layout: compact
+  title: "Control Resonant"
+  status: in-progress
+  type: game
+  link: "https://www.backloggd.com/games/control-resonant--1/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc64f.jpg"
+- id: onimusha-way-of-the-sword
+  layout: compact
+  title: "Onimusha: Way of the Sword"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/onimusha-way-of-the-sword/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocdt3.jpg"
+- id: splatoon-raiders
+  layout: compact
+  title: "Splatoon Raiders"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/splatoon-raiders/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobyho.jpg"
+- id: pokemon-legends-z-a
+  layout: compact
+  title: "Pokémon Legends: Z-A"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/pokemon-legends-z-a/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9wzc.jpg"
+- id: factorio
+  layout: compact
+  title: "Factorio"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/factorio/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tfy.jpg"
+- id: elin
+  layout: compact
+  title: "Elin"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/elin/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8eas.jpg"
+- id: dark-cloud
+  layout: compact
+  title: "Dark Cloud"
+  status: backlog
+  type: game
+  link: "https://www.backloggd.com/games/dark-cloud/"
+  image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod3ga.jpg"
+- id: lost-in-translation-2003
+  layout: compact
+  title: "Lost in Translation"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/2b0E"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/3jCLmYDIIiSMPujbwygNpqdpM8N.jpg"
+- id: men-2022
+  layout: compact
+  title: "Men"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/tlc0"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/jo1Kv3P3UgDVk7JnUFr2Cl8WWUM.jpg"
+- id: color-out-of-space-2019
+  layout: compact
+  title: "Color Out of Space"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/k1HY"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/k7rD7LzlsPS4jmE6Siah0QO4tAc.jpg"
+- id: mad-god-2021
+  layout: compact
+  title: "Mad God"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/vVPm"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/105stT9GkiENXiYqvWYKoAuHKQL.jpg"
+- id: bulworth-1998
+  layout: compact
+  title: "Bulworth"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/1YE2"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/gR9jZ7W2d28aSa2Yimz797VNXRh.jpg"
+- id: only-god-forgives-2013
+  layout: compact
+  title: "Only God Forgives"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/2HBs"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/kWjjFSng1JttmDRwDROoGcIArEh.jpg"
+- id: borgman-2013
+  layout: compact
+  title: "Borgman"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/5Fcm"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/kasPhXDk4BI4FUS3ku5Y4GrgBJY.jpg"
+- id: bad-lieutenant-1992
+  layout: compact
+  title: "Bad Lieutenant"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/1Src"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/mVJ2mXykqq3t2v1nuouf1P10g0d.jpg"
+- id: digger-2026
+  layout: compact
+  title: "Digger"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/LwDC"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg"
+- id: green-room-2015
+  layout: compact
+  title: "Green Room"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/a75m"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/evZicaR7nXe4LiD9G6QYTorcJGO.jpg"
+- id: manhunter-1986
+  layout: compact
+  title: "Manhunter"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/1TOw"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/6rb24x39vV8n5301IelC8rCPJTH.jpg"
+- id: miracle-mile-1988
+  layout: compact
+  title: "Miracle Mile"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/1x68"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/9qRCVO9L3s3CsPnoUO9c3iZm6aB.jpg"
+- id: mother-2017
+  layout: compact
+  title: "mother!"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/dgRU"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/fjny9chXPx69ln1LMJxbwi5yHMt.jpg"
+- id: mystery-train-1989
+  layout: compact
+  title: "Mystery Train"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/1Ub6"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/f11xq7dBGhz9UDc3dabldAGeXVH.jpg"
+- id: nashville-1975
+  layout: compact
+  title: "Nashville"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/25GE"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/twl4ovyjb8muFKvZmcCDzPR0hy1.jpg"
+- id: never-after-dark-2026
+  layout: compact
+  title: "Never After Dark"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/10Mdg"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/mkqCzIeHgnTSyF1fW6Pkq8kfdJE.jpg"
+- id: night-on-earth-1991
+  layout: compact
+  title: "Night on Earth"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/2ayq"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/ktejUHCo6c8DekpOtR3uSb6oDXr.jpg"
+- id: red-rooms-2023
+  layout: compact
+  title: "Red Rooms"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/ym4c"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/uBJvbf0g9rcsYElcwZCMYU0Vrj8.jpg"
+- id: the-cook-the-thief-his-wife-her-lover-1989
+  layout: compact
+  title: "The Cook, the Thief, His Wife & Her Lover"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/20VO"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/fNkl7o1VQQqy1nEX9x56CDHULmr.jpg"
+- id: the-king-of-comedy-1982
+  layout: compact
+  title: "The King of Comedy"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/2aJS"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/m24EbHxT9NGYEkOlu29YcLOgjgK.jpg"
+- id: wind-river-2017
+  layout: compact
+  title: "Wind River"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/dR3i"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/pySivdR845Hom4u4T2WNkJxe6Ad.jpg"
+- id: your-mother-your-mother-your-mother-2026
+  layout: compact
+  title: "Your Mother Your Mother Your Mother"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/TbtC"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/58g3PjU11nBszOWc836lC8t2Mzi.jpg"
+- id: infinity-pool-2023
+  layout: compact
+  title: "Infinity Pool"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/oPSK"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/cQKyNm0Nz6KWiDBQF9w4aZAmOfC.jpg"
+- id: wild-horse-nine-2026
+  layout: compact
+  title: "Wild Horse Nine"
+  status: backlog
+  type: movie
+  link: "https://boxd.it/xG0M"
+  image: "https://media.themoviedb.org/t/p/w300_and_h450_face/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg"
+- id: true-detective
+  layout: compact
+  title: "True Detective"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/42452/true-detective"
+  image: "https://simkl.in/posters/69/69413661706653e8_m.jpg"
+- id: succession
+  layout: compact
+  title: "Succession"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/739608/succession"
+  image: "https://simkl.in/posters/13/13667609b5f759c72f_m.jpg"
+- id: mad-men
+  layout: compact
+  title: "Mad Men"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/10256/mad-men"
+  image: "https://simkl.in/posters/47/4714459ff57c03b_m.jpg"
+- id: the-bear
+  layout: compact
+  title: "The Bear"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/1664094/the-bear"
+  image: "https://simkl.in/posters/12/12756045c49366eb6c_m.jpg"
+- id: the-americans
+  layout: compact
+  title: "The Americans"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/33116/the-americans"
+  image: "https://simkl.in/posters/23/2332915779fb7d4_m.jpg"
+- id: paradise
+  layout: compact
+  title: "Paradise"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/2583077/paradise"
+  image: "https://simkl.in/posters/16/16949839f105b789f6_m.jpg"
+- id: dark-matter
+  layout: compact
+  title: "Dark Matter"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/1498922/dark-matter"
+  image: "https://simkl.in/posters/15/15607087392a0f40b9_m.jpg"
+- id: the-devil-s-hour
+  layout: compact
+  title: "The Devil's Hour"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/1557646/the-devils-hour"
+  image: "https://simkl.in/posters/13/13013615cd522c8ed8_m.jpg"
+- id: servant
+  layout: compact
+  title: "Servant"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/1150728/servant"
+  image: "https://simkl.in/posters/13/133003939eb347c7d2_m.jpg"
+- id: tales-from-the-loop
+  layout: compact
+  title: "Tales from the Loop"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/1151768/tales-from-the-loop"
+  image: "https://simkl.in/posters/14/141985155e68f52e81_m.jpg"
+- id: shining-girls
+  layout: compact
+  title: "Shining Girls"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/1396792/shining-girls"
+  image: "https://simkl.in/posters/12/1250171913986d28b6_m.jpg"
+- id: outer-range
+  layout: compact
+  title: "Outer Range"
+  status: backlog
+  type: tv-show
+  link: "https://simkl.com/tv/1465466/outer-range"
+  image: "https://simkl.in/posters/15/158990019782100abf_m.jpg"
+- id: mononoke-movie-3-hebigami
+  title: "Mononoke the Movie: Chapter III - The Curse of the Serpent"
+  type: anime
+  link: "https://myanimelist.net/anime/61202/Mononoke_Movie_3__Hebigami"
+  image: "https://cdn.myanimelist.net/r/300x450/images/anime/1521/156670.jpg"
+  rating: 2
+  pubDate: 2026-11-27
+  layout: full
+  body: The trilogy looks stunning but dwells over the same uninteresting setting at a hectic pace. The third chapter tries to vary the formula, but the sudden high stakes feel more like forced drama for the finale than an intentional plot development.
