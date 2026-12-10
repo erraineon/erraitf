@@ -6,23 +6,21 @@ cuisine: american
 pubDate: 2026-12-09
 image: chili.jpeg
 description: Yields 6 large servings.
-thinFirstColumn: true
 ---
 
 ## Ingredients
 
+- 1 tablespoon of olive oil
 - 8 ounces of bacon, chopped
 - 1 pound of ground beef, 80/20
 - 2 teaspoons of salt, divided
 - 1 large yellow onion, diced
 - 1 green bell pepper, diced
-- 3 cloves of garlic, minced
+- 3 cloves of garlic, grated
 - ½ cup of beef broth
 - Two 15-ounce cans of beans, drained and rinsed
-- 14.5-ounce can of tomatoes
+- 14.5-ounce can of fire-roasted tomatoes
 - 4 tablespoons of tomato paste
-- 1 lime, quartered
-- ½ a bunch of cilantro, chopped
 - 1 tablespoon of brown sugar
 - 2 tablespoons of chili powder
 - 1 ½ teaspoons of paprika
@@ -30,7 +28,11 @@ thinFirstColumn: true
 - 1 teaspoon of onion powder
 - ¾ teaspoon of black pepper
 - ½ teaspoon of cayenne
+- ½ a bunch of cilantro, chopped
+- 1 lime, quartered
 - Sour cream (optional)
+- Corn chips (optional)
+- Avocado (optional)
 
 ## Directions
 
