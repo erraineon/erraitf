@@ -37,12 +37,13 @@ description: Yields 6 large servings.
 ## Directions
 
 1. Preheat instant pot on saute mode on the high setting with 1 tablespoon of olive oil, saute bacon until crispy, then transfer to a bowl and drain most grease out of the pot.
-2. Saute ground beef undisturbed until browned for 7 minutes, then stir and cook for an extra minute before. Transfer to a bowl and add ½ a teaspoon of salt.
+2. Saute ground beef undisturbed for 7 minutes, then stir for an extra minute. Transfer to a bowl and add ½ a teaspoon of salt.
 3. Add onion, pepper, jalapenos, garlic, and ½ a teaspoon of salt, stir and cook until soft. Add 4 tablespoons of tomato paste to the center of the pot and bloom for a minute.
 4. Add 1 tablespoon of brown sugar, 2 tablespoons of chili powder, 1 ½ teaspoons of paprika, 2 teaspoons of cumin, 1 teaspoon of onion powder, ¾ teaspoon of black pepper, ½ teaspoon of cayenne, 1 teaspoon of salt.
 5. Add beans, ½ cup of beef broth, tomatoes, ground beef, and half of the bacon, and stir.
-6. Pressure cook on high for 8 minutes and natural release. 9. Reduce as needed until thick, then add cilantro leaves and squeeze half of the lime.
-7. Serve with the rest of the bacon as a crispy topping and top with sour cream.
+6. Pressure cook on high for 8 minutes and natural release.
+7. Reduce as needed until thick, then add cilantro leaves and squeeze half of the lime.
+8. Serve with the rest of the bacon as a crispy topping and top with sour cream.
 
 ## Links
 
