@@ -22,6 +22,8 @@ fieldDisplay:
         layout: compact
       - value: manga
         label: Manga
+      - value: event
+        label: Events
       - value: tea
         label: Tea
   rating:
