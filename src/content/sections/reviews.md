@@ -24,8 +24,10 @@ fieldDisplay:
         label: Manga
       - value: event
         label: Events
-      - value: tea
-        label: Tea
+      - value: drink
+        label: Drinks
+      - value: food
+        label: Food
   rating:
     label: Rating
     values:

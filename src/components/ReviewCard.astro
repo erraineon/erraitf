@@ -136,5 +136,9 @@ const Content =
       </span>
     )}
   </div>
-  {Content && !isCompact && <Content />}
+  {Content && !isCompact && (
+    <div class={layout !== "full" ? "me-1" : ""}>
+      <Content />
+    </div>
+  )}
 </article>

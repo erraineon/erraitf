@@ -18,7 +18,7 @@
   title: Blue Flower Earl Grey
   pubDate: 2026-12-03
   rating: true
-  type: tea
+  type: drink
   link: https://memteaimports.com/products/blue-flower-earl-grey
   image: https://memteaimports.com/cdn/shop/files/blue-flower-earl-grey-black-whole-leaf-loose-tea-circle.png
   body: Strong citrusy aroma.
@@ -3922,3 +3922,34 @@
   pubDate: 2026-12-10
   layout: full
   body: Zombies & The Weeknd & Palestine & More Zombies
+- id: wa-shin-omakase
+  title: "Omakase"
+  type: food
+  link: "https://washinboston.com"
+  rating: true
+  pubDate: 2026-12-12
+  body: I appreciated the quality of the fish and the chef's skills. I didn't care for the overly obsequious presentation, nor the emphasis on sake pairings. Overall the best sushi I've had yet.
+- id: malort-milk
+  title: "Malort Milk"
+  type: drink
+  image: https://shop.theopenbottle.com/cdn/shop/files/Jeppsons-Malort-750ml.png
+  rating: false
+  pubDate: 2026-12-13
+  body: It's just as bad as Malort without milk.
+- id: darjeeling-2nd-flush
+  title: Darjeeling 2nd Flush
+  pubDate: 2026-12-13
+  rating: false
+  type: drink
+  link: https://memteaimports.com/products/darjeeling-2nd-flush-jungpana-estate
+  image: https://memteaimports.com/cdn/shop/files/darjeeling-2nd-flush-jungpana-estate-black-whole-leaf-loose-tea-circle.png
+  body: Astringent and bitter brewed Gong Fu style. Only good Western style.
+- id: ban-tian-yao
+  title: Ban Tian Yao
+  pubDate: 2026-12-13
+  rating: true
+  type: drink
+  layout: half
+  link: https://oldwaystea.com/products/ban-tian-yao-2024
+  image: https://oldwaystea.com/spree/products/2507/original/2024__Ban_tian_yao-3.jpg
+  body: Toasted rice, gentle, sweet.
