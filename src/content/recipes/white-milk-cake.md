@@ -50,7 +50,7 @@ image: white-milk-cake.png
 3. Combine 100 grams of whole milk, 56 grams of cooking oil, and 60 grams of condensed milk in a double boiler until reaching 105°F.
 4. Sift 130 grams of cake flour and 12 grams of milk powder into the warmed milk mixture, then mix until smooth ribbons form when lifting the whisk.
 5. In a separate bowl, whisk 400 grams of room-temperature egg whites until foamy, add one-third of 180 grams of sugar, and continue whipping until foamy and opaque.
-6. Add another third of 180 grams of sugar, whip until creamy and white, then add the remaining sugar along with 9 grams of room-temperature lemon juice and whip until soft peaks form.
+6. Add another third of 180 grams of sugar, whip until creamy and white, then add the remaining sugar along with 9 grams of room-temperature lemon juice and ¾ teaspoon of vanilla extract and whip until soft peaks form.
 7. Sprinkle 12 grams of cornstarch evenly over the meringue and whip to stiff peaks.
 8. Mix one-quarter of the meringue into the cake batter until smooth ribbons form, then gently fold in the remaining meringue until fluffy without deflating.
 9. Pour batter into prepared pans and bake in a bain-marie with 1 inch of boiling water for 25 to 35 minutes, keeping the oven door closed, until cake springs back when touched.
