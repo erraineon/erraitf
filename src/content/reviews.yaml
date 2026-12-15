@@ -3603,13 +3603,15 @@
   type: game
   link: "https://www.backloggd.com/games/dragons-dogma-ii/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co833w.jpg"
-- id: control-resonant-1
-  layout: compact
+- id: control-resonant
+  layout: full
   title: "Control Resonant"
-  status: in-progress
+  pubDate: 12-15-2026
   type: game
   link: "https://www.backloggd.com/games/control-resonant--1/"
   image: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc64f.jpg"
+  rating: 2.5
+  body: "One hell of a stunning setting and some interesting lore development, significantly bogged down by thoughtless quests in a remarkably boring open world, repetitive combat with little incentive to experiment, and a story that mostly shuttles you between missions rather than building any drama."
 - id: onimusha-way-of-the-sword
   layout: compact
   title: "Onimusha: Way of the Sword"
@@ -3863,9 +3865,10 @@
   link: "https://simkl.com/tv/2583077/paradise"
   image: "https://simkl.in/posters/16/16949839f105b789f6_m.jpg"
 - id: dark-matter
+  pubDate: 12-15-2026
   layout: compact
   title: "Dark Matter"
-  status: backlog
+  status: in-progress
   type: tv-show
   link: "https://simkl.com/tv/1498922/dark-matter"
   image: "https://simkl.in/posters/15/15607087392a0f40b9_m.jpg"
@@ -3949,7 +3952,14 @@
   pubDate: 2026-12-13
   rating: true
   type: drink
-  layout: half
   link: https://oldwaystea.com/products/ban-tian-yao-2024
   image: https://oldwaystea.com/spree/products/2507/original/2024__Ban_tian_yao-3.jpg
   body: Toasted rice, gentle, sweet.
+- id: yunnan-early-spring-silver-strands-green-tea-of-simao
+  title: Yunnan "Early Spring Silver Strands" Green Tea of Simao
+  pubDate: 2026-12-15
+  rating: true
+  type: drink
+  link: https://yunnansourcing.com/products/yunnan-early-spring-silver-strands-green-tea-of-simao?srsltid=AY6E9629O1ujCsEJpWlVqur2PwvSwnKLmdKIgo15GeHe0HIDfPQdOnUy
+  image: https://yunnansourcing.com/cdn/shop/products/2017_spring_silver_strand_1_1a8c0bee-aa97-46da-9b3b-c043b268c737_1261x1264.jpg
+  body: Sticky, herbal, fruity.
