@@ -20,6 +20,7 @@
     "@iconify-json/lucide": "^1.2.124",
     "@iconify-json/material-symbols": "^1.2.89",
     "@iconify-json/simple-icons": "^1.2.93",
+    "@sindresorhus/slugify": "^4.0.1",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.12",
     "astro-icon": "^1.2.0",

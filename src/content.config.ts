@@ -1,7 +1,9 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import slugify from "@sindresorhus/slugify";
 import { pathToFileURL } from "node:url";
+import { parse } from "yaml";
 
 const listLayout = z.enum(["full", "half", "third", "compact"]);
 
@@ -38,12 +40,27 @@ const recipes = defineCollection({
     }),
 });
 
+const reviewsFile = file("./src/content/reviews.yaml", {
+  parser: (text) =>
+    z
+      .array(z.object({ title: z.string() }).loose())
+      .parse(
+        // same as Astro's default parser settings
+        parse(text, { customTags: ["timestamp"], merge: true, schema: "core" }),
+      )
+      .map((review) => ({
+        ...review,
+        // automatically generate slugs for reviews from the titles
+        id: review.id ?? slugify(review.title, { decamelize: false }),
+      })),
+});
+
 // All of this because I can't get the satteri markdown processor to render arbitrary markdown in .astro files on Cloudflare workers
 const reviews = defineCollection({
   loader: {
-    ...file("./src/content/reviews.yaml"),
+    ...reviewsFile,
     load(context) {
-      return file("./src/content/reviews.yaml").load({
+      return reviewsFile.load({
         ...context,
         parseData: async ({ id, data, filePath }) => {
           const rendered = data.body
