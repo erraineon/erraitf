@@ -1,0 +1,83 @@
+<script>
+  import PhotoSwipeLightbox from "photoswipe/lightbox";
+  // @ts-expect-error https://github.com/dimsemenov/photoswipe-dynamic-caption-plugin/issues/9
+  import PhotoSwipeDynamicCaption from "photoswipe-dynamic-caption-plugin";
+  import "photoswipe/style.css";
+  import "photoswipe-dynamic-caption-plugin/photoswipe-dynamic-caption-plugin.css";
+
+  // Keep the desired target; one Lightbox manages each PhotoSwipe instance.
+  let target: HTMLElement | null = null;
+  const viewer = new PhotoSwipeLightbox({
+    pswpModule: () => import("photoswipe"),
+    showHideAnimationType: "zoom",
+  });
+  new PhotoSwipeDynamicCaption(viewer);
+
+  const syncView = () => {
+    if (target) {
+      // If a target is supplied and the viewer is closed, trigger the open animation
+      if (!viewer.pswp && !viewer.shouldOpen) {
+        const gallery = target.closest<HTMLElement>(
+          "[data-image-viewer-group]",
+        );
+        // If there is no gallery, open the single item
+        const items = gallery
+          ? [...gallery.querySelectorAll<HTMLElement>("[data-image-viewer]")]
+          : [target];
+        viewer.loadAndOpen(items.indexOf(target), {
+          gallery: gallery ?? target,
+          items,
+        });
+      } else {
+        const pswp = viewer.pswp;
+        if (pswp && pswp.opener.isOpen && !pswp.isDestroying) {
+          // If the library is loaded and not animating, navigate to the target
+          const { items } = pswp.options.dataSource as {
+            items: HTMLElement[];
+          };
+          const index = items.indexOf(target);
+          // In case there is another gallery and the target doesn't belong to this viewer's
+          // data source, close this and let a new one be opened when due.
+          if (index < 0) pswp.close();
+          else if (pswp.currSlide?.data.element !== target) {
+            pswp.goTo(index);
+          }
+        }
+      }
+    } else {
+      // If a target is not supplied, try closing the current viewer
+      viewer.pswp?.close();
+    }
+  };
+
+  // Record slide changes only after opening, so an outdated initial slide cannot overwrite the target.
+  viewer.on("change", () => {
+    const pswp = viewer.pswp;
+    if (!pswp?.opener.isOpen || pswp.isDestroying) return;
+    const link = pswp.currSlide?.data.element;
+    if (link) {
+      target = link;
+      document.dispatchEvent(
+        new CustomEvent("image-viewer:change", {
+          detail: target,
+        }),
+      );
+    }
+  });
+  viewer.on("close", () => {
+    // This is to prevent the event being raised if the closing is due to the sync process
+    if (target !== viewer.pswp?.currSlide?.data.element) return;
+    target = null;
+    document.dispatchEvent(new Event("image-viewer:closed"));
+  });
+  // Reconcile after animations finish
+  viewer.on("openingAnimationEnd", () => queueMicrotask(syncView));
+  viewer.on("destroy", () => queueMicrotask(syncView));
+  viewer.init();
+
+  // Let external components trigger a sync on the viewer
+  document.addEventListener("image-viewer:sync", (event) => {
+    target = (event as CustomEvent<HTMLAnchorElement | null>).detail;
+    syncView();
+  });
+</script>

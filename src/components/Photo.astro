@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import ImageViewerLink from "./ImageViewerLink.astro";
+
+interface Props {
+  entry: CollectionEntry<"photos"> & {
+    image: string;
+  };
+}
+
+const { entry } = Astro.props;
+const { width, height, exif, title, bodyHtml } = entry.data;
+const Content =
+  bodyHtml !== undefined
+    ? (await render({ ...entry, rendered: { html: bodyHtml } })).Content
+    : undefined;
+const thumbnailSize = 240 * 2;
+const thumbnailWidth = Math.round((thumbnailSize * width) / height);
+---
+
+<ImageViewerLink
+  href={entry.image}
+  data-image-viewer={entry.id}
+  data-pswp-src={entry.image}
+  data-pswp-width={width}
+  data-pswp-height={height}
+  data-cropped="true"
+  class="not-prose block h-full overflow-hidden"
+>
+  <Image
+    src={entry.image}
+    width={thumbnailWidth}
+    height={thumbnailSize}
+    alt={entry.id}
+    loading="lazy"
+    decoding="async"
+    class="h-full w-auto max-w-none min-w-full object-cover"
+  />
+  {
+    <template class="pswp-caption-content">
+      <div class="prose font-sans prose-invert prose-h2:mt-0 prose-h2:mb-2">
+        {title && <h2>{title}</h2>}
+        <div>{exif.lens}</div>
+        <div class="flex flex-wrap gap-3 text-sm">
+          <span>{exif.focal}</span>
+          <span>{exif.aperture}</span>
+          <span>{exif.shutter}</span>
+          <span>{exif.iso}</span>
+        </div>
+        {Content && <Content />}
+      </div>
+    </template>
+  }
+</ImageViewerLink>

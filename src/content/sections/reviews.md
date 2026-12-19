@@ -2,7 +2,6 @@
 title: My reviews
 description: Judge the world
 sourceCollection: reviews
-layout: full
 inline: true
 groupBy: [rating, status]
 filterBy: [type]
@@ -14,12 +13,10 @@ fieldDisplay:
         label: Games
       - value: movie
         label: Movies
-        layout: compact
       - value: tv-show
         label: TV Shows
       - value: anime
         label: Anime
-        layout: compact
       - value: manga
         label: Manga
       - value: event

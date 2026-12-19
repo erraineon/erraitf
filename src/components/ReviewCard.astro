@@ -6,13 +6,11 @@ import FormattedDate from "./FormattedDate.astro";
 
 interface Props {
   entry: CollectionEntry<"reviews">;
-  showPostDate: boolean;
-  layout: "full" | "half" | "third" | "compact";
 }
 
-const { entry, layout } = Astro.props;
-const isCompact = layout === "compact";
+const { entry } = Astro.props;
 const { data: review } = entry;
+const isCompact = !review.body;
 const date = review.updatedDate ?? review.pubDate;
 const { rating } = review;
 const Content =
@@ -137,7 +135,7 @@ const Content =
     )}
   </div>
   {Content && !isCompact && (
-    <div class={layout !== "full" ? "me-1" : ""}>
+    <div>
       <Content />
     </div>
   )}

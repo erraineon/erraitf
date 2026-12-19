@@ -1,0 +1,70 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ImageViewer from "./ImageViewer.astro";
+
+type Props = HTMLAttributes<"a">;
+---
+
+<a {...Astro.props}>
+  <slot />
+</a>
+
+<ImageViewer />
+
+<script>
+  // The viewer treats the hash as the source of truth
+  const syncViewerWithHash = () => {
+    const eventSource = location.hash
+      ? document.querySelector<HTMLAnchorElement>(
+          // Use data attributes instead of id so it doesn't auto-scroll
+          `a[data-image-viewer="${CSS.escape(decodeURIComponent(location.hash.slice(1)))}"]`,
+        )
+      : null;
+    document.dispatchEvent(
+      new CustomEvent("image-viewer:sync", { detail: eventSource }),
+    );
+  };
+
+  // Update the hash without triggering popstate or hashchange
+  document.addEventListener("image-viewer:change", (event) => {
+    const link = (event as CustomEvent<HTMLAnchorElement>).detail;
+    const hash = `#${encodeURIComponent(link.dataset.imageViewer!)}`;
+    if (location.hash !== hash) history.pushState(history.state, "", hash);
+  });
+
+  // On "regular" click open the viewer
+  document.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !(event.target instanceof Element)
+    )
+      return;
+    const link = event.target.closest<HTMLAnchorElement>(
+      "a[data-image-viewer]",
+    );
+    if (link?.dataset.imageViewer) {
+      event.preventDefault();
+      const hash = `#${encodeURIComponent(link.dataset.imageViewer)}`;
+      if (location.hash !== hash) history.pushState(history.state, "", hash);
+      syncViewerWithHash();
+    }
+  });
+
+  // Keep the closed state in history so Back restores the image hash and reopens the viewer.
+  // Clearing location.hash directly would scroll to the top
+  document.addEventListener("image-viewer:closed", () => {
+    history.pushState(history.state, "", location.pathname + location.search);
+  });
+
+  // Reconcile on load and on fragment/history navigation so every URL change updates the viewer.
+  window.addEventListener("hashchange", syncViewerWithHash);
+  window.addEventListener("popstate", syncViewerWithHash);
+  window.addEventListener("DOMContentLoaded", syncViewerWithHash, {
+    once: true,
+  });
+</script>

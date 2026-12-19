@@ -5,10 +5,10 @@ import FormattedDate from "./FormattedDate.astro";
 
 interface Props {
   entry: CollectionEntry<"blog" | "recipes">;
-  showPostDate: boolean;
+  showPostDate?: boolean;
 }
 
-const { entry, showPostDate } = Astro.props;
+const { entry, showPostDate = entry.collection === "blog" } = Astro.props;
 const { data } = entry;
 ---
 

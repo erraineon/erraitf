@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+import Gallery from "./Gallery.astro";
+import Photo from "./Photo.astro";
+
+interface Props {
+  cdnUrl?: string;
+  sortByDate?: boolean;
+  prefix: string;
+}
+
+const {
+  cdnUrl = import.meta.env.IMAGES_CDN_URL,
+  sortByDate = true,
+  prefix,
+} = Astro.props;
+
+const photos = await getCollection("photos", ({ id }) => id.startsWith(prefix));
+
+if (sortByDate) {
+  photos.sort(
+    (a, b) =>
+      (b.data.exif.takenAt ?? b.data.uploaded).getTime() -
+      (a.data.exif.takenAt ?? a.data.uploaded).getTime(),
+  );
+}
+const entries = photos.map((photo) => ({
+  ...photo,
+  image: `${cdnUrl}/${photo.id}`,
+}));
+---
+
+<Gallery
+  data-image-viewer-group
+  {entries}
+  view={Photo}
+  filter={{
+    lens: {
+      by: (photo) => photo.data.exif.lens ?? "Unknown lens",
+      view: { prefix: { icon: "lucide:camera" } },
+    },
+  }}
+/>

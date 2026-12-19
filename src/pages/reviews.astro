@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import Gallery from "../components/Gallery.astro";
+import ReviewCard from "../components/ReviewCard.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const reviews = (await getCollection("reviews"))
+  .filter((review) => !review.data.isDraft)
+  .toSorted((a, b) => {
+    const first = a.data.updatedDate ?? a.data.pubDate;
+    const second = b.data.updatedDate ?? b.data.pubDate;
+    if (first === undefined) return second === undefined ? 0 : 1;
+    if (second === undefined) return -1;
+    return second.valueOf() - first.valueOf();
+  });
+const reviewTypes = [
+  { value: "game", label: "Games" },
+  { value: "movie", label: "Movies" },
+  { value: "tv-show", label: "TV Shows" },
+  { value: "anime", label: "Anime" },
+  { value: "manga", label: "Manga" },
+  { value: "event", label: "Events" },
+  { value: "drink", label: "Drinks" },
+  { value: "food", label: "Food" },
+  { value: "uncategorized", label: "Uncategorized" },
+];
+---
+
+<PageLayout title="My reviews" description="Judge the world">
+  <p>
+    I always wanted to have a space to jot down short thoughts and experiences,
+    mostly to remember I did or tried something before; so I built this! It's a
+    similar idea to <a href="https://compend.org">https://compend.org</a>, but
+    just for me.
+  </p>
+  <Gallery
+    entries={reviews}
+    view={ReviewCard}
+    searchBy={(review) => review.data.title}
+    filter={{
+      type: {
+        by: (review) => review.data.type ?? "uncategorized",
+        view: { labels: reviewTypes },
+      },
+    }}
+    showSearchBar
+    listLayout="grid"
+    getEntrySize={(review) => (review.data.body ? undefined : "sixth")}
+  />
+</PageLayout>

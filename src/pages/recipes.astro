@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import Gallery from "../components/Gallery.astro";
+import PostCard from "../components/PostCard.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const recipes = (await getCollection("recipes"))
+  .filter((recipe) => !recipe.data.isDraft)
+  .toSorted(
+    (a, b) =>
+      (b.data.updatedDate ?? b.data.pubDate).valueOf() -
+      (a.data.updatedDate ?? a.data.pubDate).valueOf(),
+  );
+const dishTypes = [
+  { value: "pasta", label: "Pasta" },
+  { value: "dumpling", label: "Dumplings" },
+  { value: "grain", label: "Rice & grains" },
+  { value: "sandwich", label: "Sandwiches" },
+  { value: "stew", label: "Stews" },
+  { value: "soup", label: "Soups" },
+  { value: "meat", label: "Meat" },
+  { value: "seafood", label: "Seafood" },
+  { value: "salad", label: "Salads" },
+  { value: "vegetables", label: "Vegetables" },
+  { value: "pastry", label: "Pastry" },
+  { value: "bread", label: "Bread" },
+  { value: "uncategorized", label: "Uncategorized" },
+];
+---
+
+<PageLayout
+  title="My recipes"
+  description="What I'm cooking (Work in progress!)"
+>
+  <Gallery
+    entries={recipes}
+    view={PostCard}
+    searchBy={(recipe) => recipe.data.title}
+    filter={{
+      dishType: {
+        by: (recipe) => recipe.data.dishType ?? "uncategorized",
+        view: { labels: dishTypes },
+      },
+    }}
+    showSearchBar
+    listLayout="grid"
+    defaultEntrySize="third"
+  />
+</PageLayout>

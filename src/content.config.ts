@@ -1,11 +1,12 @@
 import { defineCollection } from "astro:content";
-import { file, glob } from "astro/loaders";
+import { file, glob, type Loader, type LoaderContext } from "astro/loaders";
 import { z } from "astro/zod";
 import slugify from "@sindresorhus/slugify";
 import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
 
-const listLayout = z.enum(["full", "half", "third", "compact"]);
+import { photoData } from "./loaders/photoData";
+import { r2Loader } from "./loaders/r2";
 
 const blog = defineCollection({
   loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
@@ -40,6 +41,61 @@ const recipes = defineCollection({
     }),
 });
 
+// All of this because I can't get the satteri markdown processor to render arbitrary markdown in .astro files on Cloudflare workers
+function withMarkdownBody<T extends Loader>(loader: T) {
+  return {
+    ...loader,
+    load(context: LoaderContext) {
+      return loader.load({
+        ...context,
+        parseData: async ({ id, data, filePath }) => {
+          const rendered =
+            typeof data.body === "string" && data.body
+              ? await context.renderMarkdown(
+                  data.body,
+                  filePath ? { fileURL: pathToFileURL(filePath) } : undefined,
+                )
+              : { html: undefined };
+          return context.parseData({
+            id,
+            data: { ...data, bodyHtml: rendered.html },
+            filePath,
+          });
+        },
+      });
+    },
+  };
+}
+
+const photos = defineCollection({
+  loader: withMarkdownBody(
+    // metadata has auxiliary information about photos that is used to hydrate this collection at build time
+    r2Loader({
+      bucket: "ERRAITF_BUCKET",
+      overrides: "./src/content/photos.yaml",
+      map: photoData,
+    }),
+  ),
+  schema: z.object({
+    uploaded: z.date(),
+    width: z.number().positive(),
+    height: z.number().positive(),
+    exif: z.object({
+      takenAt: z.date().optional(),
+      cameraMake: z.string().optional(),
+      cameraModel: z.string().optional(),
+      lens: z.string().optional(),
+      focal: z.string().optional(),
+      aperture: z.string().optional(),
+      shutter: z.string().optional(),
+      iso: z.string().optional(),
+    }),
+    title: z.string().optional(),
+    body: z.string().optional(),
+    bodyHtml: z.string().optional(),
+  }),
+});
+
 const reviewsFile = file("./src/content/reviews.yaml", {
   parser: (text) =>
     z
@@ -55,29 +111,8 @@ const reviewsFile = file("./src/content/reviews.yaml", {
       })),
 });
 
-// All of this because I can't get the satteri markdown processor to render arbitrary markdown in .astro files on Cloudflare workers
 const reviews = defineCollection({
-  loader: {
-    ...reviewsFile,
-    load(context) {
-      return reviewsFile.load({
-        ...context,
-        parseData: async ({ id, data, filePath }) => {
-          const rendered = data.body
-            ? await context.renderMarkdown(
-                data.body as string,
-                filePath ? { fileURL: pathToFileURL(filePath) } : undefined,
-              )
-            : { html: undefined };
-          return context.parseData({
-            id,
-            data: { ...data, bodyHtml: rendered.html },
-            filePath,
-          });
-        },
-      });
-    },
-  },
+  loader: withMarkdownBody(reviewsFile),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -94,36 +129,7 @@ const reviews = defineCollection({
       link: z.string().optional(),
       type: z.string().nullish(),
       isDraft: z.boolean().optional(),
-      layout: listLayout.optional().default("full"),
     }),
 });
 
-const fieldValueDisplay = z.object({
-  value: z.union([z.string(), z.number(), z.boolean()]),
-  label: z.string().optional(),
-  description: z.string().optional(),
-  layout: listLayout.optional(),
-});
-
-const fieldDisplay = z.object({
-  label: z.string().optional(),
-  values: z.array(fieldValueDisplay).default([]),
-});
-
-const sections = defineCollection({
-  loader: glob({ base: "./src/content/sections", pattern: "**/*.{md,mdx}" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    sourceCollection: z.enum(["blog", "recipes", "reviews"]),
-    inline: z.boolean().default(false),
-    showPostDate: z.boolean().default(true),
-    defaultGroupBy: z.string().default("all"),
-    groupBy: z.array(z.string()).default([]),
-    filterBy: z.array(z.string()).default([]),
-    fieldDisplay: z.record(z.string(), fieldDisplay).default({}),
-    layout: listLayout.default("full"),
-  }),
-});
-
-export const collections = { blog, recipes, reviews, sections };
+export const collections = { blog, recipes, photos, reviews };

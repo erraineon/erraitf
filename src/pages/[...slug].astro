@@ -6,25 +6,16 @@ import PageLayout from "../layouts/PageLayout.astro";
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const sections = await getCollection("sections");
-  const paths = await Promise.all(
-    sections.map(async (section) => {
-      if (section.data.inline) return [];
-      const posts = await getCollection(section.data.sourceCollection);
-      return posts.map((post) => {
-        // Blog posts don't get a route prefix, everything else does
-        const slug =
-          section.data.sourceCollection === "blog"
-            ? post.id
-            : `${section.data.sourceCollection}/${post.id}`;
-        return {
-          params: { slug },
-          props: { post },
-        };
-      });
-    }),
-  );
-  return paths.flat();
+  const [blog, recipes] = await Promise.all([
+    getCollection("blog"),
+    getCollection("recipes"),
+  ]);
+  return [...blog, ...recipes].map((post) => ({
+    params: {
+      slug: post.collection === "blog" ? post.id : `recipes/${post.id}`,
+    },
+    props: { post },
+  }));
 }
 
 const { post } = Astro.props;

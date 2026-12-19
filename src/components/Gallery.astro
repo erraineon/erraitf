@@ -1,258 +1,369 @@
 ---
-import { env } from "cloudflare:workers";
+import type { HTMLAttributes } from "astro/types";
+import { Icon } from "astro-icon/components";
+import { matchFilterQuery } from "../scripts/gallery-filter";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
-interface Props {
-  bucket?: R2Bucket;
-  cdnUrl?: string;
-  showExif?: boolean;
-  sortByDate?: boolean;
-  thumbnailHeight?: number;
-  prefix: string;
-}
+type FilterValue = string | number | boolean | undefined;
+type EntrySize = "full" | "half" | "third" | "sixth";
+type Props<Entry> = HTMLAttributes<"div"> & {
+  entries: Entry[];
+  // Get the list view for each entry
+  view:
+    AstroComponentFactory | ((entry: NoInfer<Entry>) => AstroComponentFactory);
+  // Text that non-field-qualified search will inspect, i.e. title/caption combo. Searches by word
+  searchBy?: (entry: Entry) => string;
+  // Config object for what fields to filter by, whether it's an OR or an AND search, and the visuals
+  filter?: Record<
+    string,
+    {
+      by: (entry: Entry) => FilterValue | readonly FilterValue[];
+      view?: {
+        prefix?: string | { icon: string };
+        labels?: { value: string; label: string }[];
+      };
+    }
+  >;
+  defaultQuery?: string;
+  showSearchBar?: boolean;
+  listLayout?: "justified" | "grid";
+  defaultEntrySize?: EntrySize;
+  getEntrySize?: (entry: Entry) => EntrySize | undefined;
+};
 
 const {
-  bucket = env.ERRAITF_BUCKET,
-  cdnUrl = import.meta.env.IMAGES_CDN_URL,
-  showExif = true,
-  sortByDate = true,
-  thumbnailHeight = 240,
-  prefix,
+  entries: allEntries,
+  view,
+  searchBy,
+  filter = {},
+  defaultQuery: defaultFilterQuery = "",
+  showSearchBar: showFilterQuery = false,
+  listLayout: layout = "justified",
+  defaultEntrySize: defaultEntryWidth = "full",
+  getEntrySize: getGridWidth,
+  ...attributes
 } = Astro.props;
 
-let objects: R2Object[] = [];
-let cursor: string | undefined;
+const filterModes = new Map<string, "all" | "any">();
+const entries = allEntries
+  .map((entry) => {
+    const searchText = searchBy?.(entry) ?? "";
+    const filterFields = Object.fromEntries(
+      Object.entries(filter).map(([name, { by }]) => {
+        const value = by(entry);
+        if (value !== undefined) {
+          // If this field only has one value, then do an OR for values on that field. Otherwise do AND
+          const mode = Array.isArray(value) ? "all" : "any";
+          filterModes.set(name, mode);
+        }
+        const values = Array.isArray(value) ? value : [value];
+        return [name, values.filter((item) => item !== undefined).map(String)];
+      }),
+    );
+    return { entry, searchText, filterFields };
+  })
+  // Apply the default filter server-side
+  .filter((item) => matchFilterQuery(item, defaultFilterQuery) > 0);
+const filterGroups = Object.entries(filter).map(([field, options]) => {
+  const values = [
+    ...new Set(
+      entries.flatMap(({ filterFields }) =>
+        Object.hasOwn(filterFields, field) ? filterFields[field] : [],
+      ),
+    ),
+  ].sort((a, b) => a.localeCompare(b));
+  const configuredValues = options.view?.labels ?? [];
+  return {
+    field,
+    ...options,
+    match: filterModes.get(field) ?? "any",
+    values: [
+      ...configuredValues.filter(({ value }) => values.includes(value)),
+      ...values
+        .filter(
+          (value) => !configuredValues.some((item) => item.value === value),
+        )
+        .map((value) => ({ value, label: value })),
+    ],
+  };
+});
 
-// Inefficient for thousands of photos but it'll be fine here.
-do {
-  const res = await bucket.list({ prefix: prefix, cursor, limit: 1000 }); // 1000 is limit, but not specifying it can shrink the batch
-  objects.push(...res.objects.filter((o) => o.size > 0)); // Skip the 0-byte prefix files
-  cursor = res.truncated ? res.cursor : undefined;
-} while (cursor);
-
-const photos = sortByDate
-  ? objects.sort(
-      (a, b) => new Date(b.uploaded).getTime() - new Date(a.uploaded).getTime(),
-    )
-  : objects;
+function isAstroComponent(
+  candidate: typeof view,
+): candidate is AstroComponentFactory {
+  return (
+    "isAstroComponentFactory" in candidate &&
+    candidate.isAstroComponentFactory === true
+  );
+}
 ---
 
-<ul
-  data-gallery
-  data-show-exif={showExif}
-  data-thumbnail-height={thumbnailHeight}
-  class="not-prose relative"
->
-  {photos.map((photo) => (
-    <li data-gallery-item class="absolute">
-      <button
-        type="button"
-        class="block size-full cursor-zoom-in border-0 bg-transparent p-0 text-left"
-        data-full-src={`${cdnUrl}/${photo.key}`}
-      >
-        <img
-          src={`${cdnUrl}/${photo.key}?size=thumbnail`}
-          alt={`Photo ${photo.key}`}
-          loading="lazy"
-          decoding="async"
-          class="size-full object-cover outline outline-black/5"
+<div {...attributes} data-gallery-root>
+  <form
+    data-gallery-controls
+    data-filter-modes={JSON.stringify(
+      Object.fromEntries(
+        filterGroups.map(({ field, match }) => [field, match]),
+      ),
+    )}
+    hidden
+    class="mb-6 flex flex-wrap gap-2 font-sans"
+  >
+    {showFilterQuery && (
+      <div class="grid max-w-72 items-center justify-items-end *:[grid-area:1/1]">
+        <input
+          name="q"
+          class="w-full bg-gray-200 px-2 py-0.5 pr-8 text-gray-900"
         />
-      </button>
-    </li>
-  ))}
-</ul>
-
-<dialog
-  data-modal
-  class="not-prose fixed inset-0 size-full max-h-none max-w-none bg-transparent font-sans backdrop:backdrop-brightness-25"
->
-  <div class="relative flex size-full items-center justify-center p-4">
-    <div class="pointer-events-none absolute inset-x-4 top-1/2 z-20 flex -translate-y-1/2 justify-between px-2">
-      <button
-        type="button"
-        data-prev
-        class="pointer-events-auto grid size-8 cursor-pointer place-items-center rounded-full leading-none text-white/70 transition select-none hover:bg-black/20 focus:outline-none"
-      >
-        &#10094;
-      </button>
-      <button
-        type="button"
-        data-next
-        class="pointer-events-auto grid size-8 cursor-pointer place-items-center rounded-full leading-none text-white/70 transition select-none hover:bg-black/20 focus:outline-none"
-      >
-        &#10095;
-      </button>
-    </div>
-
-    <div data-dialog-panel class="grid max-h-full min-h-0 max-w-full min-w-0">
-      <img
-        src=""
-        alt=""
-        data-dialog-image
-        class="col-start-1 row-start-1 object-contain"
-      />
-
-      {showExif && (
-        <div class="z-10 col-start-1 row-start-1 m-3 size-fit flex-col text-gray-100 text-shadow-[1px_1.5px_1.5px] text-shadow-black/60">
-          <span class="text-base font-light sm:text-lg" data-exif="lens"></span>
-          <div class="flex gap-3 text-xs font-thin sm:text-sm">
-            <span data-exif="focal"></span>
-            <span data-exif="aperture"></span>
-            <span data-exif="shutter"></span>
-            <span data-exif="iso"></span>
-          </div>
-        </div>
-      )}
-    </div>
-  </div>
-</dialog>
-
-<script>
-  import justifiedLayout from "justified-layout";
-
-  document
-    .querySelectorAll<HTMLElement>("[data-gallery]")
-    .forEach((container) => {
-      const dialog = container.nextElementSibling as HTMLDialogElement;
-      if (!dialog || !dialog.hasAttribute("data-modal")) return;
-
-      const showExif = container.dataset.showExif === "true";
-      const thumbnailHeight = Number(container.dataset.thumbnailHeight);
-      const dialogPanel = dialog.querySelector(
-        "[data-dialog-panel]",
-      ) as HTMLElement;
-      const dialogImage = dialog.querySelector(
-        "[data-dialog-image]",
-      ) as HTMLImageElement;
-
-      const prevBtn = dialog.querySelector("[data-prev]") as HTMLButtonElement;
-      const nextBtn = dialog.querySelector("[data-next]") as HTMLButtonElement;
-
-      const items = [
-        ...container.querySelectorAll<HTMLElement>("[data-gallery-item]"),
-      ];
-      const thumbnails = [
-        ...container.querySelectorAll<HTMLImageElement>("img"),
-      ];
-      const expandThumbnailButtons = [
-        ...container.querySelectorAll<HTMLButtonElement>(
-          "button[data-full-src]",
+        <Icon
+          name="lucide:search"
+          class="pointer-events-none mr-2 text-gray-500"
+        />
+      </div>
+    )}
+    {filterGroups.map(
+      ({ field, view: button, values }) =>
+        button &&
+        values.length > 0 && (
+          <ul class="prose-container-list contents">
+            {values.map(({ value, label }) => (
+              <li>
+                <button
+                  type="button"
+                  data-gallery-filter-field={field}
+                  data-gallery-filter-value={value}
+                  class="inline-flex cursor-pointer items-center gap-2 bg-gray-200 px-2 py-0.5 font-normal text-nowrap text-gray-900 disabled:cursor-not-allowed disabled:opacity-20 aria-pressed:bg-gray-700 aria-pressed:text-gray-100"
+                >
+                  {typeof button.prefix === "string" ? (
+                    <span class="text-sm text-gray-500">{button.prefix}</span>
+                  ) : (
+                    button.prefix && (
+                      <Icon name={button.prefix.icon} class="text-gray-500" />
+                    )
+                  )}
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ul>
         ),
-      ];
-      const exifElements = dialog.querySelectorAll<HTMLElement>("[data-exif]");
-
-      const sources = expandThumbnailButtons.map(
-        (button) => button.dataset.fullSrc || "",
+    )}
+  </form>
+  <!-- https://css-tricks.com/adaptive-photo-layout-with-flexbox/ -->
+  <ul
+    data-gallery-entries
+    class:list={[
+      "prose-container-list",
+      layout === "justified"
+        ? "flex flex-wrap gap-2 *:h-60 *:max-w-full *:overflow-hidden after:grow-9999"
+        : "grid grid-cols-6 gap-2 sm:grid-cols-12",
+    ]}
+  >
+    {entries.map(({ entry, searchText, filterFields }) => {
+      const EntryView = isAstroComponent(view) ? view : view(entry);
+      const width =
+        layout === "grid"
+          ? (getGridWidth?.(entry) ?? defaultEntryWidth)
+          : undefined;
+      return (
+        <li
+          data-gallery-entry
+          data-search-text={searchText}
+          data-filter-fields={JSON.stringify(filterFields)}
+          class:list={[
+            layout === "justified"
+              ? "flex-auto"
+              : width === "full"
+                ? "col-span-full"
+                : width === "half"
+                  ? "col-span-6"
+                  : width === "third"
+                    ? "col-span-3 sm:col-span-4"
+                    : "col-span-2",
+          ]}
+        >
+          <EntryView entry={entry} />
+        </li>
       );
-      let currentIndex = 0;
+    })}
+  </ul>
+</div>
 
-      const showPhoto = (index: number) => {
-        if (index < 0) index = sources.length - 1;
-        if (index >= sources.length) index = 0;
-        currentIndex = index;
+{(showFilterQuery || filterGroups.length > 0) && <script>
+  import { matchFilterQuery } from "../scripts/gallery-filter";
 
-        const fullSrc = sources[currentIndex];
-        if (!fullSrc) return;
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-gallery-root]",
+  )) {
+    const form = root.querySelector<HTMLFormElement>(
+      "[data-gallery-controls]",
+    )!;
+    const searchBar = form.querySelector<HTMLInputElement>('input[name="q"]');
+    const buttons = [
+      ...form.querySelectorAll<HTMLButtonElement>(
+        "[data-gallery-filter-field]",
+      ),
+    ];
+    const modesByFields = JSON.parse(form.dataset.filterModes!) as Record<
+      string,
+      "all" | "any"
+    >;
+    if (!searchBar && Object.keys(modesByFields).length === 0) continue;
+    const list = root.querySelector<HTMLUListElement>(
+      "[data-gallery-entries]",
+    )!;
+    // This is so when entries containing astro icons are filtered out, the references
+    // to those icons don't break and other entries can still render them
+    const iconSymbols = list.querySelectorAll("svg[data-icon] > symbol[id]");
+    if (iconSymbols.length > 0) {
+      const sprite = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg",
+      );
+      sprite.setAttribute("hidden", "");
+      iconSymbols.forEach((symbol) => sprite.appendChild(symbol));
+      list.parentNode!.insertBefore(sprite, list);
+    }
+    const initialEntries = [
+      ...list.querySelectorAll<HTMLElement>("[data-gallery-entry]"),
+    ].map((element) => ({
+      element,
+      searchText: element.dataset.searchText!,
+      filterFields: JSON.parse(element.dataset.filterFields!) as Record<
+        string,
+        string[]
+      >,
+    }));
+    function fieldValues(
+      entry: (typeof initialEntries)[number],
+      field: string,
+    ) {
+      return (
+        Object.hasOwn(entry.filterFields, field)
+          ? entry.filterFields[field]
+          : []
+      ).map((value) => value.toLowerCase());
+    }
+    let commitTimeout = 0;
+    let currentlyEditing = false;
 
-        dialogImage.src = "";
-        exifElements.forEach((el) => (el.textContent = ""));
+    function readFilters() {
+      clearTimeout(commitTimeout);
 
-        if (!dialog.open) dialog.showModal();
-        dialogImage.src = fullSrc;
-      };
+      const params = new URL(location.href).searchParams;
+      const query = params.get("q") ?? "";
+      const selectedFilters = new Map<string, string[]>();
+      for (const field of Object.keys(modesByFields)) {
+        const values = params.getAll(field).map((value) => value.toLowerCase());
+        selectedFilters.set(field, values);
+      }
+      if (searchBar && searchBar.value !== query) searchBar.value = query;
 
-      expandThumbnailButtons.forEach((expandButton, index) => {
-        expandButton.addEventListener("click", () => {
-          expandButton.blur();
-          showPhoto(index);
+      function matchesFilters(
+        entry: (typeof initialEntries)[number],
+        filters: Map<string, string[]>,
+      ) {
+        return [...filters].every(([field, values]) => {
+          if (values.length === 0) return true;
+          const entryValues = fieldValues(entry, field);
+          return modesByFields[field] === "all"
+            ? values.every((value) => entryValues.includes(value))
+            : values.some((value) => entryValues.includes(value));
         });
-      });
+      }
 
-      prevBtn?.addEventListener("click", () => {
-        showPhoto(currentIndex - 1);
-      });
+      // Higher scores appear earlier; entries with a score of 0 are omitted.
+      const rankedEntries = initialEntries
+        .map((entry) => {
+          const searchScore = matchFilterQuery(entry, query);
+          const score = matchesFilters(entry, selectedFilters)
+            ? searchScore
+            : 0;
+          return { entry, searchScore, score };
+        })
+        .sort((a, b) => b.score - a.score);
+      const visibleEntries = rankedEntries
+        .filter(({ score }) => score > 0)
+        .map(({ entry }) => entry);
+      list.replaceChildren(...visibleEntries.map(({ element }) => element));
 
-      nextBtn?.addEventListener("click", () => {
-        showPhoto(currentIndex + 1);
-      });
+      const availableValues = new Map(
+        Object.keys(modesByFields).map((field) => {
+          let matchingEntries = visibleEntries;
+          if (modesByFields[field] === "any") {
+            // The goal here is: find which entries satisfy filters other than this one,
+            // so that you can find all the values for this 'any' field that those entries would entail.
+            // This allows you to broaden the search.
+            const otherFilters = new Map(selectedFilters);
+            otherFilters.delete(field);
+            matchingEntries = rankedEntries
+              .filter(
+                ({ entry, searchScore }) =>
+                  searchScore > 0 && matchesFilters(entry, otherFilters),
+              )
+              .map(({ entry }) => entry);
+          }
+          const values = matchingEntries.flatMap((entry) =>
+            fieldValues(entry, field),
+          );
+          return [field, new Set(values)];
+        }),
+      );
 
-      window.addEventListener("keydown", (e) => {
-        if (!dialog.open) return;
-        if (e.key === "ArrowLeft") showPhoto(currentIndex - 1);
-        if (e.key === "ArrowRight") showPhoto(currentIndex + 1);
-        if (e.key === "Escape") dialog.close();
-      });
+      // Selected values stay enabled even when they have no matching entries so you can unselect them
+      for (const button of buttons) {
+        const field = button.dataset.galleryFilterField!;
+        const value = button.dataset.galleryFilterValue!.toLowerCase();
+        const isSelected = selectedFilters.get(field)!.includes(value);
+        button.setAttribute("aria-pressed", String(isSelected));
+        button.disabled =
+          !isSelected && !availableValues.get(field)!.has(value);
+      }
+    }
 
-      dialogImage.onload = async () => {
-        // Necessary for the image height to get capped correctly.
-        dialogPanel.style.aspectRatio = `${dialogImage.naturalWidth}/${dialogImage.naturalHeight}`;
-
-        if (showExif) {
-          const ExifReader = (await import("exifreader")).default;
-          const tags = await ExifReader.load(dialogImage.src);
-
-          const values: Record<string, string | undefined> = {
-            lens: tags.LensModel?.description,
-            focal: tags.FocalLength?.description,
-            aperture: tags.FNumber?.description,
-            shutter: tags.ExposureTime?.description,
-            iso: `ISO ${tags.ISOSpeedRatings?.description}`,
-          };
-
-          exifElements.forEach((exifElement) => {
-            const key = exifElement.dataset.exif;
-            if (key) {
-              exifElement.textContent = values[key] ?? "";
-            }
-          });
-        }
-      };
-
-      const updateLayout = () => {
-        const geometry = justifiedLayout(
-          thumbnails.map(
-            (thumbnail) =>
-              (thumbnail.naturalWidth || 3) / (thumbnail.naturalHeight || 2),
-          ),
-          {
-            containerWidth: container.clientWidth,
-            targetRowHeight: thumbnailHeight,
-            boxSpacing: 4,
-            containerPadding: 0,
-          },
+    form.addEventListener("submit", (event) => event.preventDefault());
+    searchBar?.addEventListener("blur", () => (currentlyEditing = false));
+    searchBar?.addEventListener("input", () => {
+      const newUrl = new URL(location.href);
+      if (searchBar.value.trim()) newUrl.searchParams.set("q", searchBar.value);
+      else newUrl.searchParams.delete("q");
+      if (newUrl.href !== location.href) {
+        if (currentlyEditing) history.replaceState(history.state, "", newUrl);
+        else history.pushState(history.state, "", newUrl);
+        currentlyEditing = true;
+      }
+      clearTimeout(commitTimeout);
+      commitTimeout = window.setTimeout(
+        () => window.dispatchEvent(new Event("gallery-filter-update")),
+        200,
+      );
+    });
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        currentlyEditing = false;
+        const field = button.dataset.galleryFilterField!;
+        const filter = button.dataset.galleryFilterValue!.toLowerCase();
+        const url = new URL(location.href);
+        const filters = new Set(
+          url.searchParams
+            .getAll(field)
+            .map((current) => current.toLowerCase()),
         );
-
-        container.style.height = `${geometry.containerHeight}px`;
-
-        geometry.boxes.forEach((box, i) => {
-          const item = items[i];
-          if (item)
-            Object.assign(item.style, {
-              top: `${box.top}px`,
-              left: `${box.left}px`,
-              width: `${box.width}px`,
-              height: `${box.height}px`,
-            });
-        });
-      };
-
-      updateLayout();
-
-      thumbnails.forEach((img) => {
-        if (!img.complete)
-          img.addEventListener("load", updateLayout, { once: true });
-      });
-
-      new ResizeObserver(updateLayout).observe(container);
-
-      dialog.addEventListener("click", (e) => {
-        if (
-          dialogPanel &&
-          !dialogPanel.contains(e.target as Node) &&
-          !prevBtn.contains(e.target as Node) &&
-          !nextBtn.contains(e.target as Node)
-        ) {
-          dialog.close();
-        }
+        if (filters.has(filter)) filters.delete(filter);
+        else filters.add(filter);
+        url.searchParams.delete(field);
+        filters.forEach((current) => url.searchParams.append(field, current));
+        history.pushState(history.state, "", url);
+        window.dispatchEvent(new Event("gallery-filter-update"));
       });
     });
-</script>
+
+    form.hidden = !searchBar && buttons.length === 0;
+    window.addEventListener("popstate", () => {
+      currentlyEditing = false;
+      readFilters();
+    });
+    window.addEventListener("gallery-filter-update", readFilters);
+    readFilters();
+  }
+</script>}

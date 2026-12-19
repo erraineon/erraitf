@@ -13,6 +13,9 @@ import { recipesPlugin } from "./src/plugins/recipesPlugin.js";
 export default defineConfig({
   site: "https://errai.tf",
   integrations: [mdx(), sitemap(), icon()],
+  image: {
+    domains: ["images.errai.tf"],
+  },
   adapter: cloudflare({
     imageService: "compile",
   }),

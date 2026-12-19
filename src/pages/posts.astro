@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import Gallery from "../components/Gallery.astro";
+import PostCard from "../components/PostCard.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.isDraft)
+  .toSorted(
+    (a, b) =>
+      (b.data.updatedDate ?? b.data.pubDate).valueOf() -
+      (a.data.updatedDate ?? a.data.pubDate).valueOf(),
+  );
+---
+
+<PageLayout
+  title="My posts"
+  description="A list of every article on this site."
+>
+  <Gallery
+    entries={posts}
+    view={PostCard}
+    searchBy={(post) => post.data.title}
+    listLayout="grid"
+    defaultEntrySize="half"
+  />
+</PageLayout>
