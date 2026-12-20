@@ -1,8 +1,11 @@
 ---
 import { getCollection } from "astro:content";
-import Gallery from "../components/Gallery.astro";
+import { pluralize } from "inflection";
+import { prepareGallery } from "../components/Gallery.astro";
 import PostCard from "../components/PostCard.astro";
+import SiteGallery from "../components/SiteGallery.astro";
 import PageLayout from "../layouts/PageLayout.astro";
+import { humanize, titleize } from "../scripts/humanize-wrapper";
 
 const recipes = (await getCollection("recipes"))
   .filter((recipe) => !recipe.data.isDraft)
@@ -11,39 +14,53 @@ const recipes = (await getCollection("recipes"))
       (b.data.updatedDate ?? b.data.pubDate).valueOf() -
       (a.data.updatedDate ?? a.data.pubDate).valueOf(),
   );
-const dishTypes = [
-  { value: "pasta", label: "Pasta" },
-  { value: "dumpling", label: "Dumplings" },
-  { value: "grain", label: "Rice & grains" },
-  { value: "sandwich", label: "Sandwiches" },
-  { value: "stew", label: "Stews" },
-  { value: "soup", label: "Soups" },
-  { value: "meat", label: "Meat" },
-  { value: "seafood", label: "Seafood" },
-  { value: "salad", label: "Salads" },
-  { value: "vegetables", label: "Vegetables" },
-  { value: "pastry", label: "Pastry" },
-  { value: "bread", label: "Bread" },
-  { value: "uncategorized", label: "Uncategorized" },
-];
+const gallery = prepareGallery({
+  entries: recipes,
+  query: {
+    search: (recipe) => recipe.data.title,
+    fields: {
+      dishType: (recipe) => recipe.data.dishType ?? "uncategorized-dish",
+      course: (recipe) => recipe.data.course ?? "any-course",
+      cuisine: (recipe) => recipe.data.cuisine ?? "no-specific-cuisine",
+    },
+    filters: ["dishType", "course"],
+    groups: ["dishType", "course", "cuisine"],
+  },
+  metadata: {
+    formatLabel: humanize,
+    fields: [
+      {
+        id: "dishType",
+        prefix: "group",
+        formatLabel: (x) => pluralize(humanize(x)),
+        values: [
+          {
+            id: "pasta",
+            description:
+              "All recipes assume al dente cooking, briny water, and for some starchy water to be saved upon transfering the pasta to the pan.",
+          },
+        ],
+      },
+      {
+        id: "course",
+        prefix: "group",
+        formatLabel: (x) => pluralize(humanize(x)),
+      },
+      { id: "cuisine", formatLabel: titleize, prefix: "group" },
+    ],
+  },
+});
 ---
 
 <PageLayout
   title="My recipes"
   description="What I'm cooking (Work in progress!)"
 >
-  <Gallery
-    entries={recipes}
-    view={PostCard}
-    searchBy={(recipe) => recipe.data.title}
-    filter={{
-      dishType: {
-        by: (recipe) => recipe.data.dishType ?? "uncategorized",
-        view: { labels: dishTypes },
-      },
-    }}
-    showSearchBar
-    listLayout="grid"
-    defaultEntrySize="third"
+  <SiteGallery
+    {gallery}
+    search
+    component={PostCard}
+    layout="grid"
+    listItemClass="col-span-3 sm:col-span-4"
   />
 </PageLayout>

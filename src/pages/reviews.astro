@@ -1,8 +1,11 @@
 ---
 import { getCollection } from "astro:content";
-import Gallery from "../components/Gallery.astro";
+import { pluralize } from "inflection";
+import { prepareGallery } from "../components/Gallery.astro";
 import ReviewCard from "../components/ReviewCard.astro";
+import SiteGallery from "../components/SiteGallery.astro";
 import PageLayout from "../layouts/PageLayout.astro";
+import { humanize } from "../scripts/humanize-wrapper";
 
 const reviews = (await getCollection("reviews"))
   .filter((review) => !review.data.isDraft)
@@ -13,17 +16,46 @@ const reviews = (await getCollection("reviews"))
     if (second === undefined) return -1;
     return second.valueOf() - first.valueOf();
   });
-const reviewTypes = [
-  { value: "game", label: "Games" },
-  { value: "movie", label: "Movies" },
-  { value: "tv-show", label: "TV Shows" },
-  { value: "anime", label: "Anime" },
-  { value: "manga", label: "Manga" },
-  { value: "event", label: "Events" },
-  { value: "drink", label: "Drinks" },
-  { value: "food", label: "Food" },
-  { value: "uncategorized", label: "Uncategorized" },
-];
+const gallery = prepareGallery({
+  entries: reviews,
+  query: {
+    search: (review) => review.data.title,
+    fields: {
+      type: (review) => review.data.type ?? "uncategorized",
+      rating: (review) => review.data.rating ?? "uncategorized",
+      status: (review) => review.data.status,
+    },
+    filters: ["type"],
+    groups: ["rating", "status"],
+  },
+  metadata: {
+    formatLabel: humanize,
+    fields: [
+      {
+        id: "type",
+        formatLabel: (value) => pluralize(humanize(value)),
+        values: [
+          { id: "tv-show", label: "TV Shows" },
+          { id: "anime", label: "Anime" },
+          { id: "manga", label: "Manga" },
+        ],
+      },
+      {
+        id: "rating",
+        prefix: "group by",
+        values: [
+          { id: "true", label: "Good", description: "I like the it" },
+          { id: "false", label: "Bad" },
+          ...[5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, 0.5].map((rating) => ({
+            id: String(rating),
+            label: `${rating} ${rating === 1 ? "star" : "stars"}`,
+          })),
+        ],
+      },
+      { id: "status", prefix: "group by" },
+    ],
+  },
+});
 ---
 
 <PageLayout title="My reviews" description="Judge the world">
@@ -33,18 +65,13 @@ const reviewTypes = [
     similar idea to <a href="https://compend.org">https://compend.org</a>, but
     just for me.
   </p>
-  <Gallery
-    entries={reviews}
-    view={ReviewCard}
-    searchBy={(review) => review.data.title}
-    filter={{
-      type: {
-        by: (review) => review.data.type ?? "uncategorized",
-        view: { labels: reviewTypes },
-      },
-    }}
-    showSearchBar
-    listLayout="grid"
-    getEntrySize={(review) => (review.data.body ? undefined : "sixth")}
+  <SiteGallery
+    {gallery}
+    search
+    component={ReviewCard}
+    layout="grid"
+    getListItemClass={(entry) =>
+      entry.data.body ? "col-span-full" : "col-span-2"
+    }
   />
 </PageLayout>

@@ -17,9 +17,7 @@
     if (target) {
       // If a target is supplied and the viewer is closed, trigger the open animation
       if (!viewer.pswp && !viewer.shouldOpen) {
-        const gallery = target.closest<HTMLElement>(
-          "[data-image-viewer-group]",
-        );
+        const gallery = target.closest<HTMLElement>("[data-gallery-list]");
         // If there is no gallery, open the single item
         const items = gallery
           ? [...gallery.querySelectorAll<HTMLElement>("[data-image-viewer]")]

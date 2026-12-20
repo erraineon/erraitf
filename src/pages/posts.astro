@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
-import Gallery from "../components/Gallery.astro";
+import { prepareGallery } from "../components/Gallery.astro";
 import PostCard from "../components/PostCard.astro";
+import SiteGallery from "../components/SiteGallery.astro";
 import PageLayout from "../layouts/PageLayout.astro";
 
 const posts = (await getCollection("blog"))
@@ -11,17 +12,20 @@ const posts = (await getCollection("blog"))
       (b.data.updatedDate ?? b.data.pubDate).valueOf() -
       (a.data.updatedDate ?? a.data.pubDate).valueOf(),
   );
+const gallery = prepareGallery({
+  entries: posts,
+  query: { search: (post) => post.data.title },
+});
 ---
 
 <PageLayout
   title="My posts"
   description="A list of every article on this site."
 >
-  <Gallery
-    entries={posts}
-    view={PostCard}
-    searchBy={(post) => post.data.title}
-    listLayout="grid"
-    defaultEntrySize="half"
+  <SiteGallery
+    {gallery}
+    component={PostCard}
+    layout="grid"
+    listItemClass="col-span-6"
   />
 </PageLayout>

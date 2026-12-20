@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
-import Gallery from "./Gallery.astro";
+import { prepareGallery } from "./Gallery.astro";
 import Photo from "./Photo.astro";
+import SiteGallery from "./SiteGallery.astro";
 
 interface Props {
   cdnUrl?: string;
@@ -28,16 +29,24 @@ const entries = photos.map((photo) => ({
   ...photo,
   image: `${cdnUrl}/${photo.id}`,
 }));
+const gallery = prepareGallery({
+  entries,
+  query: {
+    fields: {
+      lens: (photo) => photo.data.exif.lens ?? "Unknown lens",
+    },
+    filters: ["lens"],
+    groups: ["lens"],
+  },
+  metadata: {
+    fields: [{ id: "lens", icon: "lucide:camera", prefix: "group" }],
+  },
+});
 ---
 
-<Gallery
-  data-image-viewer-group
-  {entries}
-  view={Photo}
-  filter={{
-    lens: {
-      by: (photo) => photo.data.exif.lens ?? "Unknown lens",
-      view: { prefix: { icon: "lucide:camera" } },
-    },
-  }}
+<SiteGallery
+  {gallery}
+  component={Photo}
+  layout="justified"
+  listItemClass="flex-auto"
 />

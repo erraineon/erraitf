@@ -1,0 +1,156 @@
+---
+import { Icon } from "astro-icon/components";
+import Gallery, { type prepareGallery } from "./Gallery.astro";
+
+// Site-wide gallery definition, with all the style rules and some utilities to customize
+// the list and list item rendering
+
+type EntryComponent<Entry> = (props: { entry: Entry }) => unknown;
+
+type Props<Entry> = {
+  gallery: ReturnType<typeof prepareGallery> & {
+    entries: { entry: Entry; serializedQuery: string }[];
+  };
+  search?: boolean;
+  layout: "grid" | "justified";
+  listItemClass?: string;
+  getListItemClass?: (entry: Entry) => string;
+} &
+  // Need at least one of the two
+  (
+    | { component: EntryComponent<Entry> }
+    | { getComponent: (entry: Entry) => EntryComponent<Entry> }
+  );
+
+const {
+  gallery,
+  search = false,
+  layout,
+  listItemClass,
+  getListItemClass,
+} = Astro.props;
+const controls = [
+  ...gallery.filters.flatMap(({ field, metadata: fieldMetadata, values }) =>
+    values.map(({ id, label, prefix, icon }) => ({
+      field,
+      filterValue: id,
+      label: label ?? id,
+      prefix,
+      icon: icon ?? fieldMetadata?.icon,
+    })),
+  ),
+  ...gallery.groups.map(({ field, metadata }) => ({
+    field,
+    filterValue: undefined,
+    label: metadata?.label ?? field,
+    prefix: metadata?.prefix,
+    icon: metadata?.icon,
+  })),
+];
+---
+
+<Gallery {gallery}>
+  <div data-gallery-controls class="mb-6 flex flex-col gap-2 font-sans">
+    <div class="flex flex-wrap gap-2">
+      {search && (
+        <div class="grid max-w-72 items-center justify-items-end *:[grid-area:1/1]">
+          <input
+            name="q"
+            data-gallery-search
+            class="w-full bg-gray-200 px-2 py-0.5 pr-8 text-gray-900"
+          />
+          <Icon
+            name="lucide:search"
+            class="pointer-events-none mr-2 text-gray-500"
+          />
+        </div>
+      )}
+      <ul class="prose-container-list contents">
+        {controls.map(({ field, filterValue, label, prefix, icon }) => (
+          <li>
+            <button
+              type="button"
+              data-gallery-filter-field={
+                filterValue !== undefined ? field : undefined
+              }
+              data-gallery-filter-value={filterValue}
+              data-gallery-group-by={
+                filterValue === undefined ? field : undefined
+              }
+              class="inline-flex cursor-pointer items-center gap-2 bg-gray-200 px-2 py-0.5 font-normal text-nowrap text-gray-900 disabled:cursor-not-allowed disabled:opacity-20 aria-pressed:bg-gray-700 aria-pressed:text-gray-100"
+            >
+              {icon && <Icon name={icon} class="text-gray-500" />}
+              {prefix && <span class="text-sm text-gray-500">{prefix}</span>}
+              {label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <button
+    type="button"
+    data-site-gallery-toggle-groups
+    class="hidden cursor-pointer underline in-data-gallery-current-group-by:inline"
+  >
+    Toggle all groups
+  </button>
+  <ul
+    data-gallery-list
+    class:list={[
+      layout === "grid"
+        ? "grid grid-cols-6 gap-2 sm:grid-cols-12"
+        : // https://css-tricks.com/adaptive-photo-layout-with-flexbox/
+          "flex flex-wrap gap-2 *:h-60 *:max-w-full *:overflow-hidden after:grow-9999",
+      "prose-container-list",
+    ]}
+  >
+    {gallery.entries.map(({ entry, serializedQuery }) => {
+      const EntryComponent =
+        "getComponent" in Astro.props
+          ? Astro.props.getComponent(entry)
+          : Astro.props.component;
+      return (
+        <li
+          data-gallery-entry={serializedQuery}
+          class={getListItemClass ? getListItemClass(entry) : listItemClass}
+        >
+          <EntryComponent {entry} />
+        </li>
+      );
+    })}
+  </ul>
+  {gallery.groups.flatMap(({ field, values }) =>
+    values.map(({ id, label, description }) => (
+      <details data-gallery-group={id} data-group-field={field} hidden open>
+        <summary class="mt-4 cursor-pointer">
+          <h2 class="ms-2 inline">{label ?? id}</h2>
+        </summary>
+        {description && <p>{description}</p>}
+        <div class="mt-4">
+          <div data-gallery-group-list></div>
+        </div>
+      </details>
+    )),
+  )}
+</Gallery>
+
+<script>
+  // Used to quickly toggle all sections between open and closed
+  for (const toggle of document.querySelectorAll<HTMLButtonElement>(
+    "[data-site-gallery-toggle-groups]",
+  )) {
+    const gallery = toggle.closest("[data-gallery-root]")!;
+
+    toggle.addEventListener("click", () => {
+      const groups = [
+        ...gallery.querySelectorAll<HTMLDetailsElement>(
+          // Base the decision to open or close off the groups that are in the DOM
+          "details[data-gallery-group]:not([hidden])",
+        ),
+      ];
+      const open = !groups.some((group) => group.open);
+      groups.forEach((group) => (group.open = open));
+    });
+  }
+</script>

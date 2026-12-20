@@ -1,220 +1,231 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { Icon } from "astro-icon/components";
 import { matchFilterQuery } from "../scripts/gallery-filter";
-import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
-type FilterValue = string | number | boolean | undefined;
-type EntrySize = "full" | "half" | "third" | "sixth";
-type Props<Entry> = HTMLAttributes<"div"> & {
-  entries: Entry[];
-  // Get the list view for each entry
-  view:
-    AstroComponentFactory | ((entry: NoInfer<Entry>) => AstroComponentFactory);
+type FieldValue = string | number | boolean | undefined;
+type FieldValueProvider<Entry> = (
+  entry: Entry,
+) => FieldValue | readonly FieldValue[];
+type ValueMetadata = {
+  id: string;
+  label?: string;
+  description?: string;
+  icon?: string;
+  prefix?: string;
+  color?: string;
+};
+type FieldMetadata = ValueMetadata & {
+  formatLabel?: ((value: string) => string) | null;
+  values?: ValueMetadata[];
+};
+type Query<
+  Entry,
+  Field extends string,
+  Filter extends Field,
+  Group extends Field,
+> = {
   // Text that non-field-qualified search will inspect, i.e. title/caption combo. Searches by word
-  searchBy?: (entry: Entry) => string;
-  // Config object for what fields to filter by, whether it's an OR or an AND search, and the visuals
-  filter?: Record<
-    string,
-    {
-      by: (entry: Entry) => FilterValue | readonly FilterValue[];
-      view?: {
-        prefix?: string | { icon: string };
-        labels?: { value: string; label: string }[];
-      };
-    }
-  >;
-  defaultQuery?: string;
-  showSearchBar?: boolean;
-  listLayout?: "justified" | "grid";
-  defaultEntrySize?: EntrySize;
-  getEntrySize?: (entry: Entry) => EntrySize | undefined;
+  search?: (entry: Entry) => string;
+  // Allow arrays for values too, like tags. Though not planning on getting grouping to work with them
+  fields?: Record<Field, FieldValueProvider<Entry>>;
+  filters?: readonly Filter[];
+  groups?: readonly Group[];
 };
 
-const {
-  entries: allEntries,
-  view,
-  searchBy,
-  filter = {},
-  defaultQuery: defaultFilterQuery = "",
-  showSearchBar: showFilterQuery = false,
-  listLayout: layout = "justified",
-  defaultEntrySize: defaultEntryWidth = "full",
-  getEntrySize: getGridWidth,
-  ...attributes
-} = Astro.props;
-
-const filterModes = new Map<string, "all" | "any">();
-const entries = allEntries
-  .map((entry) => {
-    const searchText = searchBy?.(entry) ?? "";
-    const filterFields = Object.fromEntries(
-      Object.entries(filter).map(([name, { by }]) => {
-        const value = by(entry);
-        if (value !== undefined) {
-          // If this field only has one value, then do an OR for values on that field. Otherwise do AND
-          const mode = Array.isArray(value) ? "all" : "any";
-          filterModes.set(name, mode);
-        }
-        const values = Array.isArray(value) ? value : [value];
-        return [name, values.filter((item) => item !== undefined).map(String)];
-      }),
-    );
-    return { entry, searchText, filterFields };
-  })
-  // Apply the default filter server-side
-  .filter((item) => matchFilterQuery(item, defaultFilterQuery) > 0);
-const filterGroups = Object.entries(filter).map(([field, options]) => {
-  const values = [
-    ...new Set(
-      entries.flatMap(({ filterFields }) =>
-        Object.hasOwn(filterFields, field) ? filterFields[field] : [],
-      ),
-    ),
-  ].sort((a, b) => a.localeCompare(b));
-  const configuredValues = options.view?.labels ?? [];
-  return {
-    field,
-    ...options,
-    match: filterModes.get(field) ?? "any",
-    values: [
-      ...configuredValues.filter(({ value }) => values.includes(value)),
-      ...values
-        .filter(
-          (value) => !configuredValues.some((item) => item.value === value),
-        )
-        .map((value) => ({ value, label: value })),
-    ],
+export function prepareGallery<
+  Entry,
+  Field extends string = string,
+  const Filter extends Field = never,
+  const Group extends Field = never,
+>({
+  entries,
+  query = {},
+  metadata = {},
+  defaultFilter = "",
+}: {
+  entries: Entry[];
+  query?: Query<Entry, Field, Filter, Group>;
+  metadata?: {
+    formatLabel?: (value: string) => string;
+    fields?: FieldMetadata[];
   };
-});
+  defaultFilter?: string;
+}) {
+  const { search, filters = [], groups = [] } = query;
+  const filterModeByField = new Map<string, "all" | "any">();
+  const preparedEntries = entries
+    .map((entry) => {
+      const searchText = search?.(entry) ?? "";
+      // Iterate all defined filter and group fields to extract their values out of their entries
+      // then filter out bad data and add fallbacks
+      const entryFieldValues = Object.fromEntries(
+        Object.entries<FieldValueProvider<Entry>>(query.fields ?? {}).map(
+          ([field, getValueFunc]) => [field, getValueFunc(entry)],
+        ),
+      );
+      const filterFields = Object.fromEntries(
+        filters.map((field) => {
+          const value = entryFieldValues[field];
+          if (value !== undefined) {
+            // If this field only has one value, then do an OR for values on that field. Otherwise do AND
+            filterModeByField.set(field, Array.isArray(value) ? "all" : "any");
+          }
+          const values = Array.isArray(value) ? value : [value];
+          return [
+            field,
+            values.filter((item) => item !== undefined).map(String),
+          ];
+        }),
+      );
+      const groupFields = Object.fromEntries(
+        groups.map((field) => [
+          field,
+          String(entryFieldValues[field] ?? "uncategorized"),
+        ]),
+      );
+      return { entry, searchText, filterFields, groupFields };
+    })
+    // Apply the default filter server-side
+    .filter((item) => matchFilterQuery(item, defaultFilter) > 0);
 
-function isAstroComponent(
-  candidate: typeof view,
-): candidate is AstroComponentFactory {
-  return (
-    "isAstroComponentFactory" in candidate &&
-    candidate.isAstroComponentFactory === true
-  );
+  function valuesWithMetadata(field: Field, allValues: string[]) {
+    const fieldMetadata = metadata.fields?.find(({ id }) => id === field);
+    const formatLabel =
+      fieldMetadata?.formatLabel === undefined
+        ? metadata.formatLabel
+        : fieldMetadata.formatLabel;
+    const knownValues = fieldMetadata?.values ?? [];
+    // Configured values come first in their specified order, others alphabetically
+    return [...new Set(allValues)]
+      .sort((a, b) => {
+        const aIndex = knownValues.findIndex(({ id }) => id === a);
+        const bIndex = knownValues.findIndex(({ id }) => id === b);
+        return (
+          (aIndex < 0 ? knownValues.length : aIndex) -
+            (bIndex < 0 ? knownValues.length : bIndex) || a.localeCompare(b)
+        );
+      })
+      .map((id) => {
+        const valueMetadata = knownValues.find((value) => value.id === id);
+        return {
+          ...valueMetadata,
+          id,
+          label: valueMetadata?.label ?? formatLabel?.(id),
+        };
+      });
+  }
+
+  function fieldMetadata(field: Field) {
+    const configured = metadata.fields?.find(({ id }) => id === field);
+    // Field-specific formatters apply to values; the shared formatter names fields.
+    const label = configured?.label ?? metadata.formatLabel?.(field);
+    return label === undefined
+      ? configured
+      : { ...configured, id: field, label };
+  }
+
+  return {
+    hasQuery: !!search || filters.length > 0 || groups.length > 0,
+    filterModeByField: Object.fromEntries(
+      filters.map((field) => [field, filterModeByField.get(field) ?? "any"]),
+    ),
+    filters: filters.map((field) => ({
+      field,
+      metadata: fieldMetadata(field),
+      values: valuesWithMetadata(
+        field,
+        preparedEntries.flatMap((item) => item.filterFields[field]),
+      ),
+    })),
+    groups: groups.map((field) => ({
+      field,
+      metadata: fieldMetadata(field),
+      values: valuesWithMetadata(
+        field,
+        preparedEntries.map((item) => item.groupFields[field]),
+      ),
+    })),
+    metadata,
+    entries: preparedEntries.map(
+      ({ entry, searchText, filterFields, groupFields }) => ({
+        entry,
+        serializedQuery: JSON.stringify({
+          searchText,
+          filterFields,
+          groupFields,
+        }),
+      }),
+    ),
+  };
 }
+
+type Props = HTMLAttributes<"div"> & {
+  gallery: {
+    hasQuery: boolean;
+    filterModeByField: Record<string, "all" | "any">;
+    groups: readonly { field: string }[];
+  };
+};
+
+const { gallery, class: className, ...attributes } = Astro.props;
 ---
 
-<div {...attributes} data-gallery-root>
-  <form
-    data-gallery-controls
-    data-filter-modes={JSON.stringify(
-      Object.fromEntries(
-        filterGroups.map(({ field, match }) => [field, match]),
-      ),
-    )}
-    hidden
-    class="mb-6 flex flex-wrap gap-2 font-sans"
-  >
-    {showFilterQuery && (
-      <div class="grid max-w-72 items-center justify-items-end *:[grid-area:1/1]">
-        <input
-          name="q"
-          class="w-full bg-gray-200 px-2 py-0.5 pr-8 text-gray-900"
-        />
-        <Icon
-          name="lucide:search"
-          class="pointer-events-none mr-2 text-gray-500"
-        />
-      </div>
-    )}
-    {filterGroups.map(
-      ({ field, view: button, values }) =>
-        button &&
-        values.length > 0 && (
-          <ul class="prose-container-list contents">
-            {values.map(({ value, label }) => (
-              <li>
-                <button
-                  type="button"
-                  data-gallery-filter-field={field}
-                  data-gallery-filter-value={value}
-                  class="inline-flex cursor-pointer items-center gap-2 bg-gray-200 px-2 py-0.5 font-normal text-nowrap text-gray-900 disabled:cursor-not-allowed disabled:opacity-20 aria-pressed:bg-gray-700 aria-pressed:text-gray-100"
-                >
-                  {typeof button.prefix === "string" ? (
-                    <span class="text-sm text-gray-500">{button.prefix}</span>
-                  ) : (
-                    button.prefix && (
-                      <Icon name={button.prefix.icon} class="text-gray-500" />
-                    )
-                  )}
-                  {label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ),
-    )}
-  </form>
-  <!-- https://css-tricks.com/adaptive-photo-layout-with-flexbox/ -->
-  <ul
-    data-gallery-entries
-    class:list={[
-      "prose-container-list",
-      layout === "justified"
-        ? "flex flex-wrap gap-2 *:h-60 *:max-w-full *:overflow-hidden after:grow-9999"
-        : "grid grid-cols-6 gap-2 sm:grid-cols-12",
-    ]}
-  >
-    {entries.map(({ entry, searchText, filterFields }) => {
-      const EntryView = isAstroComponent(view) ? view : view(entry);
-      const width =
-        layout === "grid"
-          ? (getGridWidth?.(entry) ?? defaultEntryWidth)
-          : undefined;
-      return (
-        <li
-          data-gallery-entry
-          data-search-text={searchText}
-          data-filter-fields={JSON.stringify(filterFields)}
-          class:list={[
-            layout === "justified"
-              ? "flex-auto"
-              : width === "full"
-                ? "col-span-full"
-                : width === "half"
-                  ? "col-span-6"
-                  : width === "third"
-                    ? "col-span-3 sm:col-span-4"
-                    : "col-span-2",
-          ]}
-        >
-          <EntryView entry={entry} />
-        </li>
-      );
-    })}
-  </ul>
+<div
+  {...attributes}
+  class:list={[
+    "[&:not([data-gallery-ready])_:is([data-gallery-controls],[data-gallery-group])]:hidden",
+    className,
+  ]}
+  data-gallery-root
+  data-filter-mode-by-field={
+    gallery.hasQuery ? JSON.stringify(gallery.filterModeByField) : undefined
+  }
+  data-group-fields={
+    gallery.hasQuery
+      ? JSON.stringify(gallery.groups.map(({ field }) => field))
+      : undefined
+  }
+>
+  <slot />
 </div>
 
-{(showFilterQuery || filterGroups.length > 0) && <script>
+{gallery.hasQuery && <script>
   import { matchFilterQuery } from "../scripts/gallery-filter";
 
   for (const root of document.querySelectorAll<HTMLElement>(
     "[data-gallery-root]",
   )) {
-    const form = root.querySelector<HTMLFormElement>(
-      "[data-gallery-controls]",
-    )!;
-    const searchBar = form.querySelector<HTMLInputElement>('input[name="q"]');
-    const buttons = [
-      ...form.querySelectorAll<HTMLButtonElement>(
-        "[data-gallery-filter-field]",
-      ),
-    ];
-    const modesByFields = JSON.parse(form.dataset.filterModes!) as Record<
-      string,
-      "all" | "any"
-    >;
-    if (!searchBar && Object.keys(modesByFields).length === 0) continue;
-    const list = root.querySelector<HTMLUListElement>(
-      "[data-gallery-entries]",
-    )!;
+    // Exclude elements belonging to nested galleries.
+    function ownedElements<ElementType extends Element>(selector: string) {
+      return [...root.querySelectorAll<ElementType>(selector)].filter(
+        (element) => element.closest("[data-gallery-root]") === root,
+      );
+    }
+    const controls = ownedElements<HTMLElement>("[data-gallery-controls]")[0];
+    const searchBar = controls?.querySelector<HTMLInputElement>(
+      "[data-gallery-search]",
+    );
+    const groupFields = JSON.parse(root.dataset.groupFields!) as string[];
+    const filterModeByField = JSON.parse(
+      root.dataset.filterModeByField!,
+    ) as Record<string, "all" | "any">;
+    const mainList = ownedElements<HTMLElement>("[data-gallery-list]")[0];
+    const groups = ownedElements<HTMLElement>("[data-gallery-group]");
+    const listsByGroup = new Map(
+      groups.map((group) => {
+        const placeholder = group.querySelector<HTMLElement>(
+          "[data-gallery-group-list]",
+        )!;
+        const groupList = mainList.cloneNode(false) as HTMLElement;
+        placeholder.replaceWith(groupList);
+        return [group, groupList] as const;
+      }),
+    );
     // This is so when entries containing astro icons are filtered out, the references
     // to those icons don't break and other entries can still render them
-    const iconSymbols = list.querySelectorAll("svg[data-icon] > symbol[id]");
+    const iconSymbols = mainList.querySelectorAll(
+      "svg[data-icon] > symbol[id]",
+    );
     if (iconSymbols.length > 0) {
       const sprite = document.createElementNS(
         "http://www.w3.org/2000/svg",
@@ -222,19 +233,34 @@ function isAstroComponent(
       );
       sprite.setAttribute("hidden", "");
       iconSymbols.forEach((symbol) => sprite.appendChild(symbol));
-      list.parentNode!.insertBefore(sprite, list);
+      root.insertBefore(sprite, root.firstChild);
     }
+    // This is deserializing the data we shoved into the dataset for each entry
     const initialEntries = [
-      ...list.querySelectorAll<HTMLElement>("[data-gallery-entry]"),
+      ...mainList.querySelectorAll<HTMLElement>("[data-gallery-entry]"),
     ].map((element) => ({
       element,
-      searchText: element.dataset.searchText!,
-      filterFields: JSON.parse(element.dataset.filterFields!) as Record<
-        string,
-        string[]
-      >,
+      ...(JSON.parse(element.dataset.galleryEntry!) as {
+        searchText: string;
+        filterFields: Record<string, string[]>;
+        groupFields: Record<string, string>;
+      }),
     }));
-    function fieldValues(
+    const filterControls = controls
+      ? [
+          ...controls.querySelectorAll<HTMLButtonElement>(
+            "[data-gallery-filter-field]",
+          ),
+        ]
+      : [];
+    const groupControls = controls
+      ? [
+          ...controls.querySelectorAll<HTMLButtonElement>(
+            "[data-gallery-group-by]",
+          ),
+        ]
+      : [];
+    function normalizedFilterValues(
       entry: (typeof initialEntries)[number],
       field: string,
     ) {
@@ -244,20 +270,34 @@ function isAstroComponent(
           : []
       ).map((value) => value.toLowerCase());
     }
+
+    // Utility to speed up filtering and grouping a bit when there's a ton of entries
+    // Only moves entries around the DOM where needed instead of always
+    function updateList(list: HTMLElement, entries: typeof initialEntries) {
+      let next = list.firstElementChild;
+      for (const { element } of entries) {
+        if (element === next) next = next.nextElementSibling;
+        else list.insertBefore(element, next);
+      }
+    }
+
+    // This is where the actual filtering and grouping logic begins
     let commitTimeout = 0;
+    // Editing continues after the debounce fires, until blur or another navigation action.
     let currentlyEditing = false;
 
     function readFilters() {
       clearTimeout(commitTimeout);
 
       const params = new URL(location.href).searchParams;
-      const query = params.get("q") ?? "";
+      const searchQuery = params.get("q") ?? "";
       const selectedFilters = new Map<string, string[]>();
-      for (const field of Object.keys(modesByFields)) {
+      for (const field of Object.keys(filterModeByField)) {
         const values = params.getAll(field).map((value) => value.toLowerCase());
         selectedFilters.set(field, values);
       }
-      if (searchBar && searchBar.value !== query) searchBar.value = query;
+      if (searchBar && searchBar.value !== searchQuery)
+        searchBar.value = searchQuery;
 
       function matchesFilters(
         entry: (typeof initialEntries)[number],
@@ -265,8 +305,8 @@ function isAstroComponent(
       ) {
         return [...filters].every(([field, values]) => {
           if (values.length === 0) return true;
-          const entryValues = fieldValues(entry, field);
-          return modesByFields[field] === "all"
+          const entryValues = normalizedFilterValues(entry, field);
+          return filterModeByField[field] === "all"
             ? values.every((value) => entryValues.includes(value))
             : values.some((value) => entryValues.includes(value));
         });
@@ -275,7 +315,7 @@ function isAstroComponent(
       // Higher scores appear earlier; entries with a score of 0 are omitted.
       const rankedEntries = initialEntries
         .map((entry) => {
-          const searchScore = matchFilterQuery(entry, query);
+          const searchScore = matchFilterQuery(entry, searchQuery);
           const score = matchesFilters(entry, selectedFilters)
             ? searchScore
             : 0;
@@ -285,12 +325,61 @@ function isAstroComponent(
       const visibleEntries = rankedEntries
         .filter(({ score }) => score > 0)
         .map(({ entry }) => entry);
-      list.replaceChildren(...visibleEntries.map(({ element }) => element));
+      const selectedGroup = groupFields.find(
+        (field) => field === params.get("groupBy"),
+      );
+      // Expose a couple of data attributes to drive styling based off filtering/grouping selection
+      if (selectedGroup) root.dataset.galleryCurrentGroupBy = selectedGroup;
+      else delete root.dataset.galleryCurrentGroupBy;
+      const activeFilters = Object.fromEntries(
+        [...selectedFilters].filter(([, values]) => values.length > 0),
+      );
+      if (Object.keys(activeFilters).length > 0)
+        root.dataset.galleryCurrentFilters = JSON.stringify(activeFilters);
+      else delete root.dataset.galleryCurrentFilters;
+      const visibleSet = new Set(visibleEntries);
+      initialEntries.forEach((entry) => {
+        if (!visibleSet.has(entry)) entry.element.remove();
+      });
+      const entriesByGroup = selectedGroup
+        ? Map.groupBy(
+            visibleEntries,
+            (entry) => entry.groupFields[selectedGroup],
+          )
+        : new Map<string, typeof visibleEntries>();
+      // Move existing entries so their DOM state and event handlers don't need to be recreated
+      for (const group of groups) {
+        const entriesInGroup =
+          group.dataset.groupField === selectedGroup
+            ? (entriesByGroup.get(group.dataset.galleryGroup!) ?? [])
+            : [];
+        if (entriesInGroup.length > 0) {
+          group.hidden = false;
+          group.id = group.dataset.galleryGroup!;
+          updateList(listsByGroup.get(group)!, entriesInGroup);
+        } else {
+          group.hidden = true;
+          group.removeAttribute("id");
+        }
+      }
+      mainList.hidden = !!selectedGroup;
+      if (!selectedGroup) updateList(mainList, visibleEntries);
+      if (controls)
+        controls.hidden =
+          !searchBar &&
+          filterControls.length === 0 &&
+          groupControls.length === 0;
+      groupControls.forEach((control) => {
+        control.setAttribute(
+          "aria-pressed",
+          String(control.dataset.galleryGroupBy === selectedGroup),
+        );
+      });
 
-      const availableValues = new Map(
-        Object.keys(modesByFields).map((field) => {
+      const availableFilterValues = new Map(
+        Object.keys(filterModeByField).map((field) => {
           let matchingEntries = visibleEntries;
-          if (modesByFields[field] === "any") {
+          if (filterModeByField[field] === "any") {
             // The goal here is: find which entries satisfy filters other than this one,
             // so that you can find all the values for this 'any' field that those entries would entail.
             // This allows you to broaden the search.
@@ -304,24 +393,25 @@ function isAstroComponent(
               .map(({ entry }) => entry);
           }
           const values = matchingEntries.flatMap((entry) =>
-            fieldValues(entry, field),
+            normalizedFilterValues(entry, field),
           );
           return [field, new Set(values)];
         }),
       );
 
       // Selected values stay enabled even when they have no matching entries so you can unselect them
-      for (const button of buttons) {
-        const field = button.dataset.galleryFilterField!;
-        const value = button.dataset.galleryFilterValue!.toLowerCase();
+      for (const control of filterControls) {
+        const field = control.dataset.galleryFilterField!;
+        const value = control.dataset.galleryFilterValue!.toLowerCase();
         const isSelected = selectedFilters.get(field)!.includes(value);
-        button.setAttribute("aria-pressed", String(isSelected));
-        button.disabled =
-          !isSelected && !availableValues.get(field)!.has(value);
+        const disabled =
+          !isSelected && !availableFilterValues.get(field)!.has(value);
+        control.setAttribute("aria-pressed", String(isSelected));
+        control.disabled = disabled;
       }
     }
 
-    form.addEventListener("submit", (event) => event.preventDefault());
+    controls?.addEventListener("submit", (event) => event.preventDefault());
     searchBar?.addEventListener("blur", () => (currentlyEditing = false));
     searchBar?.addEventListener("input", () => {
       const newUrl = new URL(location.href);
@@ -338,11 +428,11 @@ function isAstroComponent(
         200,
       );
     });
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
+    filterControls.forEach((control) => {
+      control.addEventListener("click", () => {
         currentlyEditing = false;
-        const field = button.dataset.galleryFilterField!;
-        const filter = button.dataset.galleryFilterValue!.toLowerCase();
+        const field = control.dataset.galleryFilterField!;
+        const filter = control.dataset.galleryFilterValue!.toLowerCase();
         const url = new URL(location.href);
         const filters = new Set(
           url.searchParams
@@ -357,13 +447,28 @@ function isAstroComponent(
         window.dispatchEvent(new Event("gallery-filter-update"));
       });
     });
+    groupControls.forEach((control) => {
+      control.addEventListener("click", () => {
+        currentlyEditing = false;
+        const url = new URL(location.href);
+        const field = control.dataset.galleryGroupBy!;
+        if (url.searchParams.get("groupBy") === field) {
+          url.searchParams.delete("groupBy");
+        } else {
+          url.searchParams.set("groupBy", field);
+        }
+        history.pushState(history.state, "", url);
+        window.dispatchEvent(new Event("gallery-filter-update"));
+      });
+    });
 
-    form.hidden = !searchBar && buttons.length === 0;
     window.addEventListener("popstate", () => {
       currentlyEditing = false;
       readFilters();
     });
     window.addEventListener("gallery-filter-update", readFilters);
     readFilters();
+    // This is just to unhide stuff that's reliant on JS initialization to even make sense
+    root.dataset.galleryReady = "";
   }
 </script>}

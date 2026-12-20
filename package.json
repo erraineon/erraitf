@@ -25,6 +25,7 @@
     "astro": "^7.4.12",
     "astro-icon": "^1.2.0",
     "exifreader": "^4.50.0",
+    "inflection": "^3.0.2",
     "photoswipe": "^5.4.4",
     "photoswipe-dynamic-caption-plugin": "^1.2.7",
     "tailwind-merge": "^3.7.2",
