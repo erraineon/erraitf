@@ -125,7 +125,7 @@ const controls = [
   </ul>
   {gallery.groups.flatMap(({ field, values }) =>
     values.map(({ id, label, description }) => (
-      <details data-gallery-group={id} data-group-field={field} hidden open>
+      <details data-gallery-group={id} data-group-field={field} open>
         <summary class="mt-4 cursor-pointer">
           <h2 class="ms-2 inline">{label ?? id}</h2>
         </summary>
@@ -148,8 +148,7 @@ const controls = [
     toggle.addEventListener("click", () => {
       const groups = [
         ...gallery.querySelectorAll<HTMLDetailsElement>(
-          // Base the decision to open or close off the groups that are in the DOM
-          "details[data-gallery-group]:not([hidden])",
+          "details[data-gallery-group]",
         ),
       ];
       const open = !groups.some((group) => group.open);

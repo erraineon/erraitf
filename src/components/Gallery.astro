@@ -354,12 +354,12 @@ const { gallery, class: className, ...attributes } = Astro.props;
             ? (entriesByGroup.get(group.dataset.galleryGroup!) ?? [])
             : [];
         if (entriesInGroup.length > 0) {
-          group.hidden = false;
           group.id = group.dataset.galleryGroup!;
+          root.appendChild(group);
           updateList(listsByGroup.get(group)!, entriesInGroup);
         } else {
-          group.hidden = true;
           group.removeAttribute("id");
+          group.remove();
         }
       }
       mainList.hidden = !!selectedGroup;

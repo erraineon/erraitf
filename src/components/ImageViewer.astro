@@ -10,6 +10,8 @@
   const viewer = new PhotoSwipeLightbox({
     pswpModule: () => import("photoswipe"),
     showHideAnimationType: "zoom",
+    // Don't snap back to the original slide after closing
+    returnFocus: false,
   });
   new PhotoSwipeDynamicCaption(viewer);
 
@@ -47,6 +49,11 @@
       viewer.pswp?.close();
     }
   };
+  const revealInGallery = (element: HTMLElement | undefined) => {
+    if (element?.closest("[data-gallery-list]")) {
+      element.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  };
 
   // Record slide changes only after opening, so an outdated initial slide cannot overwrite the target.
   viewer.on("change", () => {
@@ -55,6 +62,7 @@
     const link = pswp.currSlide?.data.element;
     if (link) {
       target = link;
+      revealInGallery(link);
       document.dispatchEvent(
         new CustomEvent("image-viewer:change", {
           detail: target,
