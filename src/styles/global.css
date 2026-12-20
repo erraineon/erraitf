@@ -7,20 +7,6 @@
 @custom-variant subway-text (& [data-part="text"]);
 @custom-variant subway-line (&[data-part="line"]);
 
-@utility prose-container-list {
-  /* Outrank prose list styles */
-  &:is(ul) {
-    margin-block: 0;
-    padding-inline-start: 0;
-    list-style: none;
-
-    & > li {
-      margin-block: 0;
-      padding-inline-start: 0;
-    }
-  }
-}
-
 @theme {
   --color-accent-50: #fff0f3;
   --color-accent-100: #ffe2e7;
