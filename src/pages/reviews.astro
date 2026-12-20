@@ -35,6 +35,8 @@ const gallery = prepareGallery({
         id: "type",
         formatLabel: (value) => pluralize(humanize(value)),
         values: [
+          { id: "game" },
+          { id: "movie" },
           { id: "tv-show", label: "TV Shows" },
           { id: "anime", label: "Anime" },
           { id: "manga", label: "Manga" },
@@ -52,7 +54,16 @@ const gallery = prepareGallery({
           })),
         ],
       },
-      { id: "status", prefix: "group by" },
+      {
+        id: "status",
+        prefix: "group by",
+        values: [
+          { id: "in-progress" },
+          { id: "backlog" },
+          { id: "completed" },
+          { id: "abandoned" },
+        ],
+      },
     ],
   },
 });
