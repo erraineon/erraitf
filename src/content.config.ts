@@ -5,7 +5,7 @@ import slugify from "@sindresorhus/slugify";
 import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
 
-import { photoData } from "./loaders/photoData";
+import { getPhotoData } from "./loaders/photoData";
 import { r2Loader } from "./loaders/r2";
 
 const blog = defineCollection({
@@ -73,7 +73,11 @@ const photos = defineCollection({
     r2Loader({
       bucket: "ERRAITF_BUCKET",
       overrides: "./src/content/photos.yaml",
-      map: photoData,
+      map: getPhotoData,
+      filter: (x: R2Object) =>
+        ["Atlanta/", "Favorites/", "Italy/", "Japan/", "Photos/"].some(
+          (prefix) => x?.key?.startsWith(prefix),
+        ),
     }),
   ),
   schema: z.object({

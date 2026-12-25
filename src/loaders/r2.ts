@@ -94,11 +94,15 @@ export function r2Loader({
           let cursor: string | undefined;
           do {
             const page = await bucket.list({ cursor, limit: 1000 });
+            [
+              filter,
+              (object: R2Object) =>
+                object.size > 0 || !object.key.endsWith("/"),
+            ];
             objects.push(
-              ...page.objects.filter(
-                filter ??
-                  ((object) => object.size > 0 || !object.key.endsWith("/")),
-              ),
+              ...page.objects
+                .filter((x) => x.size > 0 || !x.key.endsWith("/"))
+                .filter(filter ?? (() => true)),
             );
             cursor = page.truncated ? page.cursor : undefined;
           } while (cursor);

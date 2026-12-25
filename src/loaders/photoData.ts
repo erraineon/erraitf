@@ -2,7 +2,7 @@ import ExifReader from "exifreader";
 
 // Extract exif data and width/height so that full dimensions are known and
 // thumbnails can be generated without a probe.
-export async function photoData(object: R2ObjectBody) {
+export async function getPhotoData(object: R2ObjectBody) {
   const bytes = await object.arrayBuffer();
 
   const tags = ExifReader.load(bytes, {
